@@ -164,35 +164,37 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 .tip .hand{font-size:22px;color:var(--red);margin-right:6px}
 .stop.now{outline:3px solid var(--red);outline-offset:-3px}
 .agbtn{background:var(--pine2)}
-#ag{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--pine);color:#fff;box-shadow:0 -6px 24px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .25s;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+#ag{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--pine);color:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .25s;padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
 #ag.on{transform:none}
-#ag .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center}
-#ag .t small{display:block;color:#cfe0d8;font-size:13px}
-#ag .t b{font:800 18px/1.15 Archivo,sans-serif}
-#ag .t .d{color:var(--gold);font-size:13px;font-weight:600}
-#ag .ctl{display:flex;gap:6px;align-items:center}
-#ag button{min-width:44px;height:44px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 15px Inter,sans-serif;cursor:pointer;padding:0 12px}
-#ag button.main{background:var(--red);border-color:var(--red);min-width:56px}
-#ag button[aria-pressed=true]{background:#fff;color:var(--pine)}
-#ag svg{width:18px;height:18px;fill:currentColor;vertical-align:middle}
-#ag .gpsrow{grid-column:1/-1;font-size:13px;color:#cfe0d8}
-#ag .vrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#ag select{font:16px Inter,sans-serif;min-height:40px;max-width:100%;flex:1 1 180px;border-radius:10px;border:1.5px solid rgba(255,255,255,.35);background:var(--pine2);color:#fff;padding:6px 10px}#ag .vrow button{height:40px}
-@media(max-width:600px){#ag .wrap{grid-template-columns:1fr}#ag .ctl{justify-content:space-between}}
+#ag .row{display:flex;gap:6px;align-items:center}
+#ag .t{flex:1;min-width:0;background:none;border:0;color:#fff;text-align:start;padding:2px 0;cursor:pointer;font:inherit}
+#ag .t small{display:block;color:#cfe0d8;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ag .t b{display:block;font:800 15px/1.2 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ag .ib{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+#ag .ib.main{background:var(--red);border-color:var(--red);width:44px;height:44px}
+#ag .ib[aria-pressed=true]{background:#fff;color:var(--pine)}
+#ag svg{width:18px;height:18px;fill:currentColor}
+#ag .more{display:none;padding-top:8px;font-size:13px;color:#cfe0d8}
+#ag.open .more{display:grid;gap:8px}
+#ag .vrow{display:flex;gap:8px;align-items:center}#ag select{font:16px Inter,sans-serif;min-height:38px;flex:1;min-width:0;border-radius:10px;border:1.5px solid rgba(255,255,255,.35);background:var(--pine2);color:#fff;padding:4px 8px}#ag .vrow button{height:38px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:600 14px Inter,sans-serif;padding:0 12px;cursor:pointer}
+#ag button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:820px){.chero,.two{grid-template-columns:1fr}}
 </style>
 <main id="guides"></main>
 
 <div id="ag" role="region" aria-label="Audioguide"><div class="wrap">
-  <div class="t"><small id="agc">Audioguide</small><b id="agn">…</b> <span class="d" id="agd"></span></div>
-  <div class="ctl">
-    <button id="agprev" aria-label="Arrêt précédent"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
-    <button id="agplay" class="main" aria-label="Lecture ou pause"><svg viewBox="0 0 24 24" id="agico"><path d="M7 4v16l13-8z"/></svg></button>
-    <button id="agnext" aria-label="Arrêt suivant"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
-    <button id="aggps" aria-pressed="false">GPS auto</button>
-    <button id="agx" aria-label="Fermer l'audioguide">Fermer</button>
+  <div class="row">
+    <button class="t" id="agt" aria-expanded="false" aria-label="Réglages de l'audioguide"><small id="agc">Audioguide</small><b><span id="agn">…</span> <span id="agd" style="color:var(--gold);font:600 12px Inter,sans-serif"></span></b></button>
+    <button class="ib" id="agprev" aria-label="Arrêt précédent"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    <button class="ib main" id="agplay" aria-label="Lecture ou pause"><svg viewBox="0 0 24 24" id="agico"><path d="M7 4v16l13-8z"/></svg></button>
+    <button class="ib" id="agnext" aria-label="Arrêt suivant"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    <button class="ib" id="aggps" aria-pressed="false" aria-label="GPS automatique"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></button>
+    <button class="ib" id="agx" aria-label="Fermer l'audioguide"><svg viewBox="0 0 24 24"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg></button>
   </div>
-  <div class="gpsrow vrow"><label for="agv">Voix</label> <select id="agv" aria-label="Choisir la voix"></select> <button id="agtest" type="button">Tester</button></div>
-  <div class="gpsrow" id="agg">Écouteurs branchés, page ouverte : je te raconte chaque arrêt. Active « GPS auto » pour que la suite se lance quand tu arrives.</div>
+  <div class="more">
+    <div class="vrow"><label for="agv">Voix</label><select id="agv" aria-label="Choisir la voix"></select><button id="agtest" type="button">Tester</button></div>
+    <div id="agg">Le bouton repère active le GPS : l’arrêt suivant se lance tout seul quand tu arrives.</div>
+  </div>
 </div></div>
 
 <style>
@@ -409,7 +411,7 @@ function say(txt,end){
 function ico(){$('#agico').innerHTML=AG.on?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4v16l13-8z"/>'}
 function show(){
   const st=stopsOf(AG.c),s=st[AG.i];
-  $('#agc').textContent='Audioguide · '+gname(AG.c)+' · arrêt '+(AG.i+1)+'/'+st.length;
+  $('#agc').textContent=gname(AG.c)+' · arrêt '+(AG.i+1)+'/'+st.length;
   $('#agn').textContent=s.nom;
   document.querySelectorAll('.stop.now').forEach(e=>e.classList.remove('now'));
   const el=document.getElementById(AG.c+'-s'+AG.i);if(el){el.classList.add('now');el.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}
@@ -434,15 +436,16 @@ function gps(onoff){
   AG.wid=navigator.geolocation.watchPosition(p=>{
     const me={lat:p.coords.latitude,lon:p.coords.longitude},st=stopsOf(AG.c),n=st[AG.i+1];
     if(!n){$('#agd').textContent='';return}
-    const d=dist(me,n);$('#agd').textContent='· prochain arrêt à '+(d<1000?Math.round(d)+' m':(d/1000).toFixed(1).replace('.',',')+' km');
+    const d=dist(me,n);$('#agd').textContent='· '+(d<1000?Math.round(d)+' m':(d/1000).toFixed(1).replace('.',',')+' km');
     if(d<Math.max(35,p.coords.accuracy||0)&&!AG.done.has(AG.i+1)&&!speechSynthesis.speaking)play(AG.i+1);
-  },e=>{$('#agg').textContent="Je n'ai pas accès à ta position : autorise la localisation pour ce site dans les réglages de Safari.";gps(false)},{enableHighAccuracy:true,maximumAge:5000});
+  },e=>{$('#ag').classList.add('open');$('#agg').textContent="Je n'ai pas accès à ta position : autorise la localisation pour ce site dans les réglages de Safari.";gps(false)},{enableHighAccuracy:true,maximumAge:5000});
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ag]');if(b){unlock();openAG(b.dataset.ag)}});
 $('#agplay').addEventListener('click',()=>{if(AG.on){AG.on=false;speechSynthesis.cancel();ico()}else play(AG.i)});
 $('#agnext').addEventListener('click',()=>{const n=stopsOf(AG.c).length;if(AG.i<n-1)play(AG.i+1)});
 $('#agprev').addEventListener('click',()=>{if(AG.i>0)play(AG.i-1);else play(0)});
 $('#aggps').addEventListener('click',()=>gps(!AG.gps));
+$('#agt').addEventListener('click',()=>{const o=$('#ag').classList.toggle('open');$('#agt').setAttribute('aria-expanded',o)});
 $('#agv').addEventListener('change',e=>{AG.voice=frVoices().find(v=>v.voiceURI===e.target.value)||AG.voice;try{localStorage.setItem('bv-voice',e.target.value)}catch(x){}say("Bonjour les Bibiches, c'est moi qui vous guiderai pendant la balade.")});
 $('#agtest').addEventListener('click',()=>say("Bonjour les Bibiches, c'est moi qui vous guiderai pendant la balade."));
 $('#agx').addEventListener('click',()=>{AG.on=false;speechSynthesis.cancel();try{AG.sil&&AG.sil.pause()}catch(e){}ico();gps(false);$('#ag').classList.remove('on');document.querySelectorAll('.stop.now').forEach(e=>e.classList.remove('now'));try{AG.wake?.release()}catch(e){}});
