@@ -132,7 +132,8 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 .chero .dates{font:600 26px/1 Caveat,cursive;color:var(--red)}
 .chero h2{font-size:clamp(36px,6vw,58px);margin:4px 0 10px}
 .chero p{margin:0 0 12px;max-width:62ch}
-.cur{display:flex;gap:8px;align-items:flex-start;margin:6px 0 12px;font-size:14px;color:var(--mute);line-height:1.45}.cur b{color:var(--ink)}.cur .flag{flex:none;margin:1px 0 0}
+.cur{display:flex;gap:8px;align-items:flex-start;margin:6px 0 12px;font-size:14px;color:var(--mute);line-height:1.45}.cur b{color:var(--ink)}.cur .wmap{height:340px;border-radius:14px;overflow:hidden;margin:4px 0 10px;border:1px solid var(--line);z-index:0}.wmap.err{display:grid;place-items:center;color:var(--mute);font-size:14px;height:auto;padding:18px}.mapnote{font-size:14px;color:var(--mute);margin:-4px 0 10px}.wpin span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#d23b2a;color:#fff;font:700 13px Inter,system-ui,sans-serif;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.flag{flex:none;margin:1px 0 0}
 .flag{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--pine2);color:#fff;margin-right:6px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 22px;margin-top:22px}
 .box h3{font-size:24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -413,8 +414,9 @@ function guides(){
     ${bars||restos?`<div class="${bars&&restos?'two':''}">${bars}${restos}</div>`:''}
     <div class="box fl"><h3>À faire à ${esc(nom)}</h3><div class="acts">${acts(g,nom)}</div>${foldBtn(Math.min((g.activites||[]).length,13)+2)}</div>
     <div class="box" id="${id}-walk"><div class="walkhead"><h3>City walk <span class="hand">${esc(w.duree||'')}</span></h3>
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn agbtn" data-ag="${id}">Audioguide</button><a class="btn" href="${walkUrl(w.stops)}" target="_blank" rel="noopener">Itinéraire</a>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn agbtn" data-ag="${id}">Audioguide</button><button class="btn alt" type="button" data-map="${id}" aria-expanded="false">Carte</button><a class="btn" href="${walkUrl(w.stops)}" target="_blank" rel="noopener">Itinéraire</a>
       <div class="nav2"><button aria-label="Arrêt précédent" data-sc="${id}" data-dir="-1">‹</button><button aria-label="Arrêt suivant" data-sc="${id}" data-dir="1">›</button></div></div></div>
+      <div class="wmap" id="${id}-map" hidden></div><div class="mapnote" id="${id}-mapnote" hidden></div>
       <div class="stops" id="${id}-stops" tabindex="0">${w.stops.map((s,i)=>`<article class="stop" id="${id}-s${i}"><div class="ph">${img(s.img,s.nom)}<span class="num">${i+1}</span></div><div class="bd"><h4>${esc(s.nom)}</h4><p>${esc(s.txt)}</p><a href="${maps(s.lat+','+s.lon)}" target="_blank" rel="noopener">Voir sur la carte</a></div></article>`).join('')}</div>
     </div>
     ${g.note?`<div class="tip"><span class="hand">Bon à savoir</span>${E(g.note)}</div>`:''}
@@ -498,6 +500,38 @@ function gps(onoff){
     if(d<Math.max(35,p.coords.accuracy||0)&&!AG.done.has(AG.i+1)&&!speechSynthesis.speaking)play(AG.i+1);
   },e=>{$('#ag').classList.add('open');$('#agg').textContent="Je n'ai pas accès à ta position : autorise la localisation pour ce site dans les réglages de Safari.";gps(false)},{enableHighAccuracy:true,maximumAge:5000});
 }
+
+/* ---------- Carte du city walk ---------- */
+const MAPS={};let LL=null;
+function leaflet(){
+  if(LL)return LL;
+  LL=new Promise((ok,ko)=>{
+    const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);
+    const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';s.onload=()=>ok(window.L);s.onerror=()=>{LL=null;ko()};document.head.appendChild(s);
+  });return LL;
+}
+async function footRoute(st){
+  const q=st.map(s=>s.lon+','+s.lat).join(';');
+  const ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);
+  const r=await fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${q}?overview=full&geometries=geojson`,{signal:ctl.signal});
+  const j=await r.json();if(j.code!=='Ok')throw 0;
+  return {pts:j.routes[0].geometry.coordinates.map(([x,y])=>[y,x]),km:j.routes[0].distance/1000};
+}
+async function showMap(id,btn){
+  const el=$('#'+id+'-map'),nt=$('#'+id+'-mapnote'),open=el.hidden;
+  el.hidden=!open;nt.hidden=!open||!nt.textContent;btn.setAttribute('aria-expanded',open);btn.textContent=open?'Masquer la carte':'Carte';
+  if(!open)return;
+  if(MAPS[id]){MAPS[id].invalidateSize();return}
+  let L;try{L=await leaflet()}catch(e){el.textContent='Impossible de charger la carte pour le moment.';el.classList.add('err');return}
+  const st=(V.guides[id].walk||{stops:[]}).stops,ll=st.map(s=>[s.lat,s.lon]);
+  const m=L.map(el,{scrollWheelZoom:false,tap:true});MAPS[id]=m;
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);
+  const line=L.polyline(ll,{color:'#0f3b2e',weight:4,opacity:.55,dashArray:'6 8'}).addTo(m);
+  st.forEach((s,i)=>L.marker([s.lat,s.lon],{icon:L.divIcon({className:'wpin',html:`<span>${i+1}</span>`,iconSize:[28,28],iconAnchor:[14,14]}),title:s.nom}).addTo(m).bindPopup(`<b>${i+1}. ${esc(s.nom)}</b><br><a href="#${id}-s${i}" data-goto="${id}-s${i}">Voir l'étape</a>`));
+  m.fitBounds(line.getBounds(),{padding:[28,28]});
+  if(st.length>1)try{const r=await footRoute(st);m.removeLayer(line);L.polyline(r.pts,{color:'#d23b2a',weight:5,opacity:.9}).addTo(m);nt.textContent=`Trajet à pied : environ ${String(Math.round(r.km*10)/10).replace('.',',')} km`;nt.hidden=false}catch(e){}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(b)showMap(b.dataset.map,b);const g=e.target.closest('[data-goto]');if(g){e.preventDefault();document.getElementById(g.dataset.goto)?.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ag]');if(b){unlock();openAG(b.dataset.ag)}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fold]');if(!b)return;const box=b.closest('.fl'),o=box.classList.toggle('open'),n=box.querySelectorAll('.xtra').length;b.setAttribute('aria-expanded',o);b.textContent=o?'Replier':`Voir les ${n} autres`});
 $('#agplay').addEventListener('click',()=>{if(AG.on){AG.on=false;speechSynthesis.cancel();ico()}else play(AG.i)});
