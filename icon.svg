@@ -1,18 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" fill="#0f3b2e"/>
-  <g fill="#fff">
-    <rect x="150" y="92" width="212" height="262" rx="60"/>
-    <rect x="236" y="62" width="40" height="40" rx="10"/>
+  <!-- avion -->
+  <g transform="translate(262 168) rotate(-18) scale(1.05)" fill="#fff">
+    <rect x="-95" y="-14" width="190" height="28" rx="14"/>
+    <path d="M18 -10 L-28 -92 L-4 -92 L56 -10 Z"/>
+    <path d="M18 10 L-28 92 L-4 92 L56 10 Z"/>
+    <path d="M-70 -10 L-92 -48 L-76 -48 L-48 -10 Z"/>
+    <path d="M-70 10 L-92 48 L-76 48 L-48 10 Z"/>
   </g>
+  <!-- train de profil -->
+  <path fill="#fff" d="M70 316 Q70 296 90 296 H320 C392 296 436 336 442 384 H90 Q70 384 70 364 Z"/>
   <g fill="#0f3b2e">
-    <rect x="182" y="134" width="148" height="100" rx="22"/>
-    <circle cx="204" cy="298" r="17"/>
-    <circle cx="308" cy="298" r="17"/>
-    <rect x="236" y="290" width="40" height="16" rx="8"/>
+    <rect x="96" y="316" width="44" height="24" rx="8"/>
+    <rect x="156" y="316" width="44" height="24" rx="8"/>
+    <rect x="216" y="316" width="44" height="24" rx="8"/>
+    <rect x="276" y="316" width="44" height="24" rx="8"/>
+    <path d="M338 316 H352 C376 316 396 328 408 342 H338 Z"/>
   </g>
-  <g stroke="#fff" stroke-width="22" stroke-linecap="round" fill="none">
-    <path d="M196 362 L160 446"/>
-    <path d="M316 362 L352 446"/>
-    <path d="M182 412 H330"/>
+  <g fill="#fff">
+    <circle cx="124" cy="398" r="14"/><circle cx="168" cy="398" r="14"/>
+    <circle cx="330" cy="398" r="14"/><circle cx="374" cy="398" r="14"/>
   </g>
+  <rect x="56" y="414" width="400" height="12" rx="6" fill="#fff"/>
 </svg>
