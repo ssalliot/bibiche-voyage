@@ -238,7 +238,7 @@ let D,V,cur;
 
 const city=id=>V.villes.find(c=>c.id===id);
 const gid=c=>c&&(c.g||c.id);
-const gname=g=>(V.villes.find(c=>gid(c)===g)||{}).nom||'';
+const gname=g=>(V.villes.find(c=>c.id===g)||V.villes.find(c=>gid(c)===g)||{}).nom||'';
 const gids=()=>[...new Set(V.villes.filter(c=>c.du&&V.guides[gid(c)]).map(gid))];
 const dayOf=s=>V.jours.find(j=>j.date===s);
 
