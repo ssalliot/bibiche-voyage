@@ -374,13 +374,13 @@ function guides(){
       <p>${esc(g.intro)}</p><span class="flag">${esc(c.pays)}</span><span style="color:var(--mute);font-size:14px">${esc(g.monnaie||'')}</span>
     </div></div>
     ${gigs?`<div class="box fl" style="border-color:var(--red)"><h3>Concerts rock et metal pendant ton séjour</h3>${gigs}${foldBtn(gl.length)}</div>`:''}
+    ${bars||restos?`<div class="${bars&&restos?'two':''}">${bars}${restos}</div>`:''}
+    <div class="box fl"><h3>À faire à ${esc(nom)}</h3><div class="acts">${(g.activites||[]).slice(0,MAX).map((a,i)=>`<a class="act${i>=VIS?' xtra':''}" href="${esc(a.u)}" target="_blank" rel="noopener"><b>${esc(a.nom)}</b><span>${esc(a.txt)}</span><em>Voir et réserver →</em></a>`).join('')}</div>${foldBtn(Math.min((g.activites||[]).length,MAX))}</div>
     <div class="box" id="${id}-walk"><div class="walkhead"><h3>City walk <span class="hand">${esc(w.duree||'')}</span></h3>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn agbtn" data-ag="${id}">Audioguide</button><a class="btn" href="${walkUrl(w.stops)}" target="_blank" rel="noopener">Itinéraire</a>
       <div class="nav2"><button aria-label="Arrêt précédent" data-sc="${id}" data-dir="-1">‹</button><button aria-label="Arrêt suivant" data-sc="${id}" data-dir="1">›</button></div></div></div>
       <div class="stops" id="${id}-stops" tabindex="0">${w.stops.map((s,i)=>`<article class="stop" id="${id}-s${i}"><div class="ph">${img(s.img,s.nom)}<span class="num">${i+1}</span></div><div class="bd"><h4>${esc(s.nom)}</h4><p>${esc(s.txt)}</p><a href="${maps(s.lat+','+s.lon)}" target="_blank" rel="noopener">Voir sur la carte</a></div></article>`).join('')}</div>
     </div>
-    ${bars||restos?`<div class="${bars&&restos?'two':''}">${bars}${restos}</div>`:''}
-    <div class="box fl"><h3>À faire à ${esc(nom)}</h3><div class="acts">${(g.activites||[]).slice(0,MAX).map((a,i)=>`<a class="act${i>=VIS?' xtra':''}" href="${esc(a.u)}" target="_blank" rel="noopener"><b>${esc(a.nom)}</b><span>${esc(a.txt)}</span><em>Voir et réserver →</em></a>`).join('')}</div>${foldBtn(Math.min((g.activites||[]).length,MAX))}</div>
     ${g.note?`<div class="tip"><span class="hand">Bon à savoir</span>${esc(g.note)}</div>`:''}
     </div></section>`}).join('');
 }
