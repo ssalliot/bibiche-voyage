@@ -174,6 +174,7 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 #ag button[aria-pressed=true]{background:#fff;color:var(--pine)}
 #ag svg{width:18px;height:18px;fill:currentColor;vertical-align:middle}
 #ag .gpsrow{grid-column:1/-1;font-size:13px;color:#cfe0d8}
+#ag .vrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#ag select{font:16px Inter,sans-serif;min-height:40px;max-width:100%;flex:1 1 180px;border-radius:10px;border:1.5px solid rgba(255,255,255,.35);background:var(--pine2);color:#fff;padding:6px 10px}#ag .vrow button{height:40px}
 @media(max-width:600px){#ag .wrap{grid-template-columns:1fr}#ag .ctl{justify-content:space-between}}
 @media(max-width:820px){.chero,.two{grid-template-columns:1fr}}
 </style>
@@ -188,6 +189,7 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
     <button id="aggps" aria-pressed="false">GPS auto</button>
     <button id="agx" aria-label="Fermer l'audioguide">Fermer</button>
   </div>
+  <div class="gpsrow vrow"><label for="agv">Voix</label> <select id="agv" aria-label="Choisir la voix"></select> <button id="agtest" type="button">Tester</button></div>
   <div class="gpsrow" id="agg">Écouteurs branchés, page ouverte : je te raconte chaque arrêt. Active « GPS auto » pour que la suite se lance quand tu arrives.</div>
 </div></div>
 
@@ -326,7 +328,12 @@ const ROM={I:1,V:5,X:10};
 const rom=r=>{let n=0;for(let i=0;i<r.length;i++){const v=ROM[r[i]],w=ROM[r[i+1]]||0;n+=v<w?-v:v}return n};
 const ORD=['','premier','deuxième','troisième','quatrième','cinquième','sixième','septième','huitième','neuvième','dixième','onzième','douzième','treizième','quatorzième','quinzième','seizième','dix-septième','dix-huitième','dix-neuvième','vingtième','vingt-et-unième'];
 const norm=t=>String(t).replace(/\b([IVX]+)e\b(\s*siècle)?/g,(m,r)=>ORD[rom(r)]?ORD[rom(r)]+' siècle':m).replace(/n°\s?/g,'numéro ').replace(/→/g,', puis ').replace(/[«»]/g,'').replace(/(\d)h(\d\d)/g,'$1 heures $2').replace(/\bkm\b/g,'kilomètres').replace(/ m\b/g,' mètres').replace(/\(([^)]*)\)/g,', $1,');
-function pickVoice(){const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));AG.voice=vs.find(v=>/fr-FR/i.test(v.lang)&&/(premium|enhanced|amélie|thomas|audrey|aurélie|google)/i.test(v.name))||vs.find(v=>/fr-FR/i.test(v.lang))||vs[0]||null}
+const FEM=/(audrey|aurélie|aurelie|amélie|amelie|marie|virginie|julie|denise|hortense|eloise|éloïse|céline|celine|léa|lea|chantal|google français|google french|female|femme)/i,MASC=/(thomas|daniel|nicolas|henri|paul|jacques|claude|male\b|homme)/i;
+function score(v){let n=0;if(/fr-FR|fr_FR/i.test(v.lang))n+=4;if(FEM.test(v.name))n+=10;if(MASC.test(v.name))n-=10;if(/premium/i.test(v.name))n+=6;if(/enhanced|améliorée|amelioree|natural|neural|online/i.test(v.name))n+=5;if(/google/i.test(v.name))n+=2;if(/compact|eloquence|grandma|grandpa|rocko|shelley|flo|sandy|reed/i.test(v.name))n-=8;return n}
+function frVoices(){return 'speechSynthesis' in window?speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang)).sort((a,b)=>score(b)-score(a)):[]}
+function pickVoice(){const vs=frVoices();let saved=null;try{saved=localStorage.getItem('bv-voice')}catch(e){}
+  AG.voice=vs.find(v=>v.voiceURI===saved)||vs[0]||null;
+  const sel=$('#agv');if(sel){sel.innerHTML=vs.length?vs.map(v=>`<option value="${esc(v.voiceURI)}"${AG.voice===v?' selected':''}>${esc(v.name)}${/fr-FR/i.test(v.lang)?'':' ('+esc(v.lang)+')'}</option>`).join(''):'<option>Voix du téléphone</option>'}}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 const rad=d=>d*Math.PI/180;
 const dist=(a,b)=>{const R=6371e3,dl=rad(b.lat-a.lat),dg=rad(b.lon-a.lon),x=Math.sin(dl/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
@@ -342,7 +349,7 @@ function say(txt,end){
   if(!('speechSynthesis' in window)){$('#agg').textContent="Ce navigateur ne sait pas lire à voix haute.";return}
   speechSynthesis.cancel();
   const parts=norm(txt).match(/[^.!?]+[.!?]*/g)||[txt];let k=0;
-  const next=()=>{if(k>=parts.length){AG.on=false;ico();end&&end();return}const u=new SpeechSynthesisUtterance(parts[k++].trim());u.lang='fr-FR';if(AG.voice)u.voice=AG.voice;u.rate=1;u.onend=()=>{if(AG.on)next()};u.onerror=()=>{AG.on=false;ico()};speechSynthesis.speak(u)};
+  const next=()=>{if(k>=parts.length){AG.on=false;ico();end&&end();return}const u=new SpeechSynthesisUtterance(parts[k++].trim());u.lang='fr-FR';if(AG.voice)u.voice=AG.voice;u.rate=.95;u.pitch=1;u.onend=()=>{if(AG.on)next()};u.onerror=()=>{AG.on=false;ico()};speechSynthesis.speak(u)};
   AG.on=true;ico();next();
 }
 function ico(){$('#agico').innerHTML=AG.on?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4v16l13-8z"/>'}
@@ -363,7 +370,7 @@ async function wake(){try{if('wakeLock' in navigator&&!AG.wake){AG.wake=await na
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('#ag').classList.contains('on'))wake()});
 function openAG(id){
   if(AG.c!==id){AG.c=id;AG.i=0;AG.done=new Set()}
-  $('#ag').classList.add('on');wake();play(AG.i);
+  pickVoice();$('#ag').classList.add('on');wake();play(AG.i);
 }
 function gps(onoff){
   AG.gps=onoff;$('#aggps').setAttribute('aria-pressed',onoff);
@@ -382,6 +389,8 @@ $('#agplay').addEventListener('click',()=>{if(AG.on){AG.on=false;speechSynthesis
 $('#agnext').addEventListener('click',()=>{const n=stopsOf(AG.c).length;if(AG.i<n-1)play(AG.i+1)});
 $('#agprev').addEventListener('click',()=>{if(AG.i>0)play(AG.i-1);else play(0)});
 $('#aggps').addEventListener('click',()=>gps(!AG.gps));
+$('#agv').addEventListener('change',e=>{AG.voice=frVoices().find(v=>v.voiceURI===e.target.value)||AG.voice;try{localStorage.setItem('bv-voice',e.target.value)}catch(x){}say("Bonjour les Bibiches, c'est moi qui vous guiderai pendant la balade.")});
+$('#agtest').addEventListener('click',()=>say("Bonjour les Bibiches, c'est moi qui vous guiderai pendant la balade."));
 $('#agx').addEventListener('click',()=>{AG.on=false;speechSynthesis.cancel();ico();gps(false);$('#ag').classList.remove('on');document.querySelectorAll('.stop.now').forEach(e=>e.classList.remove('now'));try{AG.wake?.release()}catch(e){}});
 
 function defDay(){return dayOf(today)?today:(today<V.debut?V.debut:V.jours[V.jours.length-1].date)}
