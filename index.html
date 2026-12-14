@@ -74,7 +74,7 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 #jour{padding:34px 0 10px}
 .sect-t{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .sect-t h2{font-size:clamp(28px,4vw,40px)}
-.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.days{position:relative;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
 .chip{flex:none;scroll-snap-align:start;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 12px;min-width:74px;min-height:44px;text-align:center;cursor:pointer;font:inherit}
 .chip small{display:block;color:var(--mute);font-size:12px}
 .chip b{font:800 18px/1.1 Archivo,sans-serif}
@@ -299,7 +299,11 @@ function mini(){
 
 function days(){
   $('#days').innerHTML=V.jours.map(j=>{const d=pd(j.date);return `<button class="chip${j.date===cur?' on':''}${j.date===today?' today':''}" role="tab" aria-selected="${j.date===cur}" data-d="${j.date}"><small>${JOURS[d.getDay()]}</small><b>${d.getDate()}</b><small>${esc(city(j.ville)?.nom||'')}</small></button>`}).join('');
-  $('#days').querySelector('.on')?.scrollIntoView({block:'nearest',inline:'center'});
+  centerDay();
+}
+function centerDay(){
+  const f=()=>{const b=$('#days'),o=b&&b.querySelector('.on');if(!o||!b.clientWidth)return;b.scrollLeft=Math.max(0,o.offsetLeft-(b.clientWidth-o.offsetWidth)/2)};
+  f();requestAnimationFrame(f);setTimeout(f,120);setTimeout(f,400);
 }
 function daycard(){
   const j=dayOf(cur),c=city(j.ville),g0=gid(c),g=V.guides[g0];
@@ -557,7 +561,7 @@ function view(){
   document.body.classList.toggle('sub',v.id!=='jour');
   document.querySelectorAll('#navtop a').forEach(a=>{const on=a.getAttribute('href')==='#'+v.id;a.toggleAttribute('aria-current',on);if(on){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}});
   if(h!==v.id)document.getElementById(h)?.scrollIntoView();else scrollTo(0,0);
-  if(v.id==='jour'){goToday();$('#days .on')?.scrollIntoView({block:'nearest',inline:'center'})}
+  if(v.id==='jour'){goToday();centerDay()}
 }
 function setTrip(t,keepHash){
   if(AG.c){AG.on=false;try{speechSynthesis.cancel()}catch(e){};gps(false);$('#ag').classList.remove('on');AG.c=null}
