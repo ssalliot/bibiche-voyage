@@ -384,11 +384,26 @@ function transition(id,i){
   const m=dist(a,b)*1.3,min=Math.max(1,Math.round(m/75));
   return ` Prochain arrêt, c'est ${b.nom}, et c'est à ${min} minute${min>1?'s':''} à pied. `+(AG.gps?"Marche tranquillement, je reprends dès que tu y es.":"Appuie sur suivant quand tu y es.");
 }
+/* iPhone/iPad : la voix ne sort que si l'audio a été « débloqué » par un geste, et le bouton silencieux coupe la synthèse vocale.
+   On joue donc en boucle un son silencieux (bascule l'audio en mode lecture) et une première phrase vide pendant le geste. */
+function silence(){
+  if(AG.sil)return AG.sil;
+  const sr=8000,n=sr,buf=new ArrayBuffer(44+n*2),d=new DataView(buf),w=(o,t)=>{for(let i=0;i<t.length;i++)d.setUint8(o+i,t.charCodeAt(i))};
+  w(0,'RIFF');d.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,sr,true);d.setUint32(28,sr*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n*2,true);
+  const a=new Audio(URL.createObjectURL(new Blob([buf],{type:'audio/wav'})));a.loop=true;a.setAttribute('playsinline','');AG.sil=a;return a;
+}
+function unlock(){
+  try{const p=silence().play();p&&p.catch(()=>{})}catch(e){}
+  if(AG.unlocked||!('speechSynthesis' in window))return;
+  try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);AG.unlocked=true}catch(e){}
+}
 function say(txt,end){
   if(!('speechSynthesis' in window)){$('#agg').textContent="Ce navigateur ne sait pas lire à voix haute.";return}
-  speechSynthesis.cancel();
+  unlock();
+  if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();
+  try{speechSynthesis.resume()}catch(e){}
   const parts=norm(txt).match(/[^.!?]+[.!?]*/g)||[txt];let k=0;
-  const next=()=>{if(k>=parts.length){AG.on=false;ico();end&&end();return}const u=new SpeechSynthesisUtterance(parts[k++].trim());u.lang='fr-FR';if(AG.voice)u.voice=AG.voice;u.rate=.95;u.pitch=1;u.onend=()=>{if(AG.on)next()};u.onerror=()=>{AG.on=false;ico()};speechSynthesis.speak(u)};
+  const next=()=>{if(k>=parts.length){AG.on=false;ico();end&&end();return}const u=new SpeechSynthesisUtterance(parts[k++].trim());AG.u=u;u.lang='fr-FR';if(AG.voice)u.voice=AG.voice;u.rate=.95;u.pitch=1;u.onend=()=>{if(AG.on)next()};u.onerror=ev=>{if(ev&&/interrupt|cancel/.test(ev.error||''))return;AG.on=false;ico()};speechSynthesis.speak(u)};
   AG.on=true;ico();next();
 }
 function ico(){$('#agico').innerHTML=AG.on?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4v16l13-8z"/>'}
@@ -423,14 +438,14 @@ function gps(onoff){
     if(d<Math.max(35,p.coords.accuracy||0)&&!AG.done.has(AG.i+1)&&!speechSynthesis.speaking)play(AG.i+1);
   },e=>{$('#agg').textContent="Je n'ai pas accès à ta position : autorise la localisation pour ce site dans les réglages de Safari.";gps(false)},{enableHighAccuracy:true,maximumAge:5000});
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ag]');if(b)openAG(b.dataset.ag)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ag]');if(b){unlock();openAG(b.dataset.ag)}});
 $('#agplay').addEventListener('click',()=>{if(AG.on){AG.on=false;speechSynthesis.cancel();ico()}else play(AG.i)});
 $('#agnext').addEventListener('click',()=>{const n=stopsOf(AG.c).length;if(AG.i<n-1)play(AG.i+1)});
 $('#agprev').addEventListener('click',()=>{if(AG.i>0)play(AG.i-1);else play(0)});
 $('#aggps').addEventListener('click',()=>gps(!AG.gps));
 $('#agv').addEventListener('change',e=>{AG.voice=frVoices().find(v=>v.voiceURI===e.target.value)||AG.voice;try{localStorage.setItem('bv-voice',e.target.value)}catch(x){}say("Bonjour les Bibiches, c'est moi qui vous guiderai pendant la balade.")});
 $('#agtest').addEventListener('click',()=>say("Bonjour les Bibiches, c'est moi qui vous guiderai pendant la balade."));
-$('#agx').addEventListener('click',()=>{AG.on=false;speechSynthesis.cancel();ico();gps(false);$('#ag').classList.remove('on');document.querySelectorAll('.stop.now').forEach(e=>e.classList.remove('now'));try{AG.wake?.release()}catch(e){}});
+$('#agx').addEventListener('click',()=>{AG.on=false;speechSynthesis.cancel();try{AG.sil&&AG.sil.pause()}catch(e){}ico();gps(false);$('#ag').classList.remove('on');document.querySelectorAll('.stop.now').forEach(e=>e.classList.remove('now'));try{AG.wake?.release()}catch(e){}});
 
 function defDay(){return dayOf(today)?today:(today<V.debut?V.debut:V.jours[V.jours.length-1].date)}
 function goToday(){const t=iso(new Date());if(t!==today){today=t;header2()}pick(defDay())}
