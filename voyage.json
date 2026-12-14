@@ -1,0 +1,337 @@
+{
+  "maj": "2026-12-14",
+  "titre": "Les Bibiches plein d'en-trains",
+  "sousTitre": "Paris · Zurich · St-Moritz · Varenna · Innsbruck · Salzbourg · Vienne · Paris",
+  "debut": "2026-12-19",
+  "fin": "2027-01-03",
+  "villes": [
+    {"id": "paris", "nom": "Paris", "pays": "FR", "lat": 48.8566, "lon": 2.3522},
+    {"id": "zurich", "nom": "Zurich", "pays": "CH", "lat": 47.3769, "lon": 8.5417, "du": "2026-12-19", "au": "2026-12-22"},
+    {"id": "stmoritz", "nom": "St-Moritz", "pays": "CH", "lat": 46.4983, "lon": 9.8392, "du": "2026-12-22", "au": "2026-12-24"},
+    {"id": "varenna", "nom": "Varenna", "pays": "IT", "lat": 46.0103, "lon": 9.2836, "du": "2026-12-24", "au": "2026-12-27"},
+    {"id": "innsbruck", "nom": "Innsbruck", "pays": "AT", "lat": 47.2692, "lon": 11.4041, "du": "2026-12-27", "au": "2026-12-29"},
+    {"id": "salzburg", "nom": "Salzbourg", "pays": "AT", "lat": 47.8095, "lon": 13.055, "du": "2026-12-29", "au": "2026-12-31"},
+    {"id": "vienne", "nom": "Vienne", "pays": "AT", "lat": 48.2082, "lon": 16.3738, "du": "2026-12-31", "au": "2027-01-03"}
+  ],
+  "jours": [
+    {"date": "2026-12-19", "ville": "zurich", "titre": "Paris → Zurich",
+     "trajets": [{"mode": "train", "dep": "10:22", "de": "Paris Gare de Lyon", "arr": "14:26", "a": "Zurich HB", "info": "Billets dans l'appli Cartes (iCloud)"}],
+     "programme": ["Arrivée à Zurich en milieu d'après-midi", "Installation à l'hôtel, première balade dans la vieille ville"],
+     "hotel": {"nom": "VISIONAPARTMENTS Zweierstrasse", "q": "VISIONAPARTMENTS Zweierstrasse Zürich"}},
+    {"date": "2026-12-20", "ville": "zurich", "titre": "Zurich",
+     "programme": ["Visite de la ville (city walk ci-dessous)", "Minigolf"],
+     "hotel": {"nom": "VISIONAPARTMENTS Zweierstrasse", "q": "VISIONAPARTMENTS Zweierstrasse Zürich"}},
+    {"date": "2026-12-21", "ville": "zurich", "titre": "Zurich · Mont Titlis",
+     "programme": ["8h00 : excursion au Mont Titlis (billet GetYourGuide)"],
+     "hotel": {"nom": "VISIONAPARTMENTS Zweierstrasse", "q": "VISIONAPARTMENTS Zweierstrasse Zürich"}},
+    {"date": "2026-12-22", "ville": "stmoritz", "titre": "Zurich → St-Moritz",
+     "trajets": [
+       {"mode": "train", "num": "InterCity 765", "dep": "10:07", "de": "Zürich HB", "arr": "11:11", "a": "Landquart", "info": "Réservation de siège non requise"},
+       {"mode": "train", "num": "RegioExpress 1035", "dep": "11:20", "de": "Landquart", "arr": "13:12", "a": "St-Moritz", "info": "Réservation de siège non requise"}],
+     "programme": ["Trajet par la ligne de l'Albula (viaducs classés UNESCO)", "Fin d'après-midi : tour du lac gelé"],
+     "hotel": {"nom": "Airbnb St-Moritz", "q": "St. Moritz"}},
+    {"date": "2026-12-23", "ville": "stmoritz", "titre": "St-Moritz",
+     "programme": ["Midi : resto d'altitude", "13h30 : Piz Nair (confirmé par mail)", "20h00 : fondue au Restaurant Stüvetta (confirmé)"],
+     "lieux": [{"nom": "Piz Nair", "q": "Piz Nair St. Moritz"}, {"nom": "Restaurant Stüvetta", "q": "Restaurant Stüvetta St. Moritz"}],
+     "hotel": {"nom": "Airbnb St-Moritz", "q": "St. Moritz"}},
+    {"date": "2026-12-24", "ville": "varenna", "titre": "St-Moritz → Varenna",
+     "trajets": [
+       {"mode": "train", "num": "Bernina", "dep": "15:30", "de": "St-Moritz", "arr": "18:00", "a": "Tirano", "info": "Billets dans l'appli Cartes (iCloud)"},
+       {"mode": "train", "dep": "18:08", "de": "Tirano", "arr": "19:34", "a": "Varenna-Esino", "info": "Ou 19h08 → 20h34. Réservation non requise"}],
+     "programme": ["Matinée libre à St-Moritz", "Ligne de la Bernina : glacier, Alp Grüm, viaduc hélicoïdal de Brusio", "Réveillon à Varenna"],
+     "hotel": {"nom": "Hotel Tosca House 2", "q": "Tosca House Varenna"}},
+    {"date": "2026-12-25", "ville": "varenna", "titre": "Varenna · Noël",
+     "programme": ["Activité à caler"],
+     "hotel": {"nom": "Hotel Tosca House 2", "q": "Tosca House Varenna"}},
+    {"date": "2026-12-26", "ville": "varenna", "titre": "Varenna",
+     "programme": ["Activité à caler"],
+     "hotel": {"nom": "Hotel Tosca House 2", "q": "Tosca House Varenna"}},
+    {"date": "2026-12-27", "ville": "innsbruck", "titre": "Varenna → Innsbruck",
+     "trajets": [
+       {"mode": "train", "num": "Trenord 2817", "dep": "08:35", "de": "Varenna-Esino", "arr": "09:41", "a": "Milano Centrale", "info": "Réservation non requise"},
+       {"mode": "train", "num": "Trenord 2621", "dep": "10:24", "de": "Milano Centrale", "arr": "12:17", "a": "Verona Porta Nuova", "info": "Réservation non requise"},
+       {"mode": "train", "num": "Railjet 84", "dep": "13:01", "de": "Verona Porta Nuova", "arr": "16:32", "a": "Innsbruck Hbf", "info": "Places réservées (iCloud)"}],
+     "programme": ["Grosse journée de train : passage du col du Brenner", "Soirée dans la vieille ville illuminée"],
+     "hotel": {"nom": "Hotel Neue Post", "q": "Hotel Neue Post Innsbruck"}},
+    {"date": "2026-12-28", "ville": "innsbruck", "titre": "Innsbruck",
+     "programme": ["Activité à caler"],
+     "hotel": {"nom": "Hotel Neue Post", "q": "Hotel Neue Post Innsbruck"}},
+    {"date": "2026-12-29", "ville": "salzburg", "titre": "Innsbruck → Salzbourg",
+     "trajets": [{"mode": "train", "num": "Railjet Xpress 161", "dep": "10:17", "de": "Innsbruck Hbf", "arr": "12:03", "a": "Salzburg Hbf", "info": "Réservation non requise. Trains suivants : 11h17, 12h17"}],
+     "programme": ["Après-midi : city walk dans la vieille ville"],
+     "hotel": {"nom": "a&o Salzburg Hauptbahnhof", "q": "a&o Salzburg Hauptbahnhof"}},
+    {"date": "2026-12-30", "ville": "salzburg", "titre": "Salzbourg",
+     "programme": ["Activité à caler"],
+     "hotel": {"nom": "a&o Salzburg Hauptbahnhof", "q": "a&o Salzburg Hauptbahnhof"}},
+    {"date": "2026-12-31", "ville": "vienne", "titre": "Salzbourg → Vienne · Saint-Sylvestre",
+     "trajets": [{"mode": "train", "num": "Railjet Xpress 765", "dep": "10:07", "de": "Salzburg Hbf", "arr": "12:32", "a": "Wien Hbf", "info": "Réservation non requise. Trains suivants : 11h07, 12h07"}],
+     "programme": ["Soir : Silvesterpfad, la grande fête de rue du Nouvel An dans le centre", "Minuit : la cloche Pummerin de la cathédrale Saint-Étienne sonne la nouvelle année"],
+     "hotel": {"nom": "Hotel Bellevue Wien", "q": "Hotel Bellevue Wien"}},
+    {"date": "2027-01-01", "ville": "vienne", "titre": "Vienne · Jour de l'An",
+     "programme": ["Activité à caler (beaucoup de commerces fermés, les musées ouvrent souvent)"],
+     "hotel": {"nom": "Hotel Bellevue Wien", "q": "Hotel Bellevue Wien"}},
+    {"date": "2027-01-02", "ville": "vienne", "titre": "Vienne",
+     "programme": ["Activité à caler"],
+     "hotel": {"nom": "Hotel Bellevue Wien", "q": "Hotel Bellevue Wien"}},
+    {"date": "2027-01-03", "ville": "paris", "titre": "Vienne → Paris",
+     "trajets": [
+       {"mode": "train", "num": "WESTbahn WB 962", "dep": "08:08", "de": "Wien Hütteldorf", "arr": "14:42", "a": "Stuttgart Hbf", "info": "Places réservées (iCloud). Départ de Hütteldorf, pas de Wien Hbf"},
+       {"mode": "train", "num": "TGV INOUI 9584", "dep": "14:54", "de": "Stuttgart Hbf", "arr": "18:06", "a": "Paris Est", "info": "Places réservées (iCloud). Correspondance de 12 min"}],
+     "programme": ["Retour à la maison"]}
+  ],
+  "guides": {
+    "zurich": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Altstadt_Z%C3%BCrich_2015.jpg/800px-Altstadt_Z%C3%BCrich_2015.jpg",
+      "intro": "La plus grande ville de Suisse, posée au bout du lac et coupée en deux par la Limmat. Vieille ville médiévale, banques discrètes, et une vraie scène rock dans les caves du Niederdorf et vers la Langstrasse.",
+      "monnaie": "Franc suisse (CHF)",
+      "walk": {
+        "duree": "2 h · 3,5 km à pied",
+        "stops": [
+          {"nom": "Gare centrale (Hauptbahnhof)", "lat": 47.37817, "lon": 8.54018, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Zuerich_Hauptbahnhof-2.jpg/800px-Zuerich_Hauptbahnhof-2.jpg", "txt": "La gare la plus fréquentée de Suisse, inaugurée en 1871. Lève les yeux dans le grand hall : l'ange coloré suspendu est « L'Ange protecteur » de Niki de Saint Phalle."},
+          {"nom": "Bahnhofstrasse", "lat": 47.37139, "lon": 8.53865, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Bahnhofstrasse-2019.jpg/800px-Bahnhofstrasse-2019.jpg", "txt": "1,4 km entre la gare et le lac, l'une des rues commerçantes les plus chères du monde. Sous tes pieds dorment une bonne partie des coffres des banques suisses. En décembre, les guirlandes « Lucy » illuminent toute la rue."},
+          {"nom": "Lindenhof", "lat": 47.37301, "lon": 8.54072, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Lindenhof_-_Schipfe_-_Limmat_-_Limmatquai_2012-09-27_15-20-09.jpg/800px-Lindenhof_-_Schipfe_-_Limmat_-_Limmatquai_2012-09-27_15-20-09.jpg", "txt": "La colline où tout a commencé : un fort romain, puis un palais carolingien. Aujourd'hui une place plantée de tilleuls avec le plus beau point de vue sur la Limmat, le Niederdorf et l'université. Des habitués y jouent aux échecs géants."},
+          {"nom": "Église Saint-Pierre", "lat": 47.37087, "lon": 8.54095, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Kirche_St._Peter_Z%C3%BCrich.jpg/800px-Kirche_St._Peter_Z%C3%BCrich.jpg", "txt": "Regarde son clocher : son cadran d'horloge, 8,7 m de diamètre, est le plus grand d'Europe. Pendant des siècles, le guetteur du feu vivait dans la tour."},
+          {"nom": "Fraumünster", "lat": 47.36972, "lon": 8.54111, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Z%C3%BCrich_Switzerland-M%C3%BCnsterbr%C3%BCcke-and-Fraum%C3%BCnster-01_%28cropped%29.jpg/800px-Z%C3%BCrich_Switzerland-M%C3%BCnsterbr%C3%BCcke-and-Fraum%C3%BCnster-01_%28cropped%29.jpg", "txt": "Abbaye de femmes fondée en 853 par Louis le Germanique, petit-fils de Charlemagne. À l'intérieur (payant) : les cinq vitraux de Marc Chagall (1970), bleus et verts, à voir de jour."},
+          {"nom": "Grossmünster", "lat": 47.37014, "lon": 8.54399, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Grossm%C3%BCnster_-_M%C3%BCnsterhof_2014-05-23_12-08-43.JPG/800px-Grossm%C3%BCnster_-_M%C3%BCnsterhof_2014-05-23_12-08-43.JPG", "txt": "Les tours jumelles, emblème de Zurich. La légende dit que le cheval de Charlemagne s'est agenouillé ici sur les tombes des saints patrons. C'est de cette chaire que Zwingli a lancé la Réforme suisse en 1519. On peut monter dans la tour Karlsturm."},
+          {"nom": "Niederdorf et Cabaret Voltaire", "lat": 47.37167, "lon": 8.54389, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/1916_Marcel_S%C5%82odki_Cabaret-Voltaire.jpg/800px-1916_Marcel_S%C5%82odki_Cabaret-Voltaire.jpg", "txt": "Ruelles piétonnes, bars et cafés. Au 1 Spiegelgasse, le Cabaret Voltaire : le mouvement Dada y est né en 1916. Lénine habitait quelques maisons plus haut, au n°14. Le bar metal Ebrietas est à 5 minutes."},
+          {"nom": "Bellevue et Opéra", "lat": 47.36500, "lon": 8.54694, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Opernhaus_Z%C3%BCrich_-_Sechsel%C3%A4utenplatz_2013-08-31_18-30-40.JPG/800px-Opernhaus_Z%C3%BCrich_-_Sechsel%C3%A4utenplatz_2013-08-31_18-30-40.JPG", "txt": "Fin de balade au bord du lac. Sur la Sechseläutenplatz, devant l'Opéra, on brûle chaque printemps le Böögg, un bonhomme de neige bourré d'explosifs : plus sa tête explose vite, plus l'été sera beau. En décembre, la place accueille un village de Noël."}
+        ]
+      },
+      "bars": [
+        {"nom": "Ebrietas", "txt": "Bar metal et rock du Niederdorf, cave voûtée du XVIIIe peinte en noir où jouent des groupes (hardcore, heavy, punk). La musique y est lourde, toujours.", "q": "Ebrietas Zähringerstrasse 39 Zürich", "u": "https://www.hellozurich.ch/en/location/ebrietas.html"},
+        {"nom": "Kater", "txt": "Bar rock sombre et sans chichi : bières pas chères, banquettes, souvenirs de groupes locaux. DJ le samedi et le lundi, c'est soirée metal (bonne nouvelle : le 21 déc. est un lundi).", "q": "Kater Bar Kanonengasse 33 Zürich", "u": "https://www.inyourpocket.com/switzerland/zurich/venues/kater"},
+        {"nom": "Gonzo", "txt": "Petit club rock en sous-sol aux murs rouges, ambiance décontractée. Souvent la queue pour y descendre, mais ça vaut le coup.", "q": "Gonzo Club Zürich", "u": "https://www.inyourpocket.com/switzerland/zurich/venues/gonzo"},
+        {"nom": "Acapulco", "txt": "« Dernier refuge du bon rock honnête » d'après Time Out : baby-foot au sous-sol et karaoké le dimanche soir.", "q": "Acapulco Bar Neugasse 56 Zürich", "u": "https://www.timeout.com/switzerland/bars-and-pubs/acapulco"},
+        {"nom": "Züri Bar", "txt": "Bar d'habitués où il n'y a que du rock. Les clients ont l'air rudes, ils sont plutôt sympas.", "q": "Züri Bar Zürich", "u": "https://www.inyourpocket.com/switzerland/zurich/venues/zuri-bar"}
+      ],
+      "restos": [
+        {"nom": "Zeughauskeller", "txt": "Ancien arsenal de 1487 transformé en brasserie : saucisses, rösti, émincé zurichois. Le grand classique.", "q": "Zeughauskeller Zürich", "u": "https://www.zeughauskeller.ch"},
+        {"nom": "Zunfthaus zur Waag", "txt": "Maison de corporation du XIIIe face au Fraumünster. Plus chic : le Zürcher Geschnetzeltes (veau à la crème) y est réputé.", "q": "Zunfthaus zur Waag Zürich", "u": "https://www.zunfthaus-zur-waag.ch"},
+        {"nom": "Le Dézaley", "txt": "Fondue et spécialités vaudoises dans une maison ancienne du Niederdorf.", "q": "Le Dezaley Zürich", "u": "https://www.le-dezaley.ch"},
+        {"nom": "Rheinfelder Bierhalle", "txt": "Brasserie populaire et pas chère du Niederdorf, célèbre pour son cordon-bleu géant « Jumbo ».", "q": "Rheinfelder Bierhalle Zürich", "u": ""},
+        {"nom": "Swiss Chuchi", "txt": "Fondue et raclette dans le Niederdorf (Hotel Adler), parfait un soir de froid.", "q": "Swiss Chuchi Zürich", "u": "https://www.hotel-adler.ch"}
+      ],
+      "concerts": [
+        {"date": "2026-12-20", "nom": "Hecht", "lieu": "X-TRA (Limmathaus)", "heure": "20:00", "txt": "Pop-rock suisse alémanique, gros succès local. Pas metal, mais une vraie salle rock.", "u": "https://zuri.net/de/zurich/agenda/konzerte/20-12-2026"},
+        {"date": "2026-12-20", "nom": "Soirée hardcore", "lieu": "Dynamo", "heure": "19:30", "txt": "Plateau hardcore avec des groupes de Stuttgart et de Lucerne, dans le centre culturel alternatif au bord de la Limmat.", "u": "https://zuri.net/de/zurich/agenda/konzerte/20-12-2026"},
+        {"date": "2026-12-21", "nom": "Soirée metal au Kater", "lieu": "Kater", "heure": "soir", "txt": "Pas un concert, mais le lundi le Kater passe du metal.", "u": "https://www.inyourpocket.com/switzerland/zurich/venues/kater"}
+      ],
+      "activites": [
+        {"nom": "Mont Titlis (déjà réservé le 21)", "txt": "Téléphérique rotatif Rotair, glacier, pont suspendu Cliff Walk à 3 000 m.", "u": "https://www.titlis.ch"},
+        {"nom": "Lindt Home of Chocolate", "txt": "Musée du chocolat à Kilchberg, avec une fontaine de chocolat de 9 m. 15 min de train depuis la gare.", "u": "https://www.lindt-home-of-chocolate.com"},
+        {"nom": "Uetliberg", "txt": "La montagne de Zurich : 20 min de train S10, vue sur la ville, le lac et les Alpes.", "u": "https://www.uetliberg.ch"},
+        {"nom": "Croisière sur le lac", "txt": "Petits bateaux de la ZSG depuis le Bürkliplatz, même en hiver.", "u": "https://www.zsg.ch"},
+        {"nom": "Visites et excursions sur GetYourGuide", "txt": "Toutes les idées autour de Zurich.", "u": "https://www.getyourguide.fr/s/?q=Zurich"}
+      ],
+      "note": "Les commerces ferment tôt le samedi et sont fermés le dimanche. Le minigolf du 20 : réserver si c'est un minigolf couvert."
+    },
+    "stmoritz": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Exterior_Winter_2016_17_Fotograf_Romano_Salis_%2821%29.jpg/800px-Exterior_Winter_2016_17_Fotograf_Romano_Salis_%2821%29.jpg",
+      "intro": "La station chic de l'Engadine, à 1 800 m, au bord d'un lac qui gèle tout l'hiver. Elle a accueilli deux fois les Jeux olympiques d'hiver (1928 et 1948) et revendique l'invention du tourisme d'hiver.",
+      "monnaie": "Franc suisse (CHF)",
+      "walk": {
+        "duree": "1 h 30 · 3 km à pied (ça monte entre le lac et le village)",
+        "stops": [
+          {"nom": "Gare et bord du lac", "lat": 46.49835, "lon": 9.84584, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/St._Moritzersee_2006.jpg/800px-St._Moritzersee_2006.jpg", "txt": "Terminus des lignes de l'Albula et de la Bernina, classées au patrimoine mondial de l'UNESCO en 2008. En hiver le lac gèle sur 50 cm : on y organise des courses de chevaux sur neige (White Turf, en février), du polo et même du cricket."},
+          {"nom": "Hôtel Kulm et Badrutt's Palace", "lat": 46.49700, "lon": 9.84100, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Badrutt%27s_Palace.jpg/800px-Badrutt%27s_Palace.jpg", "txt": "En 1864, l'hôtelier Johannes Badrutt (Kulm Hotel) parie avec des Anglais : s'ils viennent l'hiver et n'aiment pas, il paie le voyage. Ils restent jusqu'à Pâques. Naissance du tourisme d'hiver. Le Palace, avec sa tour, a été construit par son fils en 1896."},
+          {"nom": "Tour penchée", "lat": 46.49820, "lon": 9.83800, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Exterior_Winter_2016_17_Fotograf_Romano_Salis_%2821%29.jpg/800px-Exterior_Winter_2016_17_Fotograf_Romano_Salis_%2821%29.jpg", "txt": "Seul reste de l'église Saint-Maurice (XIIe siècle). Le terrain glisse : la tour penche d'environ 5,5°, plus que celle de Pise."},
+          {"nom": "Musée Segantini", "lat": 46.49258, "lon": 9.83333, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Segantini_Museum.jpg/800px-Segantini_Museum.jpg", "txt": "Bâtiment à coupole de 1908 dédié à Giovanni Segantini, le peintre des Alpes. On y voit son grand triptyque « Devenir, Être, Passer »."},
+          {"nom": "Piste du Cresta Run", "lat": 46.50257, "lon": 9.84505, "img": "https://upload.wikimedia.org/wikipedia/commons/9/95/Image-Start_Cresta.jpg", "txt": "Piste de glace naturelle de 1885 : on la dévale à plat ventre, tête la première, sur une luge « skeleton » à plus de 120 km/h. Le club est réservé aux membres, mais on peut regarder depuis le bord."},
+          {"nom": "St. Moritz Bad et la source", "lat": 46.48950, "lon": 9.83500, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/St._Moritzersee_2006.jpg/800px-St._Moritzersee_2006.jpg", "txt": "Avant le ski, St-Moritz était une ville d'eau : sa source minérale était déjà captée à l'âge du bronze, il y a 3 000 ans. Retour au village par le bord du lac."}
+        ]
+      },
+      "bars": [
+        {"nom": "Bobby's Pub", "txt": "Pub à l'anglaise ouvert depuis les années 1980 : bières, billard, fléchettes, musique pop-rock. Le plus rock de la station (12h à 1h30).", "q": "Bobby's Pub Via dal Bagn 50a St. Moritz", "u": "https://www.stmoritz.com/en/directory/restaurants/bobbys-pub"},
+        {"nom": "Devil's Place", "txt": "Le bar à whisky le mieux fourni au monde (2 500 références, inscrit au Guinness), à l'Hôtel Waldhaus am See. Ouvert dès 16h.", "q": "Devil's Place Waldhaus am See St. Moritz", "u": "https://www.stmoritz.com/en/directory/bars-nightlife/devils-place"},
+        {"nom": "Bars de l'Hôtel Schweizerhof", "txt": "Trois bars dans le même hôtel, du plus calme au plus animé : c'est là que l'après-ski déborde.", "q": "Hotel Schweizerhof St. Moritz", "u": ""}
+      ],
+      "barsNote": "Pas de vrai bar rock ou metal à St-Moritz : c'est une station de luxe. Voici les trois adresses les plus sympas.",
+      "restos": [
+        {"nom": "Stüvetta (réservé le 23 à 20h)", "txt": "Votre dîner fondue réservé : ambiance de stube engadinoise.", "q": "Restaurant Stüvetta St. Moritz", "u": ""},
+        {"nom": "Veltlinerkeller", "txt": "« Le classique des classiques » de St-Moritz, maison familiale : pizzoccheri, risotto, grillades au charbon de bois.", "q": "Restaurant Veltlinerkeller Via dal Bagn 11 St. Moritz", "u": "https://www.stmoritz.com/en/directory/restaurants/restaurant-veltlinerkeller"},
+        {"nom": "Lärchen", "txt": "Cuisine simple et régionale : capuns, pizzoccheri, raclette, fondue viande ou fromage.", "q": "Lärchen Restaurant Via Maistra 50 St. Moritz", "u": "https://www.graubuenden.ch/en/gastronomy/larchen-restaurant"},
+        {"nom": "Chesa Veglia : Patrizier Stuben", "txt": "Dans une ferme engadinoise de 1658, stubes rustiques depuis 1936. Plus cher.", "q": "Chesa Veglia St. Moritz", "u": "https://www.app.graubuenden.ch/en/chesa-veglia-patrizier-stuben"},
+        {"nom": "Heimatli", "txt": "Classiques suisses et plats régionaux, dont les Pizokel engadinois au séré.", "q": "Heimatli St. Moritz", "u": "https://graubuenden.ch/en/gastronomy/heimatli"}
+      ],
+      "concerts": [],
+      "concertsNote": "Aucun concert rock ou metal trouvé à St-Moritz le 22 ou le 23 décembre.",
+      "activites": [
+        {"nom": "Piz Nair (réservé le 23)", "txt": "Funiculaire puis téléphérique jusqu'à 3 057 m, vue sur toute l'Engadine.", "u": "https://www.mountains.ch"},
+        {"nom": "Muottas Muragl", "txt": "Funiculaire historique, la vue la plus célèbre sur les lacs de l'Engadine, piste de luge.", "u": "https://www.mountains.ch"},
+        {"nom": "Bob Olympique : course invité", "txt": "Seule piste de bob naturelle au monde, on descend en passager derrière un pilote.", "u": "https://www.olympia-bobrun.ch"},
+        {"nom": "Patin sur le lac gelé", "txt": "Location de patins sur place quand la glace est ouverte.", "u": "https://www.stmoritz.com"},
+        {"nom": "Excursions sur GetYourGuide", "txt": "Bernina Express, Diavolezza, traîneaux…", "u": "https://www.getyourguide.fr/s/?q=St.%20Moritz"}
+      ],
+      "note": "Le 24, le train de la Bernina part à 15h30 : assieds-toi à droite au départ pour le glacier et le lac Bianco."
+    },
+    "varenna": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Varenna_20260811.jpg/800px-Varenna_20260811.jpg",
+      "intro": "Village de pêcheurs aux maisons colorées sur la rive est du lac de Côme, face à Bellagio. En hiver, c'est calme, presque à vous : beaucoup de restos ferment pour la saison, réservez Noël à l'avance.",
+      "monnaie": "Euro",
+      "walk": {
+        "duree": "1 h 30 à 2 h · 4 km, avec une montée vers le château",
+        "stops": [
+          {"nom": "Château de Vezio", "lat": 46.01083, "lon": 9.28667, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Castillo_de_Vezio%2C_Varenna%2C_Italia%2C_2016-06-25%2C_DD_01.jpg/800px-Castillo_de_Vezio%2C_Varenna%2C_Italia%2C_2016-06-25%2C_DD_01.jpg", "txt": "20 min de montée par un sentier depuis la gare. Tour de guet médiévale (la légende l'attribue à la reine lombarde Théodelinde) avec une vue sur les trois branches du lac. Des statues de plâtre « fantômes » hantent le jardin. Horaires d'hiver réduits : vérifier."},
+          {"nom": "Piazza San Giorgio", "lat": 46.01010, "lon": 9.28424, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/830VarennaSGiorgio.JPG/800px-830VarennaSGiorgio.JPG", "txt": "Cœur du village. L'église San Giorgio (XIVe) porte sur sa façade un saint Christophe géant : on croyait que le regarder protégeait de la mort subite dans la journée."},
+          {"nom": "Villa Monastero", "lat": 46.00890, "lon": 9.28330, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Villa_monastero.jpg/800px-Villa_monastero.jpg", "txt": "Ancien couvent cistercien du XIIe transformé en villa. Son jardin botanique s'étire sur 2 km au bord de l'eau, avec agrumes et palmiers. Vérifier l'ouverture en décembre."},
+          {"nom": "Villa Cipressi", "lat": 46.00950, "lon": 9.28470, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Varenna_20260811.jpg/800px-Varenna_20260811.jpg", "txt": "Jardins en terrasses qui descendent jusqu'au lac. Pendant les fêtes, ils se transforment en village de Noël illuminé."},
+          {"nom": "Passeggiata degli Innamorati", "lat": 46.00980, "lon": 9.28560, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Varenna_20260811.jpg/800px-Varenna_20260811.jpg", "txt": "La « promenade des amoureux » : une passerelle accrochée au-dessus de l'eau, qui relie l'embarcadère à la vieille ville. La photo carte postale de Varenna se prend d'ici."},
+          {"nom": "Port de pêcheurs (Riva Grande)", "lat": 46.01070, "lon": 9.28640, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Sentiero_del_Viandante_DSC_6340_%2814020554463%29.jpg/800px-Sentiero_del_Viandante_DSC_6340_%2814020554463%29.jpg", "txt": "Petit port et maisons ocre, rose et jaune. C'est d'ici que partent les ferries pour Bellagio et Menaggio (service réduit l'hiver)."},
+          {"nom": "Fiumelatte", "lat": 46.00290, "lon": 9.28820, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Sentiero_del_Viandante_DSC_6340_%2814020554463%29.jpg/800px-Sentiero_del_Viandante_DSC_6340_%2814020554463%29.jpg", "txt": "15 min au sud par la route : l'un des fleuves les plus courts d'Italie, environ 250 m, d'un blanc laiteux. Il ne coule en général que de mars à octobre, un mystère déjà étudié par Léonard de Vinci. En décembre, tu verras sûrement le lit à sec."}
+        ]
+      },
+      "bars": [
+        {"nom": "Varenna Caffè Bistrot", "txt": "Le café-bistrot le plus apprécié du village pour un verre au bord de l'eau.", "q": "Varenna Caffè Bistrot", "u": ""},
+        {"nom": "Bar Il Molo", "txt": "Bar sur la terrasse au-dessus du lac, à côté de la passerelle.", "q": "Bar Il Molo Varenna", "u": ""},
+        {"nom": "Enoteca Il Cavatappi", "txt": "Minuscule trattoria-enoteca dans une ruelle, idéale pour un verre de vin de Valteline.", "q": "Il Cavatappi Varenna", "u": ""}
+      ],
+      "barsNote": "Varenna est un village de 800 habitants : aucun bar rock. Pour sortir, il faut aller à Lecco (30 min de train).",
+      "restos": [
+        {"nom": "Hosteria del Platano", "txt": "Recommandée par le Michelin : cuisine classique du territoire et poissons du lac, maison familiale avec vue.", "q": "Hosteria del Platano Varenna", "u": "https://guide.michelin.com/ch/it/lombardia/varenna/ristorante/hosteria-del-platano"},
+        {"nom": "Il Cavatappi", "txt": "Petite trattoria très bien notée : pâtes maison, cuisine italienne simple.", "q": "Il Cavatappi Varenna", "u": ""},
+        {"nom": "Osteria Quatro Pass", "txt": "Spécialités du lac : risotto à la perche, lavaret, missoltini (aloses séchées) avec polenta.", "q": "Osteria Quatro Pass Varenna", "u": ""},
+        {"nom": "Al Prato", "txt": "Plats traditionnels du chef Giulio, bon rapport qualité-prix.", "q": "Al Prato Varenna", "u": ""},
+        {"nom": "Vecchia Varenna", "txt": "Au bord de l'eau, cuisine lombarde. Fermé lundi et mardi en basse saison.", "q": "Ristorante Vecchia Varenna", "u": "https://www.italia.it/en/lombardia/varenna/where-to-eat/ristorante-vecchia-varenna"}
+      ],
+      "concerts": [],
+      "concertsNote": "Aucun concert rock ou metal à Varenna pendant Noël.",
+      "activites": [
+        {"nom": "Ferry pour Bellagio", "txt": "La « perle du lac », 15 min de traversée. Horaires d'hiver réduits, surtout le 25.", "u": "https://www.navigazionelaghi.it"},
+        {"nom": "Côme et le funiculaire de Brunate", "txt": "Train jusqu'à Côme, puis funiculaire pour une vue sur tout le lac.", "u": "https://www.funicolarecomo.it"},
+        {"nom": "Sentiero del Viandante", "txt": "Ancien chemin muletier qui longe la rive est : une belle étape facile vers Bellano.", "u": "https://www.sentierodelviandante.it"},
+        {"nom": "Village de Noël de la Villa Cipressi", "txt": "Les jardins illuminés pour les fêtes.", "u": "https://www.villacipressi.it"},
+        {"nom": "Excursions sur GetYourGuide", "txt": "Bateaux, Bellagio, villas du lac de Côme.", "u": "https://www.getyourguide.fr/s/?q=Lake%20Como"}
+      ],
+      "note": "Le 25 et le 26 sont fériés en Italie (Natale, Santo Stefano) : beaucoup de choses sont fermées, réservez vos dîners dès maintenant."
+    },
+    "innsbruck": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Innsbruck_-_Maria-Theresia-Stra%C3%9Fe4.jpg/800px-Innsbruck_-_Maria-Theresia-Stra%C3%9Fe4.jpg",
+      "intro": "Capitale du Tyrol, coincée entre l'Inn et les sommets de la Nordkette. Deux fois ville olympique, ville impériale des Habsbourg, et des marchés de Noël ouverts jusqu'à début janvier.",
+      "monnaie": "Euro",
+      "walk": {
+        "duree": "2 h · 3 km à pied",
+        "stops": [
+          {"nom": "Arc de triomphe (Triumphpforte)", "lat": 47.26300, "lon": 11.39420, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Innsbruck_Hbf_2.jpg/800px-Innsbruck_Hbf_2.jpg", "txt": "Construit en 1765 pour le mariage du fils de Marie-Thérèse. Pendant les fêtes, son mari François Ier meurt : un côté de l'arc célèbre la joie, l'autre porte le deuil."},
+          {"nom": "Maria-Theresien-Strasse et colonne Sainte-Anne", "lat": 47.26556, "lon": 11.39417, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Innsbruck_Annas%C3%A4ule_from_c.N.jpg/800px-Innsbruck_Annas%C3%A4ule_from_c.N.jpg", "txt": "La grande rue baroque, avec les montagnes en fond de décor. La colonne de 1706 remercie sainte Anne : c'est le jour de sa fête, en 1703, que les troupes bavaroises ont quitté le Tyrol."},
+          {"nom": "Le Petit Toit d'or (Goldenes Dachl)", "lat": 47.26858, "lon": 11.39326, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/IA_GoldenesDachl-A.jpg/800px-IA_GoldenesDachl-A.jpg", "txt": "Loggia construite vers 1500 pour l'empereur Maximilien Ier, qui regardait de là les tournois sur la place. Le toit compte 2 657 tuiles de cuivre doré."},
+          {"nom": "Maison Helbling", "lat": 47.26841, "lon": 11.39291, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Innsbruck_Helblinghaus.jpg/800px-Innsbruck_Helblinghaus.jpg", "txt": "Juste en face : une maison gothique recouverte au XVIIIe d'une façade de stucs rococo, comme une pâtisserie."},
+          {"nom": "Tour de la ville (Stadtturm)", "lat": 47.26820, "lon": 11.39344, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/12-06-05-innsbruck-by-ralfr-242.jpg/800px-12-06-05-innsbruck-by-ralfr-242.jpg", "txt": "51 m de haut, environ 150 marches, et un balcon à 360° sur les toits de la vieille ville et la Nordkette. L'ancienne prison de la ville était au pied de la tour."},
+          {"nom": "Hofburg", "lat": 47.26889, "lon": 11.39444, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Innsbruck_-_Hofburg2.jpg/800px-Innsbruck_-_Hofburg2.jpg", "txt": "Le palais impérial des Habsbourg au Tyrol, remanié dans le style rococo par Marie-Thérèse. La salle des Géants est impressionnante."},
+          {"nom": "Hofkirche", "lat": 47.26839, "lon": 11.39525, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Innsbruck%2C_die_Hofkirche_Dm64204_poging2_foto7_2017-07-30_13.39.jpg/800px-Innsbruck%2C_die_Hofkirche_Dm64204_poging2_foto7_2017-07-30_13.39.jpg", "txt": "Autour du tombeau (vide) de Maximilien Ier montent la garde 28 statues de bronze plus grandes que nature, les « Schwarze Mander » (hommes noirs), dont le roi Arthur, dessiné d'après Dürer."},
+          {"nom": "Cathédrale Saint-Jacques", "lat": 47.26940, "lon": 11.39420, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Cathedral_of_St._James_Facade_1.jpg/800px-Cathedral_of_St._James_Facade_1.jpg", "txt": "Baroque exubérant, plafonds en trompe-l'œil des frères Asam. Sur le maître-autel, la Vierge « Mariahilf » peinte par Lucas Cranach l'Ancien."},
+          {"nom": "Les maisons colorées de l'Inn", "lat": 47.27050, "lon": 11.39050, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/B%C3%BCrgerstra%C3%9Fe_26%2B24_%28BT0A2830%29.jpg/800px-B%C3%BCrgerstra%C3%9Fe_26%2B24_%28BT0A2830%29.jpg", "txt": "Traverse le pont de l'Inn (Innbrücke) : les façades multicolores du quartier Mariahilf-St. Nikolaus devant la Nordkette, c'est la photo d'Innsbruck."}
+        ]
+      },
+      "bars": [
+        {"nom": "Abyss Bar", "txt": "LE bar metal d'Innsbruck : death, black et metal extrême, public en noir, barmaids sympas, cocktails corrects. Ouvert tard.", "q": "Abyss Bar Innsbruck", "u": "https://wanderlog.com/place/details/2429489"},
+        {"nom": "Rox Musicbar", "txt": "Bar-diner à l'américaine avec musique rock, bières et burgers.", "q": "Rox Musicbar Brunecker Straße 1 Innsbruck", "u": ""},
+        {"nom": "Music-Bar Zappa", "txt": "Bar musical très fréquenté par les étudiants, plus de 50 cocktails. Tous les jours de 17h à 1h.", "q": "Zappa Music Bar Innsbruck", "u": "https://www.tyrol.com/activities/food/restaurants/music-bar-zappa"},
+        {"nom": "Hard Rock Cafe Innsbruck", "txt": "Le classique, sur la Maria-Theresien-Strasse : 300 places, viande et pain locaux.", "q": "Hard Rock Cafe Innsbruck", "u": "https://www.hardrock.com/cafes/innsbruck/"},
+        {"nom": "Treibhaus", "txt": "Centre culturel alternatif avec café-bar et concerts, sous une grande tente en hiver.", "q": "Treibhaus Angerzellgasse 8 Innsbruck", "u": "https://www.treibhaus.at"}
+      ],
+      "restos": [
+        {"nom": "Goldener Adler", "txt": "Dans l'une des plus vieilles maisons d'Innsbruck : spécialités tyroliennes. Ouvert tous les jours 11h30-22h30.", "q": "Goldener Adler Herzog-Friedrich-Straße 6 Innsbruck", "u": "https://www.tirol.at/aktivitaeten/kulinarik/gastronomie/hotel-restaurant-goldener-adler"},
+        {"nom": "Weisses Rössl", "txt": "Le plus vieux restaurant de la ville, bois de cerfs aux murs, cuisine tyrolienne de taverne. Fermé le dimanche (donc pas le 27).", "q": "Weisses Rössl Kiebachgasse 8 Innsbruck", "u": "https://www.roessl.at"},
+        {"nom": "Ottoburg", "txt": "Maison-tour du XVe au bord de l'Inn, petites salles boisées, cuisine autrichienne.", "q": "Ottoburg Innsbruck", "u": ""},
+        {"nom": "Weinhaus Happ", "txt": "Cuisine autrichienne dans la vieille ville, à deux pas du Petit Toit d'or.", "q": "Weinhaus Happ Innsbruck", "u": ""},
+        {"nom": "Stiftskeller", "txt": "Grande brasserie tyrolienne près de la Hofburg : Gröstl, Knödel, bière à la pression.", "q": "Stiftskeller Innsbruck", "u": ""}
+      ],
+      "concerts": [],
+      "concertsNote": "Aucun concert rock ou metal trouvé à Innsbruck les 27 et 28 décembre (pause des fêtes). À revérifier la semaine prochaine.",
+      "activites": [
+        {"nom": "Nordkette", "txt": "Funiculaire de Zaha Hadid depuis le centre puis téléphérique : de la ville à 2 300 m en 30 min.", "u": "https://www.nordkette.com"},
+        {"nom": "Tremplin du Bergisel", "txt": "Tremplin olympique dessiné par Zaha Hadid, café panoramique au sommet.", "u": "https://www.bergisel.info"},
+        {"nom": "Mondes de cristal Swarovski", "txt": "À Wattens, 20 min en bus : salles d'art immersives sous un géant couvert d'herbe.", "u": "https://kristallwelten.swarovski.com"},
+        {"nom": "Château d'Ambras", "txt": "Château Renaissance avec cabinet de curiosités et salle espagnole.", "u": "https://www.schlossambras-innsbruck.at"},
+        {"nom": "Excursions sur GetYourGuide", "txt": "Innsbruck Card, visites guidées, excursions.", "u": "https://www.getyourguide.fr/s/?q=Innsbruck"}
+      ],
+      "note": "Le 27 est un dimanche : en Autriche, les magasins sont fermés le dimanche. L'Innsbruck Card inclut Nordkette, Bergisel et transports."
+    },
+    "salzburg": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Salzburg_%2848489551981%29.jpg/800px-Salzburg_%2848489551981%29.jpg",
+      "intro": "La ville de Mozart, entre la Salzach et la forteresse perchée. Vieille ville baroque classée UNESCO, bières de monastère, et le Rockhouse, l'une des meilleures salles rock d'Autriche depuis 1993.",
+      "monnaie": "Euro",
+      "walk": {
+        "duree": "2 h · 3 km, plus la montée en funiculaire",
+        "stops": [
+          {"nom": "Jardins Mirabell", "lat": 47.80556, "lon": 13.04194, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Palatul_Mirabell1.jpg/800px-Palatul_Mirabell1.jpg", "txt": "Palais construit en 1606 par le prince-archevêque Wolf Dietrich pour sa compagne Salomé Alt, avec qui il eut quinze enfants. Les Von Trapp chantent « Do-Ré-Mi » sur ces marches dans La Mélodie du bonheur."},
+          {"nom": "Passerelle Makartsteg", "lat": 47.80130, "lon": 13.04350, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Salzburg_%2848489551981%29.jpg/800px-Salzburg_%2848489551981%29.jpg", "txt": "Passerelle couverte de cadenas d'amoureux, avec la vue sur la vieille ville, les clochers et la forteresse."},
+          {"nom": "Getreidegasse", "lat": 47.80000, "lon": 13.04389, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Getreidegasse_am_Nachmittag%2C_Salzburg.jpg/800px-Getreidegasse_am_Nachmittag%2C_Salzburg.jpg", "txt": "La rue des enseignes en fer forgé : chaque boutique a la sienne, même le McDonald's. Les passages entre les maisons mènent à de petites cours cachées."},
+          {"nom": "Maison natale de Mozart", "lat": 47.80000, "lon": 13.04333, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Salzburg%2C_Getreidegasse_9%2C_Mozarts_Geburtshaus.jpg/800px-Salzburg%2C_Getreidegasse_9%2C_Mozarts_Geburtshaus.jpg", "txt": "Au n°9, façade jaune : Wolfgang Amadeus Mozart y naît le 27 janvier 1756, au troisième étage. Musée avec son violon d'enfant."},
+          {"nom": "Residenzplatz et cathédrale", "lat": 47.79843, "lon": 13.04637, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Salzburg_Cathedral_1.jpg/800px-Salzburg_Cathedral_1.jpg", "txt": "Grande place baroque et fontaine. Mozart a été baptisé dans la cathédrale. Ses trois portes de bronze portent les dates des trois consécrations : 774, 1628 et 1959."},
+          {"nom": "Kapitelplatz", "lat": 47.79722, "lon": 13.04694, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/1703_-_Salzburg_-_Dom_und_Kapitelplatz.JPG/800px-1703_-_Salzburg_-_Dom_und_Kapitelplatz.JPG", "txt": "L'échiquier géant et la « Sphaera » de Stephan Balkenhol (2007) : un homme debout sur une énorme boule dorée, avec la forteresse au-dessus."},
+          {"nom": "Abbaye Saint-Pierre et cimetière", "lat": 47.79694, "lon": 13.04583, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Stift_St_Peter2.JPG/800px-Stift_St_Peter2.JPG", "txt": "Fondée vers 696, la plus ancienne abbaye d'Autriche encore active. Le cimetière, adossé à la falaise, cache des catacombes creusées dans la roche. Le Stiftskeller voisin, cité dès 803, se dit le plus vieux restaurant d'Europe."},
+          {"nom": "Forteresse de Hohensalzburg", "lat": 47.79500, "lon": 13.04722, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Salzburg_-_Festung_Hohensalzburg.JPG/800px-Salzburg_-_Festung_Hohensalzburg.JPG", "txt": "L'une des plus grandes forteresses médiévales intactes d'Europe, commencée en 1077. On monte avec le funiculaire Festungsbahn (1892) ou à pied. Coucher de soleil sur les Alpes depuis les remparts."},
+          {"nom": "Bonus soirée : Steingasse", "lat": 47.80111, "lon": 13.04722, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Steingasse-bei-Das-Kino-Richtung-Norden.jpg/800px-Steingasse-bei-Das-Kino-Richtung-Norden.jpg", "txt": "De l'autre côté de la rivière, la ruelle médiévale par laquelle passait la route du sel. Le soir, des bars sous les voûtes, dont le Saitensprung."}
+        ]
+      },
+      "bars": [
+        {"nom": "Rockhouse Bar", "txt": "Le bar du Rockhouse, la salle rock et metal de Salzbourg (Queens of the Stone Age et Rammstein y sont passés). Ouvert même les soirs sans concert, sous une voûte.", "q": "Rockhouse Salzburg Schallmooser Hauptstraße 46", "u": "https://www.rockhouse.at/en/about-us/rockhouse-bar"},
+        {"nom": "Bricks Music Bar", "txt": "Une institution pour les fans de hard rock : rock et metal, billard, fléchettes, cave en sous-sol. Du mardi au samedi, 20h-4h (donc ouvert les 29 et 30).", "q": "Bricks Music Bar Lederergasse 8 Salzburg", "u": "https://salzburg-altstadt.at/en/business-directory/bricks-music-bar_c_9194"},
+        {"nom": "Saitensprung", "txt": "Bar-discothèque de la Steingasse : rustique, enfumé, murs de pierre et cire de bougie séchée. Une institution.", "q": "Saitensprung Steingasse 11 Salzburg", "u": "https://www.salzburg-altstadt.at/en/business-directory/saitensprung-bar_c_8519"},
+        {"nom": "Die Weisse", "txt": "Brasserie de bière blanche, rock en fond sonore, bières belges et IPA.", "q": "Die Weisse Salzburg", "u": "https://www.dieweisse.at"},
+        {"nom": "Augustiner Bräu Mülln", "txt": "Pas rock du tout, mais immanquable : la brasserie des moines, chope en grès à remplir soi-même et stands de charcuterie dans les couloirs.", "q": "Augustiner Bräu Kloster Mülln Salzburg", "u": "https://www.augustinerbier.at"}
+      ],
+      "restos": [
+        {"nom": "St. Peter Stiftskulinarium", "txt": "Dans l'abbaye Saint-Pierre, le restaurant qui se dit le plus vieux d'Europe. Cuisine autrichienne, cadre exceptionnel.", "q": "St. Peter Stiftskulinarium Salzburg", "u": "https://www.stpeter.at"},
+        {"nom": "Sternbräu", "txt": "Grande brasserie traditionnelle à plusieurs salles et cours, entre Getreidegasse et rivière : schnitzel, Salzburger Nockerl.", "q": "Sternbräu Salzburg", "u": "https://www.sternbrau.com"},
+        {"nom": "Zum Zirkelwirt", "txt": "Petite auberge salzbourgeoise de la vieille ville, cuisine simple et copieuse.", "q": "Zum Zirkelwirt Salzburg", "u": ""},
+        {"nom": "Bärenwirt", "txt": "Auberge de Mülln réputée pour son poulet frit (Backhendl), à côté d'Augustiner.", "q": "Bärenwirt Müllner Hauptstraße 8 Salzburg", "u": "https://www.baerenwirt-salzburg.at"},
+        {"nom": "Zipfer Bierhaus", "txt": "Taverne voûtée de la vieille ville, cuisine autrichienne de tous les jours.", "q": "Zipfer Bierhaus Salzburg", "u": ""}
+      ],
+      "concerts": [],
+      "concertsNote": "Rien d'annoncé au Rockhouse les 29 et 30 décembre pour l'instant. Le bar reste ouvert. À revérifier la semaine prochaine.",
+      "activites": [
+        {"nom": "Forteresse de Hohensalzburg", "txt": "Billet avec funiculaire, musées et appartements princiers.", "u": "https://www.salzburg-burgen.at"},
+        {"nom": "Maison natale de Mozart", "txt": "Billet combiné avec la Maison de Mozart (Wohnhaus) de l'autre côté du fleuve.", "u": "https://mozarteum.at"},
+        {"nom": "Mines de sel de Hallein", "txt": "Toboggans de mineurs, lac souterrain, 30 min de bus ou de train.", "u": "https://www.salzwelten.at"},
+        {"nom": "Tour « La Mélodie du bonheur »", "txt": "Le grand classique en car, sur les lieux du film.", "u": "https://www.getyourguide.fr/s/?q=Salzburg%20Sound%20of%20Music"},
+        {"nom": "Excursions sur GetYourGuide", "txt": "Toutes les idées autour de Salzbourg.", "u": "https://www.getyourguide.fr/s/?q=Salzburg"}
+      ],
+      "note": "Le Salzburg Card (24 ou 48 h) inclut forteresse, Mozart, bateaux et bus."
+    },
+    "vienne": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Wien_-_Stephansdom_%281%29.JPG/800px-Wien_-_Stephansdom_%281%29.JPG",
+      "intro": "L'ancienne capitale des Habsbourg : palais, cafés viennois, valses au Nouvel An. Et côté sombre, des caves metal, le club « noir » Viper Room et la tombe de Falco au cimetière central.",
+      "monnaie": "Euro",
+      "walk": {
+        "duree": "2 h · 3,5 km à pied",
+        "stops": [
+          {"nom": "Cathédrale Saint-Étienne (Stephansdom)", "lat": 48.20850, "lon": 16.37300, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Wien_-_Stephansdom_%281%29.JPG/800px-Wien_-_Stephansdom_%281%29.JPG", "txt": "Son toit de 230 000 tuiles vernissées dessine l'aigle des Habsbourg. La tour sud culmine à 136 m. À minuit le 31, sa grosse cloche, la Pummerin, sonne l'entrée dans la nouvelle année."},
+          {"nom": "Graben et colonne de la Peste", "lat": 48.20871, "lon": 16.36980, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Wien_Graben_Pests%C3%A4ule_Ostseite.jpg/800px-Wien_Graben_Pests%C3%A4ule_Ostseite.jpg", "txt": "Le Graben était le fossé des remparts romains. Au milieu, la colonne baroque promise par l'empereur Léopold Ier pendant la grande peste de 1679."},
+          {"nom": "Michaelerplatz et Looshaus", "lat": 48.20797, "lon": 16.36642, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Looshaus_Michaelerplatz.JPG/800px-Looshaus_Michaelerplatz.JPG", "txt": "Face à la Hofburg, la Looshaus d'Adolf Loos (1910), sans aucun ornement : scandale à l'époque, on l'appelait « la maison sans sourcils ». Au centre de la place, des vestiges romains."},
+          {"nom": "Hofburg", "lat": 48.20639, "lon": 16.36528, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Wien_-_Neue_Hofburg.JPG/800px-Wien_-_Neue_Hofburg.JPG", "txt": "Le palais d'hiver des Habsbourg pendant plus de 600 ans : appartements impériaux, musée Sissi, Trésor, et l'École espagnole d'équitation."},
+          {"nom": "Heldenplatz", "lat": 48.20663, "lon": 16.36291, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Wien_-_Heldenplatz.JPG/800px-Wien_-_Heldenplatz.JPG", "txt": "La place des Héros et ses deux statues équestres (le prince Eugène et l'archiduc Charles). C'est du balcon de la Neue Burg qu'Hitler annonça l'Anschluss en 1938."},
+          {"nom": "Burggarten", "lat": 48.20428, "lon": 16.36582, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Wien_01_Burggarten_n.jpg/800px-Wien_01_Burggarten_n.jpg", "txt": "L'ancien jardin privé de l'empereur. Statue de Mozart et grande serre Art nouveau (Palmenhaus) avec un café."},
+          {"nom": "Albertina", "lat": 48.20472, "lon": 16.36833, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Wien_-_Albertina.JPG/800px-Wien_-_Albertina.JPG", "txt": "Palais-musée sur les remparts : collection Monet à Picasso et le célèbre « Lièvre » de Dürer. Monte sur la terrasse pour la vue sur l'Opéra."},
+          {"nom": "Opéra d'État", "lat": 48.20300, "lon": 16.36900, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Wiener_Staatsoper_Front.jpg/800px-Wiener_Staatsoper_Front.jpg", "txt": "Inauguré en 1869 avec Don Giovanni. Les places debout coûtent quelques euros : une bonne façon d'y entrer sans se ruiner."},
+          {"nom": "Karlskirche", "lat": 48.19828, "lon": 16.37190, "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Karlskirche_Abendsonne_1.jpg/800px-Karlskirche_Abendsonne_1.jpg", "txt": "Chef-d'œuvre baroque achevé en 1737, avec deux colonnes inspirées de celle de Trajan à Rome. Un ascenseur monte jusque dans la coupole, au plus près des fresques."}
+        ]
+      },
+      "bars": [
+        {"nom": "Escape Metalcorner", "txt": "LE bar metal de Vienne : bar « bien maléfique » en haut, salle de concert dans la cave, focus metal et hardcore. Vendredi et samedi, 20h-4h : pile le 1er et le 2 janvier.", "q": "Escape Metalcorner Neustiftgasse 116 Wien", "u": "https://www.escape-metalcorner.at"},
+        {"nom": "Viper Room", "txt": "Le club « noir » de Vienne : concerts, DJ, soirées 80s, côté sombre du rock (ex-Monastery).", "q": "Viper Room Landstraßer Hauptstraße 38 Wien", "u": "https://www.viper-room.at"},
+        {"nom": "Chelsea", "txt": "Sous les arches du métro U6 sur le Gürtel : concerts indie-rock et DJ, une institution.", "q": "Chelsea Lerchenfelder Gürtel Wien", "u": "https://www.chelsea.co.at"},
+        {"nom": "B72", "txt": "Autre arche du Gürtel, concerts rock et alternatifs.", "q": "B72 Hernalser Gürtel Wien", "u": "https://www.b72.at"},
+        {"nom": "Tunnel Vienna Live", "txt": "Bar-club en cave avec l'un des programmes de concerts les plus denses de la ville.", "q": "Tunnel Vienna Live Florianigasse 39 Wien", "u": "https://www.tunnel-vienna-live.at"}
+      ],
+      "restos": [
+        {"nom": "Figlmüller", "txt": "La maison du schnitzel depuis 1905 : une escalope plus grande que l'assiette. Réservez.", "q": "Figlmüller Wollzeile Wien", "u": "https://www.figlmueller.at"},
+        {"nom": "Plachutta Wollzeile", "txt": "Le temple du Tafelspitz, le bœuf bouilli impérial servi dans sa marmite avec son bouillon.", "q": "Plachutta Wollzeile Wien", "u": "https://www.plachutta-wollzeile.at"},
+        {"nom": "Gasthaus Pöschl", "txt": "Petit Beisl (bistrot viennois) chaleureux près du Stephansdom.", "q": "Gasthaus Pöschl Weihburggasse Wien", "u": ""},
+        {"nom": "Glacis Beisl", "txt": "Beisl caché dans le MuseumsQuartier, cuisine viennoise et grand jardin.", "q": "Glacis Beisl Wien", "u": "https://www.glacisbeisl.at"},
+        {"nom": "Zum Schwarzen Kameel", "txt": "Épicerie fine et restaurant depuis 1618 : tartines viennoises au comptoir, Art nouveau à l'intérieur.", "q": "Zum Schwarzen Kameel Bognergasse Wien", "u": "https://www.kameel.at"}
+      ],
+      "concerts": [],
+      "concertsNote": "Pas de concert rock ou metal annoncé à Vienne du 31 au 2 janvier pour l'instant. L'Escape Metalcorner est ouvert le 1er et le 2. À revérifier la semaine prochaine.",
+      "activites": [
+        {"nom": "Silvesterpfad (31 déc.)", "txt": "Le chemin du Nouvel An : scènes de musique dans tout le centre, valse à minuit sur les places.", "u": "https://www.wien.info"},
+        {"nom": "Tombe de Falco au Zentralfriedhof", "txt": "Le rockeur viennois de « Rock Me Amadeus » repose au cimetière central, avec Beethoven, Schubert et Brahms. Tram 71.", "u": "https://www.friedhoefewien.at"},
+        {"nom": "Schönbrunn", "txt": "Le Versailles des Habsbourg, et son marché de Noël et du Nouvel An devant le château.", "u": "https://www.schoenbrunn.at"},
+        {"nom": "Belvedere", "txt": "Le Baiser de Klimt et la plus grande collection Klimt au monde.", "u": "https://www.belvedere.at"},
+        {"nom": "Excursions sur GetYourGuide", "txt": "Grande roue du Prater, Haus der Musik, concerts classiques.", "u": "https://www.getyourguide.fr/s/?q=Vienna"}
+      ],
+      "note": "Le 1er janvier, beaucoup de restaurants et commerces sont fermés : réservez le déjeuner. Le 3, le train part de Wien Hütteldorf (U4), pas de la gare centrale."
+    }
+  }
+}

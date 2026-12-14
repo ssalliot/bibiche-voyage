@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carnet de voyage des Bibiches</title>
+<meta name="claude:search" content="Carnet de voyage en train à travers les Alpes, consultable au jour le jour : programme du jour, trains, hôtel, et pour chaque ville une balade à pied avec photos et itinéraire Google Maps, les bars rock et metal, les restaurants traditionnels, les concerts et les activités. Look de carnet de route alpin, vert sapin et rouge des trains des Grisons. Aussi appelé road book, compagnon de voyage ou guide de ville.">
+<meta name="theme-color" content="#0f3b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Caveat:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#0c1714);--card:light-dark(#fff,#13221d);--ink:light-dark(#14201c,#eef1ec);--mute:light-dark(#5c6a64,#a3b2ab);--line:light-dark(#dcd8cf,#26372f);--pine:#0f3b2e;--pine2:light-dark(#0f3b2e,#1d5a46);--red:#d22630;--snow:#f6f4ef;--gold:#e7b53b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.hand{font-family:Caveat,cursive;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;border:0;font-size:15px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible,.chip:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto;scrollbar-width:thin}
+img{display:block;max-width:100%}
+.ph{background:linear-gradient(135deg,var(--pine2),#3f7d68);position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--pine);color:var(--snow);position:relative;overflow:hidden}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));height:min(38vh,320px)}
+.strip .ph{height:100%;background:linear-gradient(160deg,#1d5a46,#0f3b2e)}
+.strip .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(15,59,46,.85))}
+.strip .ph span{position:absolute;left:10px;bottom:8px;z-index:1;font:600 22px/1 Caveat,cursive;color:#fff}
+.hd{padding:26px 0 30px}
+.hd h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.01em}
+.hd .sub{color:#cfe0d8;margin-top:8px;font-size:15px}
+.status{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+.status b{font:800 clamp(28px,5vw,44px)/1 Archivo,sans-serif;color:var(--gold)}
+.status span{font-size:17px}
+nav.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav.top .scroll{display:flex;gap:6px;padding:8px 0}
+nav.top a{flex:none;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;color:var(--mute)}
+nav.top a:hover{background:var(--bg);color:var(--ink)}
+@media(max-width:700px){.strip{grid-template-columns:repeat(3,minmax(0,1fr));height:220px}.strip .ph:nth-child(n+4){display:none}}
+</style>
+<header>
+  <div class="strip" id="strip"></div>
+  <div class="wrap hd">
+    <div class="hand" style="font-size:24px;color:var(--gold)">Carnet de route</div>
+    <h1 id="titre">Les Bibiches plein d'en-trains</h1>
+    <div class="sub" id="soustitre">Chargement du carnet…</div>
+    <div class="status" id="status"></div>
+  </div>
+</header>
+<nav class="top"><div class="wrap scroll" id="navtop">
+  <a href="#jour">Aujourd'hui</a><a href="#route">Le trajet</a>
+</div></nav>
+
+<style>
+#jour{padding:34px 0 10px}
+.sect-t{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sect-t h2{font-size:clamp(28px,4vw,40px)}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.chip{flex:none;scroll-snap-align:start;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 12px;min-width:74px;min-height:44px;text-align:center;cursor:pointer;font:inherit}
+.chip small{display:block;color:var(--mute);font-size:12px}
+.chip b{font:800 18px/1.1 Archivo,sans-serif}
+.chip.on{background:var(--pine2);border-color:var(--pine2);color:#fff}
+.chip.on small{color:#cfe0d8}
+.chip.today{box-shadow:inset 0 -4px 0 var(--red)}
+.daycard{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.daycard .ph{min-height:300px}
+.daycard .ph .lbl{position:absolute;left:18px;top:16px;background:var(--red);color:#fff;padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px;z-index:1}
+.dc{padding:22px 24px 26px}
+.dc .date{font:600 26px/1 Caveat,cursive;color:var(--red)}
+.dc h3{font-size:clamp(26px,3.4vw,36px);margin:4px 0 14px}
+.ticket{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px;background:var(--bg)}
+.ticket .t{font:800 22px/1 Archivo,sans-serif}
+.ticket .st{font-weight:600}
+.ticket .num{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.ticket .ar{color:var(--red);font-weight:800}
+.plan{list-style:none;padding:0;margin:14px 0}
+.plan li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid var(--line)}
+.plan li::before{content:"";position:absolute;left:4px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.hotel{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--pine2);color:#fff}
+.hotel a{color:#fff;font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tomorrow{margin-top:14px;color:var(--mute);font-size:15px}
+@media(max-width:820px){.daycard{grid-template-columns:1fr}.daycard .ph{min-height:200px;height:220px}}
+</style>
+<section id="jour"><div class="wrap">
+  <div class="sect-t"><h2 id="jourT">Aujourd'hui</h2><span class="hand" style="font-size:22px;color:var(--mute)">touche un jour pour le voir</span></div>
+  <div class="days" id="days" role="tablist" aria-label="Jours du voyage"></div>
+  <div id="daycard"></div>
+</div></section>
+
+<style>
+#route{padding:40px 0 20px}
+.routebox{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.map{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px}
+.map svg{width:100%;height:auto;display:block}
+.legs{display:flex;flex-direction:column;gap:8px}
+.leg{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-decoration:none}
+.leg .n{font:800 13px/1.2 Archivo,sans-serif;color:var(--mute)}
+.leg .c{font:800 19px/1.1 Archivo,sans-serif}
+.leg .bar{height:8px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}
+.leg .bar i{display:block;height:100%;background:var(--red)}
+@media(max-width:820px){.routebox{grid-template-columns:1fr}}
+</style>
+<section id="route"><div class="wrap">
+  <div class="sect-t"><h2>Le trajet</h2><span class="hand" style="font-size:22px;color:var(--mute)" id="routeinfo"></span></div>
+  <div class="routebox"><div class="map" id="map"></div><div class="legs" id="legs"></div></div>
+</div></section>
+
+<style>
+.city{padding:46px 0 10px;border-top:1px solid var(--line);margin-top:30px}
+.chero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
+.chero .ph{border-radius:22px;height:clamp(220px,34vw,360px)}
+.chero .dates{font:600 26px/1 Caveat,cursive;color:var(--red)}
+.chero h2{font-size:clamp(36px,6vw,58px);margin:4px 0 10px}
+.chero p{margin:0 0 12px;max-width:62ch}
+.flag{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--pine2);color:#fff;margin-right:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 22px;margin-top:22px}
+.box h3{font-size:24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.box h3 .hand{font-size:22px;color:var(--mute);font-weight:600}
+.walkhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.stops{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.stop{flex:0 0 min(300px,82%);scroll-snap-align:start;background:var(--bg);border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.stop .ph{height:180px}
+.stop .num{position:absolute;left:12px;top:12px;z-index:1;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font:800 17px/36px Archivo,sans-serif;text-align:center}
+.stop .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.stop h4{margin:0;font:800 18px/1.15 Archivo,sans-serif}
+.stop p{margin:0;font-size:15px}
+.stop a{margin-top:auto;font-size:14px;font-weight:700;color:var(--red)}
+.nav2{display:flex;gap:8px}
+.nav2 button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.two .box{margin-top:22px}
+.top5{list-style:none;padding:0;margin:12px 0 0;counter-reset:n}
+.top5 li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line);counter-increment:n}
+.top5 li::before{content:counter(n);grid-row:span 3;font:800 26px/1 Archivo,sans-serif;color:var(--red)}
+.top5 b{font-size:17px}
+.top5 p{margin:0;font-size:15px;color:var(--mute)}
+.top5 .lk{display:flex;gap:14px;font-size:14px;font-weight:700}
+.top5 .lk a{color:var(--pine2)}
+:root[data-theme=dark] .top5 .lk a,.top5 .lk a{color:light-dark(var(--pine2),#8fd3b5)}
+.note{margin-top:10px;font-size:14px;color:var(--mute);border-left:3px solid var(--gold);padding-left:10px}
+.gig{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.gig .d{background:var(--red);color:#fff;border-radius:12px;text-align:center;padding:6px 4px;font:800 22px/1 Archivo,sans-serif}
+.gig .d small{display:block;font:600 12px/1.4 Inter,sans-serif}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+.act{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--line);text-decoration:none}
+.act b{font-size:16px}
+.act span{font-size:14px;color:var(--mute)}
+.act em{font-style:normal;font-weight:700;font-size:14px;color:var(--red);margin-top:auto}
+.tip{margin-top:18px;padding:14px 18px;border-radius:16px;background:light-dark(#fbefd2,#2c2614);font-size:15px}
+.tip .hand{font-size:22px;color:var(--red);margin-right:6px}
+@media(max-width:820px){.chero,.two{grid-template-columns:1fr}}
+</style>
+<main id="guides"></main>
+
+<style>
+footer{margin-top:50px;background:var(--pine);color:#cfe0d8;padding:28px 0 40px;font-size:14px}
+footer b{color:#fff}
+</style>
+<footer><div class="wrap">
+  <p><b>Carnet des Bibiches</b> · mis à jour automatiquement chaque semaine à partir de la note « Bibiches ». Dernière mise à jour : <span id="maj">…</span>.</p>
+  <p>Bars, restos, concerts et activités : sélection faite à partir des offices de tourisme, guides (Michelin, Time Out, In Your Pocket, Falstaff) et agendas de concerts. Horaires de fêtes à vérifier sur place. Photos : Wikimedia Commons.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const JOURS=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const lab=s=>{const d=pd(s);return JOURS[d.getDay()]+' '+d.getDate()+' '+MOIS[d.getMonth()]};
+const maps=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const img=(src,alt)=>src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
+const today=iso(new Date());
+let V,cur;
+
+function header(){
+  $('#titre').textContent=V.titre;
+  $('#soustitre').textContent=V.sousTitre+' · du '+lab(V.debut)+' au '+lab(V.fin)+(V.fin.slice(0,4)!==V.debut.slice(0,4)?' '+V.fin.slice(0,4):'');
+  $('#maj').textContent=lab(V.maj);
+  const cs=V.villes.filter(c=>V.guides[c.id]);
+  $('#strip').innerHTML=cs.map(c=>`<div class="ph">${img(V.guides[c.id].photo,c.nom)}<span>${esc(c.nom)}</span></div>`).join('');
+  $('#navtop').insertAdjacentHTML('beforeend',cs.map(c=>`<a href="#${c.id}">${esc(c.nom)}</a>`).join(''));
+  const n=Math.round((pd(V.debut)-pd(today))/864e5),st=$('#status');
+  if(n>0) st.innerHTML=`<b>J-${n}</b><span>avant le départ, ${esc(lab(V.debut))}</span>`;
+  else if(today<=V.fin){const k=Math.round((pd(today)-pd(V.debut))/864e5)+1,t=Math.round((pd(V.fin)-pd(V.debut))/864e5)+1;st.innerHTML=`<b>Jour ${k}/${t}</b><span>en ce moment : ${esc(city(dayOf(today)?.ville)?.nom||'')}</span>`}
+  else st.innerHTML=`<b>Terminé</b><span>bon retour les Bibiches !</span>`;
+}
+const city=id=>V.villes.find(c=>c.id===id);
+const dayOf=s=>V.jours.find(j=>j.date===s);
+
+function days(){
+  $('#days').innerHTML=V.jours.map(j=>{const d=pd(j.date);return `<button class="chip${j.date===cur?' on':''}${j.date===today?' today':''}" role="tab" aria-selected="${j.date===cur}" data-d="${j.date}"><small>${JOURS[d.getDay()]}</small><b>${d.getDate()}</b><small>${esc(city(j.ville)?.nom||'')}</small></button>`}).join('');
+  $('#days').querySelector('.on')?.scrollIntoView({block:'nearest',inline:'center'});
+}
+function daycard(){
+  const j=dayOf(cur),c=city(j.ville),g=V.guides[j.ville];
+  $('#jourT').textContent=cur===today?"Aujourd'hui":(cur<today?'Ce jour-là':(today<V.debut&&cur===V.debut?'Jour du départ':'Ce jour-là'));
+  const legs=(j.trajets||[]).map(t=>`<div class="ticket"><span class="t">${esc(t.dep)}</span><span class="st">${esc(t.de)} <span class="ar">→</span> ${esc(t.a)}</span><span class="t">${esc(t.arr)}</span><span class="num">${t.num?'Train '+esc(t.num)+' · ':''}${esc(t.info||'')}</span></div>`).join('');
+  const lieux=(j.lieux||[]).map(l=>`<a class="btn alt" href="${maps(l.q)}" target="_blank" rel="noopener">${esc(l.nom)} sur Maps</a>`).join('');
+  const i=V.jours.indexOf(j),nx=V.jours[i+1];
+  const gl=g?`<a class="btn" href="#${j.ville}">Guide de ${esc(c.nom)}</a><a class="btn alt" href="#${j.ville}-walk">City walk</a><a class="btn alt" href="#${j.ville}-bars">Bars</a><a class="btn alt" href="#${j.ville}-restos">Restos</a>`:'';
+  $('#daycard').innerHTML=`<article class="daycard"><div class="ph">${g?img(g.photo,c.nom):''}<span class="lbl">${esc(c.nom)}</span></div><div class="dc">
+    <div class="date">${esc(lab(j.date))}</div><h3>${esc(j.titre)}</h3>${legs}
+    <ul class="plan">${(j.programme||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+    ${j.hotel?`<div class="hotel"><span>Ce soir : <b>${esc(j.hotel.nom)}</b></span><a href="${maps(j.hotel.q)}" target="_blank" rel="noopener">Itinéraire →</a></div>`:''}
+    <div class="links">${lieux}${gl}</div>
+    ${nx?`<div class="tomorrow">Demain, ${esc(lab(nx.date))} : <b>${esc(nx.titre)}</b>${nx.trajets?' · départ '+esc(nx.trajets[0].dep)+' de '+esc(nx.trajets[0].de):''}</div>`:''}
+  </div></article>`;
+}
+
+function route(){
+  const all=V.villes,cs=all.filter(c=>c.id!=='paris'),ret=[...all,all[0]];
+  const W=640,H=400,p=60,lo=cs.map(c=>c.lon),la=cs.map(c=>c.lat);
+  const x0=Math.min(...lo),x1=Math.max(...lo),y0=Math.min(...la),y1=Math.max(...la),k=Math.cos((y0+y1)/2*Math.PI/180);
+  const s=Math.min((W-2*p-40)/((x1-x0)*k),(H-2*p)/(y1-y0));
+  const ox=40+p+((W-2*p-40)-(x1-x0)*k*s)/2,oy=((H-2*p)-(y1-y0)*s)/2;
+  const X=c=>c.id==='paris'?26:ox+(c.lon-x0)*k*s,Y=c=>c.id==='paris'?p+10:H-p-(c.lat-y0)*s-oy;
+  const L={paris:[1,-1],zurich:[-1,-1],stmoritz:[1,0],varenna:[-1,1],innsbruck:[1,1],salzburg:[-1,-1],vienne:[-1,2]};
+  const pts=ret.map(c=>X(c).toFixed(1)+','+Y(c).toFixed(1)).join(' ');
+  const cur_=dayOf(today)?.ville;
+  $('#map').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Carte du trajet en train">
+   <polyline points="${pts}" fill="none" stroke="var(--line)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+   <polyline points="${pts}" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round"/>
+   ${all.map(c=>{const x=X(c),y=Y(c),[h,v]=L[c.id]||[1,-1],tx=x+h*16,an=h>0?'start':'end',ty=v<0?y-30:v>1?y+46:v>0?y+26:y-4;return `<a href="#${c.id==='paris'?'route':c.id}"><circle cx="${x}" cy="${y}" r="${c.id===cur_?13:9}" fill="${c.id===cur_?'var(--red)':'var(--pine2)'}" stroke="var(--card)" stroke-width="3"/>
+   <text x="${tx}" y="${ty}" text-anchor="${an}" font-family="Archivo,sans-serif" font-weight="800" font-size="19" fill="var(--ink)">${esc(c.nom)}</text>
+   ${c.du?`<text x="${tx}" y="${ty+19}" text-anchor="${an}" font-family="Caveat,cursive" font-size="19" fill="var(--mute)">${esc(pd(c.du).getDate()+'–'+pd(c.au).getDate()+' '+MOIS[pd(c.au).getMonth()])}</text>`:''}</a>`}).join('')}
+  </svg>`;
+  const tot=Math.round((pd(V.fin)-pd(V.debut))/864e5);
+  const nb=all.filter(c=>c.du).map(c=>({c,n:Math.round((pd(c.au)-pd(c.du))/864e5)}));
+  const mx=Math.max(...nb.map(o=>o.n));
+  $('#legs').innerHTML=nb.map(o=>`<a class="leg" href="#${o.c.id}"><span class="n">${esc(lab(o.c.du))}</span><span><span class="c">${esc(o.c.nom)}</span> <span style="color:var(--mute);font-size:14px">· ${o.n} nuit${o.n>1?'s':''}</span><span class="bar"><i style="width:${o.n/mx*100}%"></i></span></span></a>`).join('');
+  const tr=V.jours.reduce((a,j)=>a+(j.trajets||[]).length,0);
+  $('#routeinfo').textContent=`${tot} nuits · ${nb.length} villes · ${tr} trains`;
+}
+
+function walkUrl(st){
+  const q=st.map(s=>s.lat+','+s.lon),u=new URL('https://www.google.com/maps/dir/');
+  u.searchParams.set('api','1');u.searchParams.set('origin',q[0]);u.searchParams.set('destination',q[q.length-1]);
+  if(q.length>2)u.searchParams.set('waypoints',q.slice(1,-1).join('|'));
+  u.searchParams.set('travelmode','walking');return u.href;
+}
+function top5(list,note){
+  return `<ol class="top5">${(list||[]).map(b=>`<li><b>${esc(b.nom)}</b><p>${esc(b.txt)}</p><span class="lk"><a href="${maps(b.q)}" target="_blank" rel="noopener">Sur Maps</a>${b.u?`<a href="${esc(b.u)}" target="_blank" rel="noopener">Infos</a>`:''}</span></li>`).join('')}</ol>${note?`<div class="note">${esc(note)}</div>`:''}`;
+}
+function guides(){
+  $('#guides').innerHTML=V.villes.filter(c=>V.guides[c.id]).map(c=>{
+    const g=V.guides[c.id],w=g.walk||{stops:[]};
+    const gigs=(g.concerts||[]).map(x=>{const d=pd(x.date);return `<div class="gig"><div class="d">${d.getDate()}<small>${JOURS[d.getDay()]} ${MOIS[d.getMonth()]}</small></div><div><b>${esc(x.nom)}</b> · ${esc(x.lieu)} · ${esc(x.heure)}<br><span style="color:var(--mute);font-size:15px">${esc(x.txt)}</span>${x.u?` <a href="${esc(x.u)}" target="_blank" rel="noopener" style="font-weight:700;color:var(--red);font-size:14px">Infos</a>`:''}</div></div>`}).join('');
+    return `<section class="city" id="${c.id}"><div class="wrap">
+    <div class="chero"><div class="ph">${img(g.photo,c.nom)}</div><div>
+      <div class="dates">${esc(lab(c.du))} → ${esc(lab(c.au))}</div><h2>${esc(c.nom)}</h2>
+      <p>${esc(g.intro)}</p><span class="flag">${esc(c.pays)}</span><span style="color:var(--mute);font-size:14px">${esc(g.monnaie||'')}</span>
+    </div></div>
+    <div class="box" style="border-color:var(--red)"><h3>Concerts rock et metal pendant votre séjour</h3>${gigs||''}${g.concertsNote?`<div class="note">${esc(g.concertsNote)}</div>`:''}</div>
+    <div class="box" id="${c.id}-walk"><div class="walkhead"><h3>City walk <span class="hand">${esc(w.duree||'')}</span></h3>
+      <div style="display:flex;gap:10px;align-items:center"><a class="btn" href="${walkUrl(w.stops)}" target="_blank" rel="noopener">Ouvrir l'itinéraire dans Google Maps</a>
+      <div class="nav2"><button aria-label="Arrêt précédent" data-sc="${c.id}" data-dir="-1">‹</button><button aria-label="Arrêt suivant" data-sc="${c.id}" data-dir="1">›</button></div></div></div>
+      <div class="stops" id="${c.id}-stops" tabindex="0">${w.stops.map((s,i)=>`<article class="stop"><div class="ph">${img(s.img,s.nom)}<span class="num">${i+1}</span></div><div class="bd"><h4>${esc(s.nom)}</h4><p>${esc(s.txt)}</p><a href="${maps(s.lat+','+s.lon)}" target="_blank" rel="noopener">Voir sur la carte</a></div></article>`).join('')}</div>
+    </div>
+    <div class="two"><div class="box" id="${c.id}-bars"><h3>Top ${(g.bars||[]).length} des bars <span class="hand">rock et metal</span></h3>${top5(g.bars,g.barsNote)}</div>
+      <div class="box" id="${c.id}-restos"><h3>Top 5 des restos <span class="hand">cuisine du coin</span></h3>${top5(g.restos)}</div></div>
+    <div class="box"><h3>À faire à ${esc(c.nom)}</h3><div class="acts">${(g.activites||[]).map(a=>`<a class="act" href="${esc(a.u)}" target="_blank" rel="noopener"><b>${esc(a.nom)}</b><span>${esc(a.txt)}</span><em>Voir et réserver →</em></a>`).join('')}</div></div>
+    ${g.note?`<div class="tip"><span class="hand">Bon à savoir</span>${esc(g.note)}</div>`:''}
+    </div></section>`}).join('');
+}
+
+function pick(d){cur=d;days();daycard()}
+function init(v){
+  V=v;cur=dayOf(today)?today:(today<V.debut?V.debut:V.jours[V.jours.length-1].date);
+  header();pick(cur);route();guides();
+  $('#days').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)pick(b.dataset.d)});
+  $('#days').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=V.jours.findIndex(j=>j.date===cur)+(e.key==='ArrowRight'?1:-1);if(V.jours[i]){pick(V.jours[i].date);$('#days .on')?.focus()}});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;const el=document.getElementById(b.dataset.sc+'-stops');el.scrollBy({left:(el.querySelector('.stop')?.offsetWidth+14||300)*b.dataset.dir,behavior:'smooth'})});
+  document.addEventListener('keydown',e=>{const el=e.target.closest?.('.stops');if(!el)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();el.scrollBy({left:(e.key==='ArrowRight'?1:-1)*(el.querySelector('.stop')?.offsetWidth+14||300),behavior:'smooth'})}});
+  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+fetch('voyage.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(init).catch(e=>{$('#soustitre').textContent='Impossible de charger le carnet ('+e.message+'). Recharge la page.'});
+}
+</script>
+</body>
+</html>
