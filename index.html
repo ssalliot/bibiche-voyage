@@ -305,7 +305,7 @@ function daycard(){
   const legs=(j.trajets||[]).map(t=>`<div class="ticket"><span class="t">${esc(t.dep)}</span><span class="st">${esc(t.de)} <span class="ar">→</span> ${esc(t.a)}</span><span class="t">${esc(t.arr)}</span><span class="num">${esc(MODE[t.mode]||'Train')}${t.num?' '+esc(t.num):''}${t.info?' · '+esc(t.info):''}</span></div>`).join('');
   const lieux=(j.lieux||[]).map(l=>`<a class="btn alt" href="${maps(l.q)}" target="_blank" rel="noopener">${esc(l.nom)} sur Maps</a>`).join('');
   const i=V.jours.indexOf(j),nx=V.jours[i+1];
-  const gl=g?`<a class="btn" href="#${g0}">Guide de ${esc(c.nom)}</a><a class="btn alt" href="#${g0}-walk">City walk</a>${(g.bars||[]).length?`<a class="btn alt" href="#${g0}-bars">Bars</a>`:''}${(g.restos||[]).length?`<a class="btn alt" href="#${g0}-restos">Restos</a>`:''}`:'';
+  const gl=g?`<a class="btn" href="#${g0}">Guide de ${esc(c.nom)}</a>`:'';
   $('#daycard').innerHTML=`<article class="daycard"><div class="ph">${g?img(g.photo,c.nom):''}<span class="lbl">${esc(c.nom)}</span></div><div class="dc">
     <div class="date">${esc(lab(j.date))}</div><h3>${esc(j.titre)}</h3>${legs}
     <ul class="plan">${(j.programme||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
