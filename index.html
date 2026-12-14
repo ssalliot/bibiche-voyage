@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carnet de voyage des Bibiches</title>
-<meta name="claude:search" content="Carnet de voyage en train à travers les Alpes, consultable au jour le jour : programme du jour, trains, hôtel, et pour chaque ville une balade à pied avec photos et itinéraire Google Maps, les bars rock et metal, les restaurants traditionnels, les concerts et les activités. Un audioguide lit chaque arrêt à voix haute et enchaîne au GPS. Look de carnet de route alpin, vert sapin et rouge des trains des Grisons. Aussi appelé road book, compagnon de voyage ou guide de ville.">
+<meta name="claude:search" content="Carnet de voyage en train à travers les Alpes, consultable au jour le jour : programme du jour, trains, hôtel, et pour chaque ville une balade à pied avec photos et itinéraire Google Maps, les bars rock et metal, les restaurants traditionnels, les concerts et les activités. Un audioguide lit chaque arrêt à voix haute et enchaîne au GPS. Petit dessin du trajet dans le bandeau. Look de carnet de route alpin, vert sapin et rouge des trains des Grisons. Aussi appelé road book, compagnon de voyage ou guide de ville.">
 <meta name="theme-color" content="#0f3b2e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Caveat:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -32,11 +32,9 @@ html{scroll-padding-top:72px}
 
 <style>
 header{background:var(--pine);color:var(--snow);position:relative;overflow:hidden}
-.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));height:min(38vh,320px)}
-.strip .ph{height:100%;background:linear-gradient(160deg,#1d5a46,#0f3b2e)}
-.strip .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(15,59,46,.85))}
-.strip .ph span{position:absolute;left:10px;bottom:8px;z-index:1;font:600 22px/1 Caveat,cursive;color:#fff}
-.hd{padding:26px 0 30px}
+.hd{padding:24px 0 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:10px 28px;align-items:center}
+#mini svg{width:100%;height:auto;display:block}
+@media(max-width:700px){.hd{grid-template-columns:1fr}#mini{max-width:420px}}
 .hd h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.01em}
 .hd .sub{color:#cfe0d8;margin-top:8px;font-size:15px}
 .status{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
@@ -47,17 +45,17 @@ nav.top .scroll{display:flex;gap:6px;padding:8px 0}
 nav.top a{flex:none;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;color:var(--mute)}
 nav.top a:hover{background:var(--bg);color:var(--ink)}
 nav.top a[aria-current=page]{background:var(--pine2);color:#fff}
-body.sub .strip{display:none}body.sub .hd{padding:18px 0 20px}body.sub .hd h1{font-size:clamp(26px,4vw,36px)}body.sub .status{display:none}
+body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{padding:18px 0 20px}body.sub .hd h1{font-size:clamp(26px,4vw,36px)}body.sub .status{display:none}
 .view[hidden]{display:none!important}
-@media(max-width:700px){.strip{grid-template-columns:repeat(3,minmax(0,1fr));height:220px}.strip .ph:nth-child(n+4){display:none}}
 </style>
 <header>
-  <div class="strip" id="strip"></div>
-  <div class="wrap hd">
+  <div class="wrap hd"><div>
     <div class="hand" style="font-size:24px;color:var(--gold)">Carnet de route</div>
     <h1 id="titre">Les Bibiches plein d'en-trains</h1>
     <div class="sub" id="soustitre">Chargement du carnet…</div>
     <div class="status" id="status"></div>
+  </div>
+  <div id="mini" aria-hidden="true"></div>
   </div>
 </header>
 <nav class="top"><div class="wrap scroll" id="navtop">
@@ -220,7 +218,7 @@ function header(){
   $('#soustitre').textContent=V.sousTitre+' · du '+lab(V.debut)+' au '+lab(V.fin)+(V.fin.slice(0,4)!==V.debut.slice(0,4)?' '+V.fin.slice(0,4):'');
   $('#maj').textContent=lab(V.maj);
   const cs=V.villes.filter(c=>V.guides[c.id]);
-  $('#strip').innerHTML=cs.map(c=>`<div class="ph">${img(V.guides[c.id].photo,c.nom)}<span>${esc(c.nom)}</span></div>`).join('');
+  mini();
   $('#navtop').insertAdjacentHTML('beforeend',cs.map(c=>`<a href="#${c.id}">${esc(c.nom)}</a>`).join(''));
   const n=Math.round((pd(V.debut)-pd(today))/864e5),st=$('#status');
   if(n>0) st.innerHTML=`<b>J-${n}</b><span>avant le départ, ${esc(lab(V.debut))}</span>`;
@@ -229,6 +227,22 @@ function header(){
 }
 const city=id=>V.villes.find(c=>c.id===id);
 const dayOf=s=>V.jours.find(j=>j.date===s);
+
+function mini(){
+  const cs=V.villes.filter(c=>c.du),W=400,H=170,p=26;
+  const lo=cs.map(c=>c.lon),la=cs.map(c=>c.lat),x0=Math.min(...lo),x1=Math.max(...lo),y0=Math.min(...la),y1=Math.max(...la),k=Math.cos((y0+y1)/2*Math.PI/180);
+  const sx=(W-2*p-30)/((x1-x0)*k),sy=(H-64)/(y1-y0);
+  const X=c=>p+30+(c.lon-x0)*k*sx,Y=c=>H-40-(c.lat-y0)*sy;
+  const P=[{x:8,y:Y(cs[0])+4,n:'Paris',id:'paris'},...cs.map(c=>({x:X(c),y:Y(c),n:c.nom,id:c.id}))];
+  const path=P.map((q,i)=>(i?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1)).join(' ');
+  let m='M0 '+(H-8);for(let x=0;x<=W;x+=20){const h=14+((x*37)%23)+(x%60===0?18:0);m+=` L${x+10} ${H-8-h} L${x+20} ${H-8}`}
+  const now=dayOf(today)?.ville;
+  $('#mini').innerHTML=`<svg viewBox="0 0 ${W} ${H}"><path d="${m} Z" fill="rgba(255,255,255,.07)"/><path d="${m}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>
+  <path d="${path}" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round" stroke-linejoin="round"/>
+  ${P.map(q=>{const L={paris:['start',1],zurich:['middle',-1],stmoritz:['start',0],varenna:['middle',1],innsbruck:['start',2],salzburg:['middle',-1],vienne:['end',1]}[q.id]||['middle',-1],tx=L[1]===0?q.x+10:L[1]===2?q.x+8:q.id==='paris'?q.x-6:q.id==='vienne'?q.x+6:q.x,ty=L[1]<0?q.y-11:L[1]===2?q.y+20:L[1]>0?q.y+22:q.y+6;return `<circle cx="${q.x}" cy="${q.y}" r="${q.id===now?7:5}" fill="${q.id===now?'var(--red)':'#fff'}" stroke="var(--pine)" stroke-width="2"/><text x="${tx}" y="${ty}" text-anchor="${L[0]}" font-family="Caveat,cursive" font-weight="600" font-size="19" fill="#fff">${esc(q.n)}</text>`}).join('')}
+  <g transform="translate(${W-58} ${H-44})" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".85"><rect x="0" y="6" width="44" height="22" rx="5" fill="var(--red)" stroke="var(--red)"/><rect x="6" y="11" width="9" height="7" rx="1.5" fill="#fff" stroke="none"/><rect x="19" y="11" width="9" height="7" rx="1.5" fill="#fff" stroke="none"/><rect x="32" y="11" width="7" height="7" rx="1.5" fill="#fff" stroke="none"/><circle cx="11" cy="31" r="3" fill="var(--pine)"/><circle cx="33" cy="31" r="3" fill="var(--pine)"/><path d="M-6 35 H52" stroke-width="1.5"/></g>
+  </svg>`;
+}
 
 function days(){
   $('#days').innerHTML=V.jours.map(j=>{const d=pd(j.date);return `<button class="chip${j.date===cur?' on':''}${j.date===today?' today':''}" role="tab" aria-selected="${j.date===cur}" data-d="${j.date}"><small>${JOURS[d.getDay()]}</small><b>${d.getDate()}</b><small>${esc(city(j.ville)?.nom||'')}</small></button>`}).join('');
@@ -375,7 +389,7 @@ function goToday(){const t=iso(new Date());if(t!==today){today=t;header2()}pick(
 function header2(){const n=Math.round((pd(V.debut)-pd(today))/864e5),st=$('#status');
   if(n>0) st.innerHTML=`<b>J-${n}</b><span>avant le départ, ${esc(lab(V.debut))}</span>`;
   else if(today<=V.fin){const k=Math.round((pd(today)-pd(V.debut))/864e5)+1,t=Math.round((pd(V.fin)-pd(V.debut))/864e5)+1;st.innerHTML=`<b>Jour ${k}/${t}</b><span>en ce moment : ${esc(city(dayOf(today)?.ville)?.nom||'')}</span>`}
-  else st.innerHTML=`<b>Terminé</b><span>bon retour les Bibiches !</span>`;route()}
+  else st.innerHTML=`<b>Terminé</b><span>bon retour les Bibiches !</span>`;route();mini()}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&V&&iso(new Date())!==today&&!$('#jour').hidden)goToday()});
 
 function view(){
