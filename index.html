@@ -361,9 +361,10 @@ function top5(list,note,extra){
   return `<ol class="top5">${list.map((b,i)=>`<li${xc(i)}><b>${esc(b.nom)}${prix(b.prix)}${bx(b)}</b><p>${esc(b.txt)}</p><span class="lk"><a href="${maps(b.q)}" target="_blank" rel="noopener">Sur Maps</a>${b.u?`<a href="${esc(b.u)}" target="_blank" rel="noopener">Infos</a>`:''}</span></li>`).join('')}</ol>${foldBtn(list.length)||extra?`<div class="btns">${foldBtn(list.length)}${extra||''}</div>`:''}${note?`<div class="note">${esc(note)}</div>`:''}`;
 }
 function acts(g,nom){
-  const ta=`<a class="act brand ta" href="https://www.tripadvisor.fr/Search?q=${encodeURIComponent(g.ta||nom)}" target="_blank" rel="noopener"><b>Tripadvisor</b><span>Les avis et le classement de tout ce qu'il y a à faire à ${esc(nom)}.</span><em>Voir sur Tripadvisor →</em></a>`;
-  const gy=`<a class="act brand gyg" href="${esc(g.gyg||'https://www.getyourguide.fr/s/?q='+encodeURIComponent(nom))}" target="_blank" rel="noopener"><b>GetYourGuide</b><span>Toutes les visites, excursions et billets à réserver à ${esc(nom)}.</span><em>Voir et réserver →</em></a>`;
-  return ta+gy+(g.activites||[]).slice(0,13).map((a,i)=>`<a class="act${i+2>=VIS?' xtra':''}" href="${esc(a.u)}" target="_blank" rel="noopener"><b>${esc(a.nom)}</b><span>${esc(a.txt)}</span><em>Voir et réserver →</em></a>`).join('');
+  const L=(g.activites||[]).slice(0,13),n=L.length;
+  const ta=`<a class="act brand ta${n>=VIS?' xtra':''}" href="https://www.tripadvisor.fr/Search?q=${encodeURIComponent(g.ta||nom)}" target="_blank" rel="noopener"><b>Tripadvisor</b><span>Les avis et le classement de tout ce qu'il y a à faire à ${esc(nom)}.</span><em>Voir sur Tripadvisor →</em></a>`;
+  const gy=`<a class="act brand gyg${n+1>=VIS?' xtra':''}" href="${esc(g.gyg||'https://www.getyourguide.fr/s/?q='+encodeURIComponent(nom))}" target="_blank" rel="noopener"><b>GetYourGuide</b><span>Toutes les visites, excursions et billets à réserver à ${esc(nom)}.</span><em>Voir et réserver →</em></a>`;
+  return L.map((a,i)=>`<a class="act${i>=VIS?' xtra':''}" href="${esc(a.u)}" target="_blank" rel="noopener"><b>${esc(a.nom)}</b><span>${esc(a.txt)}</span><em>Voir et réserver →</em></a>`).join('')+ta+gy;
 }
 function guides(){
   $('#guides').innerHTML=gids().map(id=>{
