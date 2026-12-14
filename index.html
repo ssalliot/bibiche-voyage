@@ -157,6 +157,10 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 .top5 .lk{display:flex;gap:14px;font-size:14px;font-weight:700}
 .top5 .lk a{color:var(--pine2)}
 :root[data-theme=dark] .top5 .lk a,.top5 .lk a{color:light-dark(var(--pine2),#8fd3b5)}
+.fl:not(.open) .xtra{display:none!important}
+.fold{margin-top:12px;background:none;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font:700 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.fold:hover{border-color:var(--pine2)}
+.kebab{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 16px;border-radius:999px;background:var(--gold);color:#1d1a12;font-weight:800;font-size:15px;text-decoration:none}
 .note{margin-top:10px;font-size:14px;color:var(--mute);border-left:3px solid var(--gold);padding-left:10px}
 .gig{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .gig .d{background:var(--red);color:#fff;border-radius:12px;text-align:center;padding:6px 4px;font:800 22px/1 Archivo,sans-serif}
@@ -341,30 +345,36 @@ function walkUrl(st){
   if(q.length>2)u.searchParams.set('waypoints',q.slice(1,-1).join('|'));
   u.searchParams.set('travelmode','walking');return u.href;
 }
+const MAX=10,VIS=3;
+const xc=i=>i>=VIS?' class="xtra"':'';
+const foldBtn=n=>n>VIS?`<button class="fold" type="button" data-fold aria-expanded="false">Voir les ${n-VIS} autres</button>`:'';
 function top5(list,note){
-  return `<ol class="top5">${(list||[]).map(b=>`<li><b>${esc(b.nom)}</b><p>${esc(b.txt)}</p><span class="lk"><a href="${maps(b.q)}" target="_blank" rel="noopener">Sur Maps</a>${b.u?`<a href="${esc(b.u)}" target="_blank" rel="noopener">Infos</a>`:''}</span></li>`).join('')}</ol>${note?`<div class="note">${esc(note)}</div>`:''}`;
+  list=(list||[]).slice(0,MAX);
+  return `<ol class="top5">${list.map((b,i)=>`<li${xc(i)}><b>${esc(b.nom)}</b><p>${esc(b.txt)}</p><span class="lk"><a href="${maps(b.q)}" target="_blank" rel="noopener">Sur Maps</a>${b.u?`<a href="${esc(b.u)}" target="_blank" rel="noopener">Infos</a>`:''}</span></li>`).join('')}</ol>${foldBtn(list.length)}${note?`<div class="note">${esc(note)}</div>`:''}`;
 }
 function guides(){
   $('#guides').innerHTML=gids().map(id=>{
     const g=V.guides[id],w=g.walk||{stops:[]},vs=V.villes.filter(c=>gid(c)===id),c=vs[0],nom=gname(id);
     const dates=vs.map(x=>esc(lab(x.du))+' → '+esc(lab(x.au))).join(' · ');
-    const gigs=(g.concerts||[]).map(x=>{const d=pd(x.date);return `<div class="gig"><div class="d">${d.getDate()}<small>${JOURS[d.getDay()]} ${MOIS[d.getMonth()]}</small></div><div><b>${esc(x.nom)}</b> · ${esc(x.lieu)} · ${esc(x.heure)}<br><span style="color:var(--mute);font-size:15px">${esc(x.txt)}</span>${x.u?` <a href="${esc(x.u)}" target="_blank" rel="noopener" style="font-weight:700;color:var(--red);font-size:14px">Infos</a>`:''}</div></div>`}).join('');
-    const nb=(g.bars||[]).length,nr=(g.restos||[]).length;
-    const bars=nb?`<div class="box" id="${id}-bars"><h3>${nb>=5?'Top 5 des bars':nb>1?'Les '+nb+' bars':'Le bar'} <span class="hand">rock et metal</span></h3>${top5(g.bars,g.barsNote)}</div>`:'';
-    const restos=nr?`<div class="box" id="${id}-restos"><h3>${nr>=5?'Top 5 des restos':nr>1?'Les '+nr+' restos':'Le resto'} <span class="hand">cuisine du coin</span></h3>${top5(g.restos)}</div>`:'';
+    const gl=(g.concerts||[]).slice(0,MAX);const gigs=gl.map((x,i)=>{const d=pd(x.date);return `<div class="gig${i>=VIS?' xtra':''}"><div class="d">${d.getDate()}<small>${JOURS[d.getDay()]} ${MOIS[d.getMonth()]}</small></div><div><b>${esc(x.nom)}</b> · ${esc(x.lieu)} · ${esc(x.heure)}<br><span style="color:var(--mute);font-size:15px">${esc(x.txt)}</span>${x.u?` <a href="${esc(x.u)}" target="_blank" rel="noopener" style="font-weight:700;color:var(--red);font-size:14px">Infos</a>`:''}</div></div>`}).join('');
+    const nb=Math.min((g.bars||[]).length,MAX),nr=Math.min((g.restos||[]).length,MAX);
+    const ttl=(n,w,ws)=>n>=4?`Top ${n} des ${ws}`:n>1?`Les ${n} ${ws}`:`Le ${w}`;
+    const KEBAB=`<a class="kebab" href="https://www.google.com/maps/search/?api=1&query=kebab" target="_blank" rel="noopener">🌯 Le fameux kebab de fin de soirée</a>`;
+    const bars=nb?`<div class="box fl" id="${id}-bars"><h3>${ttl(nb,'bar','bars')} <span class="hand">rock et metal</span></h3>${top5(g.bars,g.barsNote)}</div>`:'';
+    const restos=nr?`<div class="box fl" id="${id}-restos"><h3>${ttl(nr,'resto','restos')} <span class="hand">cuisine du coin</span></h3>${top5(g.restos)}${KEBAB}</div>`:'';
     return `<section class="city view" id="${id}"><div class="wrap">
     <div class="chero"><div class="ph">${img(g.photo,nom)}</div><div>
       <div class="dates">${dates}</div><h2>${esc(nom)}</h2>
       <p>${esc(g.intro)}</p><span class="flag">${esc(c.pays)}</span><span style="color:var(--mute);font-size:14px">${esc(g.monnaie||'')}</span>
     </div></div>
-    ${gigs?`<div class="box" style="border-color:var(--red)"><h3>Concerts rock et metal pendant ton séjour</h3>${gigs}</div>`:''}
+    ${gigs?`<div class="box fl" style="border-color:var(--red)"><h3>Concerts rock et metal pendant ton séjour</h3>${gigs}${foldBtn(gl.length)}</div>`:''}
     <div class="box" id="${id}-walk"><div class="walkhead"><h3>City walk <span class="hand">${esc(w.duree||'')}</span></h3>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn agbtn" data-ag="${id}">Audioguide</button><a class="btn" href="${walkUrl(w.stops)}" target="_blank" rel="noopener">Itinéraire</a>
       <div class="nav2"><button aria-label="Arrêt précédent" data-sc="${id}" data-dir="-1">‹</button><button aria-label="Arrêt suivant" data-sc="${id}" data-dir="1">›</button></div></div></div>
       <div class="stops" id="${id}-stops" tabindex="0">${w.stops.map((s,i)=>`<article class="stop" id="${id}-s${i}"><div class="ph">${img(s.img,s.nom)}<span class="num">${i+1}</span></div><div class="bd"><h4>${esc(s.nom)}</h4><p>${esc(s.txt)}</p><a href="${maps(s.lat+','+s.lon)}" target="_blank" rel="noopener">Voir sur la carte</a></div></article>`).join('')}</div>
     </div>
     ${bars||restos?`<div class="${bars&&restos?'two':''}">${bars}${restos}</div>`:''}
-    <div class="box"><h3>À faire à ${esc(nom)}</h3><div class="acts">${(g.activites||[]).map(a=>`<a class="act" href="${esc(a.u)}" target="_blank" rel="noopener"><b>${esc(a.nom)}</b><span>${esc(a.txt)}</span><em>Voir et réserver →</em></a>`).join('')}</div></div>
+    <div class="box fl"><h3>À faire à ${esc(nom)}</h3><div class="acts">${(g.activites||[]).slice(0,MAX).map((a,i)=>`<a class="act${i>=VIS?' xtra':''}" href="${esc(a.u)}" target="_blank" rel="noopener"><b>${esc(a.nom)}</b><span>${esc(a.txt)}</span><em>Voir et réserver →</em></a>`).join('')}</div>${foldBtn(Math.min((g.activites||[]).length,MAX))}</div>
     ${g.note?`<div class="tip"><span class="hand">Bon à savoir</span>${esc(g.note)}</div>`:''}
     </div></section>`}).join('');
 }
@@ -447,6 +457,7 @@ function gps(onoff){
   },e=>{$('#ag').classList.add('open');$('#agg').textContent="Je n'ai pas accès à ta position : autorise la localisation pour ce site dans les réglages de Safari.";gps(false)},{enableHighAccuracy:true,maximumAge:5000});
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ag]');if(b){unlock();openAG(b.dataset.ag)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fold]');if(!b)return;const box=b.closest('.fl'),o=box.classList.toggle('open'),n=box.querySelectorAll('.xtra').length;b.setAttribute('aria-expanded',o);b.textContent=o?'Replier':`Voir les ${n} autres`});
 $('#agplay').addEventListener('click',()=>{if(AG.on){AG.on=false;speechSynthesis.cancel();ico()}else play(AG.i)});
 $('#agnext').addEventListener('click',()=>{const n=stopsOf(AG.c).length;if(AG.i<n-1)play(AG.i+1)});
 $('#agprev').addEventListener('click',()=>{if(AG.i>0)play(AG.i-1);else play(0)});
