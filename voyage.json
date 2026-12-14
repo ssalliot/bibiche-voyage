@@ -685,12 +685,29 @@
        "u": "https://www.getyourguide.fr/s/?q=Lucerne%20depuis%20Zurich"
       },
       {
-       "nom": "Visites et excursions sur GetYourGuide",
-       "txt": "Toutes les idées autour de Zurich.",
-       "u": "https://www.getyourguide.fr/s/?q=Zurich"
+       "nom": "Fraumünster et les vitraux de Chagall",
+       "txt": "Cinq grands vitraux de Marc Chagall dans le chœur de l'église.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Fraum%C3%BCnster%20Z%C3%BCrich"
+      },
+      {
+       "nom": "Grossmünster",
+       "txt": "Les deux tours emblématiques de Zurich, on peut monter dans l'une d'elles.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Grossm%C3%BCnster%20Z%C3%BCrich"
+      },
+      {
+       "nom": "Lindenhof",
+       "txt": "Petite colline ombragée avec la plus belle vue sur la vieille ville et la Limmat.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Lindenhof%20Z%C3%BCrich"
+      },
+      {
+       "nom": "Terrasse de l'ETH par la Polybahn",
+       "txt": "Le petit funiculaire rouge monte à la terrasse de l'école polytechnique, vue sur la ville.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Polybahn%20Z%C3%BCrich"
       }
      ],
-     "note": "Les commerces ferment tôt le samedi et sont fermés le dimanche. Le minigolf du 20 : réserver si c'est un minigolf couvert."
+     "note": "Les commerces ferment tôt le samedi et sont fermés le dimanche. Le minigolf du 20 : réserver si c'est un minigolf couvert.",
+     "gyg": "https://www.getyourguide.fr/s/?q=Zurich",
+     "ta": "Zurich"
     },
     "stmoritz": {
      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Exterior_Winter_2016_17_Fotograf_Romano_Salis_%2821%29.jpg/960px-Exterior_Winter_2016_17_Fotograf_Romano_Salis_%2821%29.jpg",
@@ -908,12 +925,29 @@
        "u": "https://www.google.com/maps/search/?api=1&query=Diavolezza%20Bergbahn"
       },
       {
-       "nom": "Excursions sur GetYourGuide",
-       "txt": "Bernina Express, Diavolezza, traîneaux…",
-       "u": "https://www.getyourguide.fr/s/?q=St.%20Moritz"
+       "nom": "Tour penchée de St-Moritz",
+       "txt": "Le clocher d'une église disparue, plus penché que celui de Pise.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Schiefer%20Turm%20St.%20Moritz"
+      },
+      {
+       "nom": "Funiculaire de la Corviglia",
+       "txt": "Montée vers le domaine skiable et les belvédères au-dessus du lac.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Standseilbahn%20Corviglia%20St.%20Moritz"
+      },
+      {
+       "nom": "Village de Pontresina",
+       "txt": "Maisons engadinoises décorées de sgraffites, à 10 minutes de train.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Pontresina"
+      },
+      {
+       "nom": "Sils Maria",
+       "txt": "Le village de Nietzsche au bord du lac gelé, balade en calèche possible.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Sils%20Maria"
       }
      ],
-     "note": "Le 24, le train de la Bernina part à 15h30 : assieds-toi à droite au départ pour le glacier et le lac Bianco."
+     "note": "Le 24, le train de la Bernina part à 15h30 : assieds-toi à droite au départ pour le glacier et le lac Bianco.",
+     "gyg": "https://www.getyourguide.fr/s/?q=St.%20Moritz",
+     "ta": "St. Moritz"
     },
     "varenna": {
      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Varenna_20260811.jpg/960px-Varenna_20260811.jpg",
@@ -1110,12 +1144,24 @@
        "u": "https://www.google.com/maps/search/?api=1&query=Menaggio"
       },
       {
-       "nom": "Excursions sur GetYourGuide",
-       "txt": "Bateaux, Bellagio, villas du lac de Côme.",
-       "u": "https://www.getyourguide.fr/s/?q=Lake%20Como"
+       "nom": "Église San Giorgio",
+       "txt": "Église du XIVe siècle sur la place centrale, fresques à l'intérieur.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Chiesa%20di%20San%20Giorgio%20Varenna"
+      },
+      {
+       "nom": "Fiumelatte",
+       "txt": "L'une des plus courtes rivières d'Italie, qui jaillit de la montagne au sud du village.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Fiumelatte%20Varenna"
+      },
+      {
+       "nom": "Abbaye de Piona",
+       "txt": "Abbaye cistercienne romane sur une presqu'île, à 20 minutes de train et de marche.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Abbazia%20di%20Piona"
       }
      ],
-     "note": "Le 25 et le 26 sont fériés en Italie (Natale, Santo Stefano) : beaucoup de choses sont fermées, réservez vos dîners dès maintenant. En hiver, beaucoup d'adresses du lac ferment : appelle avant d'y aller."
+     "note": "Le 25 et le 26 sont fériés en Italie (Natale, Santo Stefano) : beaucoup de choses sont fermées, réservez vos dîners dès maintenant. En hiver, beaucoup d'adresses du lac ferment : appelle avant d'y aller.",
+     "gyg": "https://www.getyourguide.fr/s/?q=Lake%20Como",
+     "ta": "Varenna"
     },
     "innsbruck": {
      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Innsbruck_-_Maria-Theresia-Stra%C3%9Fe4.jpg/960px-Innsbruck_-_Maria-Theresia-Stra%C3%9Fe4.jpg",
@@ -1362,12 +1408,29 @@
        "u": "https://www.google.com/maps/search/?api=1&query=Stadtturm%20Innsbruck"
       },
       {
-       "nom": "Excursions sur GetYourGuide",
-       "txt": "Innsbruck Card, visites guidées, excursions.",
-       "u": "https://www.getyourguide.fr/s/?q=Innsbruck"
+       "nom": "Petit Toit d'or et son musée",
+       "txt": "Le balcon aux 2 657 tuiles dorées et l'exposition sur l'empereur Maximilien.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Goldenes%20Dachl%20Museum%20Innsbruck"
+      },
+      {
+       "nom": "Maria-Theresien-Strasse",
+       "txt": "La grande rue baroque face aux montagnes, avec la colonne Sainte-Anne.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Maria-Theresien-Stra%C3%9Fe%20Innsbruck"
+      },
+      {
+       "nom": "Basilique de Wilten",
+       "txt": "Église rococo rose et or au sud de la ville, une des plus belles du Tyrol.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Basilika%20Wilten%20Innsbruck"
+      },
+      {
+       "nom": "Hall in Tirol",
+       "txt": "Vieille ville médiévale et ancienne cité de la monnaie, à 10 minutes de train.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Hall%20in%20Tirol%20Altstadt"
       }
      ],
-     "note": "Le 27 est un dimanche : en Autriche, les magasins sont fermés le dimanche. L'Innsbruck Card inclut Nordkette, Bergisel et transports."
+     "note": "Le 27 est un dimanche : en Autriche, les magasins sont fermés le dimanche. L'Innsbruck Card inclut Nordkette, Bergisel et transports.",
+     "gyg": "https://www.getyourguide.fr/s/?q=Innsbruck",
+     "ta": "Innsbruck"
     },
     "salzburg": {
      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Salzburg_%2848489551981%29.jpg/960px-Salzburg_%2848489551981%29.jpg",
@@ -1634,12 +1697,29 @@
        "u": "https://www.google.com/maps/search/?api=1&query=Mozart%20Wohnhaus%20Salzburg"
       },
       {
-       "nom": "Excursions sur GetYourGuide",
-       "txt": "Toutes les idées autour de Salzbourg.",
-       "u": "https://www.getyourguide.fr/s/?q=Salzburg"
+       "nom": "Getreidegasse",
+       "txt": "La rue des enseignes en fer forgé, où se trouve la maison natale de Mozart.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Getreidegasse%20Salzburg"
+      },
+      {
+       "nom": "Cimetière Saint-Pierre",
+       "txt": "Cimetière ancien adossé au rocher, avec ses catacombes creusées dans la falaise.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Petersfriedhof%20Salzburg"
+      },
+      {
+       "nom": "Mönchsberg par l'ascenseur",
+       "txt": "L'ascenseur creusé dans la roche monte au belvédère et au musée d'art moderne.",
+       "u": "https://www.google.com/maps/search/?api=1&query=M%C3%B6nchsberg%20Aufzug%20Salzburg"
+      },
+      {
+       "nom": "Hallstatt en excursion",
+       "txt": "Le village au bord du lac, à environ 1h30 en car.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Hallstatt"
       }
      ],
-     "note": "Le Salzburg Card (24 ou 48 h) inclut forteresse, Mozart, bateaux et bus."
+     "note": "Le Salzburg Card (24 ou 48 h) inclut forteresse, Mozart, bateaux et bus.",
+     "gyg": "https://www.getyourguide.fr/s/?q=Salzburg",
+     "ta": "Salzbourg"
     },
     "vienne": {
      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Wien_-_Stephansdom_%281%29.JPG/960px-Wien_-_Stephansdom_%281%29.JPG",
@@ -1892,12 +1972,29 @@
        "u": "https://www.google.com/maps/search/?api=1&query=Naschmarkt%20Wien"
       },
       {
-       "nom": "Excursions sur GetYourGuide",
-       "txt": "Grande roue du Prater, Haus der Musik, concerts classiques.",
-       "u": "https://www.getyourguide.fr/s/?q=Vienna"
+       "nom": "Hofburg et musée Sisi",
+       "txt": "Les appartements impériaux et la vie de l'impératrice Élisabeth.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Sisi%20Museum%20Hofburg%20Wien"
+      },
+      {
+       "nom": "Albertina",
+       "txt": "Musée de la Hofburg : Dürer, Monet, Picasso.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Albertina%20Wien"
+      },
+      {
+       "nom": "Hundertwasserhaus",
+       "txt": "L'immeuble coloré et biscornu de l'artiste Hundertwasser.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Hundertwasserhaus%20Wien"
+      },
+      {
+       "nom": "École d'équitation espagnole",
+       "txt": "Les chevaux lipizzans dans le manège baroque de la Hofburg.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Spanische%20Hofreitschule%20Wien"
       }
      ],
-     "note": "Le 1er janvier, beaucoup de restaurants et commerces sont fermés : réservez le déjeuner. Le 3, le train part de Wien Hütteldorf (U4), pas de la gare centrale."
+     "note": "Le 1er janvier, beaucoup de restaurants et commerces sont fermés : réservez le déjeuner. Le 3, le train part de Wien Hütteldorf (U4), pas de la gare centrale.",
+     "gyg": "https://www.getyourguide.fr/s/?q=Vienna",
+     "ta": "Vienne"
     }
    }
   }
