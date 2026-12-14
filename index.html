@@ -311,7 +311,6 @@ function daycard(){
     <ul class="plan">${(j.programme||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
     ${j.hotel?`<div class="hotel"><span>Logement : <b>${esc(j.hotel.nom)}</b></span><a href="${maps(j.hotel.q)}" target="_blank" rel="noopener">Itinéraire →</a></div>`:''}
     <div class="links">${lieux}${gl}</div>
-    ${nx?`<div class="tomorrow">Demain, ${esc(lab(nx.date))} : <b>${esc(nx.titre)}</b>${nx.trajets?' · départ '+esc(nx.trajets[0].dep)+' de '+esc(nx.trajets[0].de):''}</div>`:''}
   </div></article>`;
 }
 
