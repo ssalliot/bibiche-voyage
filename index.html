@@ -163,7 +163,7 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 .px{font:700 14px Inter,sans-serif;letter-spacing:1px;color:var(--line);white-space:nowrap;margin-left:4px}.px span{color:var(--red)}
 .bx{display:block;margin-top:2px;font:600 13px Inter,sans-serif;color:var(--pine2)}:root[data-theme=dark] .bx{color:#8fd3b5}
 .btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}.btns .fold{margin-top:0;padding:8px 9px;font-size:13px;white-space:nowrap}
-a.fold{text-decoration:none;display:inline-block}
+a.fold{text-decoration:none;display:inline-block}.btns .kb{margin-left:auto}
 .note{margin-top:10px;font-size:14px;color:var(--mute);border-left:3px solid var(--gold);padding-left:10px}
 .gig{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .gig .d{background:var(--red);color:#fff;border-radius:12px;text-align:center;padding:6px 4px;font:800 22px/1 Archivo,sans-serif}
@@ -365,7 +365,7 @@ function guides(){
     const gl=(g.concerts||[]).slice(0,MAX);const gigs=gl.map((x,i)=>{const d=pd(x.date);return `<div class="gig${i>=VIS?' xtra':''}"><div class="d">${d.getDate()}<small>${JOURS[d.getDay()]} ${MOIS[d.getMonth()]}</small></div><div><b>${esc(x.nom)}</b> · ${esc(x.lieu)} · ${esc(x.heure)}<br><span style="color:var(--mute);font-size:15px">${esc(x.txt)}</span>${x.u?` <a href="${esc(x.u)}" target="_blank" rel="noopener" style="font-weight:700;color:var(--red);font-size:14px">Infos</a>`:''}</div></div>`}).join('');
     const nb=Math.min((g.bars||[]).length,MAX),nr=Math.min((g.restos||[]).length,MAX);
     const ttl=(n,w,ws)=>n>=4?`Top ${n} des ${ws}`:n>1?`Les ${n} ${ws}`:`Le ${w}`;
-    const KEBAB=`<a class="fold" href="https://www.google.com/maps/search/?api=1&query=kebab" target="_blank" rel="noopener">Kebab de fin de soirée</a>`;
+    const KEBAB=`<a class="fold kb" href="https://www.google.com/maps/search/?api=1&query=kebab" target="_blank" rel="noopener">Kebab de fin de soirée</a>`;
     const bars=nb?`<div class="box fl" id="${id}-bars"><h3>${ttl(nb,'bar','bars')} <span class="hand">rock et metal</span></h3>${top5(g.bars,g.barsNote)}</div>`:'';
     const restos=nr?`<div class="box fl" id="${id}-restos"><h3>${ttl(nr,'resto','restos')} <span class="hand">cuisine du coin</span></h3>${top5(g.restos,null,KEBAB)}</div>`:'';
     return `<section class="city view" id="${id}"><div class="wrap">
