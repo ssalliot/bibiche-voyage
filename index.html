@@ -132,6 +132,7 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 .chero .dates{font:600 26px/1 Caveat,cursive;color:var(--red)}
 .chero h2{font-size:clamp(36px,6vw,58px);margin:4px 0 10px}
 .chero p{margin:0 0 12px;max-width:62ch}
+.cur{display:flex;gap:8px;align-items:flex-start;margin:6px 0 12px;font-size:14px;color:var(--mute);line-height:1.45}.cur b{color:var(--ink)}.cur .flag{flex:none;margin:1px 0 0}
 .flag{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--pine2);color:#fff;margin-right:6px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 22px;margin-top:22px}
 .box h3{font-size:24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -351,25 +352,52 @@ function walkUrl(st){
 }
 const MAX=10,VIS=3;
 const PXL=['','pas cher','prix moyen','plutôt cher','très cher'];
-const bx=b=>b.entree||b.biere?` <span class="bx" title="Estimation : entrée et prix d'une bière de 0,5 l">${[b.entree,b.biere?'bière ≈ '+b.biere:''].filter(Boolean).map(esc).join(' · ')}</span>`:'';
+/* ---------- Devises ---------- */
+const RATES0={CHF:0.9259,GBP:0.8367,USD:1.0865,THB:36.78,MAD:11.02,CVE:110.265,HRK:7.5345};
+const RT=()=>(D&&D.taux&&D.taux.EUR)||RATES0;
+const FIXE=()=>(D&&D.taux&&D.taux.fixe)||['CVE','HRK'];
+const SYM={CHF:'CHF',GBP:'£',USD:'$',THB:'THB',MAD:'MAD',CVE:'CVE',HRK:'kn'};
+const CURW=[['CHF','CHF|francs? suisses?'],['GBP','£|GBP|livres?(?: sterling)?'],['USD','\\$|USD|dollars?'],['THB','THB|bahts?'],['MAD','MAD|dirhams?|DH'],['CVE','CVE|escudos?'],['HRK','kn|HRK|kunas?']];
+const fe=v=>v<10?String(Math.round(v*10)/10).replace('.',','):String(Math.round(v));
+const devise=g=>{const m=(g&&g.monnaie||'').match(/\(([A-Z]{3})\)/);return m&&m[1]!=='EUR'&&RT()[m[1]]?m[1]:null};
+function conv(t){
+  t=String(t||'');
+  for(const[c,w]of CURW){
+    const r=RT()[c];if(!r)continue;
+    const N='(\\d+(?:[.,]\\d+)?)',R=N+'(?:\\s?(?:et|à|-|–)\\s?'+N+')?';
+    t=t.replace(new RegExp(R+'\\s?(?:'+w+')(?![\\w(])(?!\\s?\\(≈)','g'),(m,a,b)=>{const x=parseFloat(a.replace(',','.'))/r,y=b?parseFloat(b.replace(',','.'))/r:null;return m+' (≈ '+fe(x)+(y!=null?' à '+fe(y):'')+' €)'});
+    t=t.replace(new RegExp('(?:'+w.split('|').filter(x=>x.length<=4).join('|')+')\\s?'+N+'(?![\\d(])(?!\\s?\\(≈)','g'),(m,a)=>/^[A-Za-z]/.test(m)&&!/^(CHF|GBP|USD|THB|MAD|CVE|HRK)/.test(m)?m:m+' (≈ '+fe(parseFloat(a.replace(',','.'))/r)+' €)');
+  }
+  return t;
+}
+const E=t=>esc(conv(t));
+const PAYS={AT:'Autriche',CH:'Suisse',CV:'Cap-Vert',ES:'Espagne',FR:'France',GB:'Royaume-Uni',HR:'Croatie',IT:'Italie',MA:'Maroc',PT:'Portugal',TH:'Thaïlande',US:'États-Unis',DE:'Allemagne',BE:'Belgique',NL:'Pays-Bas',GR:'Grèce',IE:'Irlande',CZ:'Tchéquie',HU:'Hongrie',PL:'Pologne',NO:'Norvège',SE:'Suède',DK:'Danemark',IS:'Islande',JP:'Japon',CA:'Canada',MX:'Mexique',TN:'Tunisie',TR:'Turquie',MT:'Malte'};
+const pays=c=>PAYS[c]||c;
+function curLine(g){
+  const c=devise(g);if(!c)return esc(g.monnaie||'');
+  const r=RT()[c],u=r<2?1:10**Math.ceil(Math.log10(r)-0.0001),fx=FIXE().includes(c);
+  const n=v=>String(Math.round(v*100)/100).replace('.',',');
+  return `${esc(g.monnaie)}<br><b>1 € ${fx?'=':'≈'} ${n(r)} ${SYM[c]}</b> · ${u} ${SYM[c]} ≈ ${n(u/r)} €${fx?' (taux fixe)':''}`;
+}
+const bx=b=>b.entree||b.biere?` <span class="bx" title="Estimation : entrée et prix d'une bière de 0,5 l">${[b.entree,b.biere?'bière ≈ '+b.biere:''].filter(Boolean).map(E).join(' · ')}</span>`:'';
 const prix=n=>n>=1&&n<=4?` <span class="px" title="${PXL[n]}" aria-label="Prix : ${PXL[n]}"><span>${'€'.repeat(n)}</span>${'€'.repeat(4-n)}</span>`:'';
 const xc=i=>i>=VIS?' class="xtra"':'';
 const foldBtn=n=>n>VIS?`<button class="fold" type="button" data-fold aria-expanded="false">Voir les ${n-VIS} autres</button>`:'';
 function top5(list,note,extra){
   list=(list||[]).slice(0,MAX);
-  return `<ol class="top5">${list.map((b,i)=>`<li${xc(i)}><b>${esc(b.nom)}${prix(b.prix)}${bx(b)}</b><p>${esc(b.txt)}</p><span class="lk"><a href="${maps(b.q)}" target="_blank" rel="noopener">Sur Maps</a>${b.u?`<a href="${esc(b.u)}" target="_blank" rel="noopener">Infos</a>`:''}</span></li>`).join('')}</ol>${foldBtn(list.length)||extra?`<div class="btns">${foldBtn(list.length)}${extra||''}</div>`:''}${note?`<div class="note">${esc(note)}</div>`:''}`;
+  return `<ol class="top5">${list.map((b,i)=>`<li${xc(i)}><b>${esc(b.nom)}${prix(b.prix)}${bx(b)}</b><p>${E(b.txt)}</p><span class="lk"><a href="${maps(b.q)}" target="_blank" rel="noopener">Sur Maps</a>${b.u?`<a href="${esc(b.u)}" target="_blank" rel="noopener">Infos</a>`:''}</span></li>`).join('')}</ol>${foldBtn(list.length)||extra?`<div class="btns">${foldBtn(list.length)}${extra||''}</div>`:''}${note?`<div class="note">${esc(note)}</div>`:''}`;
 }
 function acts(g,nom){
   const L=(g.activites||[]).slice(0,13),n=L.length;
   const ta=`<a class="act brand ta${n>=VIS?' xtra':''}" href="https://www.tripadvisor.fr/Search?q=${encodeURIComponent(g.ta||nom)}" target="_blank" rel="noopener"><b>Tripadvisor</b><span>Les avis et le classement de tout ce qu'il y a à faire à ${esc(nom)}.</span><em>Voir sur Tripadvisor →</em></a>`;
   const gy=`<a class="act brand gyg${n+1>=VIS?' xtra':''}" href="${esc(g.gyg||'https://www.getyourguide.fr/s/?q='+encodeURIComponent(nom))}" target="_blank" rel="noopener"><b>GetYourGuide</b><span>Toutes les visites, excursions et billets à réserver à ${esc(nom)}.</span><em>Voir et réserver →</em></a>`;
-  return L.map((a,i)=>`<a class="act${i>=VIS?' xtra':''}" href="${esc(a.u)}" target="_blank" rel="noopener"><b>${esc(a.nom)}</b><span>${esc(a.txt)}</span><em>Voir et réserver →</em></a>`).join('')+ta+gy;
+  return L.map((a,i)=>`<a class="act${i>=VIS?' xtra':''}" href="${esc(a.u)}" target="_blank" rel="noopener"><b>${esc(a.nom)}</b><span>${E(a.txt)}</span><em>Voir et réserver →</em></a>`).join('')+ta+gy;
 }
 function guides(){
   $('#guides').innerHTML=gids().map(id=>{
     const g=V.guides[id],w=g.walk||{stops:[]},vs=V.villes.filter(c=>gid(c)===id),c=vs[0],nom=gname(id);
     const dates=vs.map(x=>esc(lab(x.du))+' → '+esc(lab(x.au))).join(' · ');
-    const gl=(g.concerts||[]).slice(0,MAX);const gigs=gl.map((x,i)=>{const d=pd(x.date);return `<div class="gig${i>=VIS?' xtra':''}"><div class="d">${d.getDate()}<small>${JOURS[d.getDay()]} ${MOIS[d.getMonth()]}</small></div><div><b>${esc(x.nom)}</b> · ${esc(x.lieu)} · ${esc(x.heure)}<br><span style="color:var(--mute);font-size:15px">${esc(x.txt)}</span>${x.u?` <a href="${esc(x.u)}" target="_blank" rel="noopener" style="font-weight:700;color:var(--red);font-size:14px">Infos</a>`:''}</div></div>`}).join('');
+    const gl=(g.concerts||[]).slice(0,MAX);const gigs=gl.map((x,i)=>{const d=pd(x.date);return `<div class="gig${i>=VIS?' xtra':''}"><div class="d">${d.getDate()}<small>${JOURS[d.getDay()]} ${MOIS[d.getMonth()]}</small></div><div><b>${esc(x.nom)}</b> · ${esc(x.lieu)} · ${esc(x.heure)}<br><span style="color:var(--mute);font-size:15px">${E(x.txt)}</span>${x.u?` <a href="${esc(x.u)}" target="_blank" rel="noopener" style="font-weight:700;color:var(--red);font-size:14px">Infos</a>`:''}</div></div>`}).join('');
     const nb=Math.min((g.bars||[]).length,MAX),nr=Math.min((g.restos||[]).length,MAX);
     const ttl=(n,w,ws)=>n>=4?`Top ${n} des ${ws}`:n>1?`Les ${n} ${ws}`:`Le ${w}`;
     const KEBAB=`<a class="fold kb" href="https://www.google.com/maps/search/?api=1&query=kebab" target="_blank" rel="noopener">Kebab de fin de soirée</a>`;
@@ -378,7 +406,8 @@ function guides(){
     return `<section class="city view" id="${id}"><div class="wrap">
     <div class="chero"><div class="ph">${img(g.photo,nom)}</div><div>
       <div class="dates">${dates}</div><h2>${esc(nom)}</h2>
-      <p>${esc(g.intro)}</p><span class="flag">${esc(c.pays)}</span><span style="color:var(--mute);font-size:14px">${esc(g.monnaie||'')}</span>
+      <div class="cur"><span class="flag">${esc(pays(c.pays))}</span><span>${curLine(g)}</span></div>
+      <p>${E(g.intro)}</p>
     </div></div>
     ${gigs?`<div class="box fl" style="border-color:var(--red)"><h3>Concerts rock et metal pendant ton séjour</h3>${gigs}${foldBtn(gl.length)}</div>`:''}
     ${bars||restos?`<div class="${bars&&restos?'two':''}">${bars}${restos}</div>`:''}
@@ -388,7 +417,7 @@ function guides(){
       <div class="nav2"><button aria-label="Arrêt précédent" data-sc="${id}" data-dir="-1">‹</button><button aria-label="Arrêt suivant" data-sc="${id}" data-dir="1">›</button></div></div></div>
       <div class="stops" id="${id}-stops" tabindex="0">${w.stops.map((s,i)=>`<article class="stop" id="${id}-s${i}"><div class="ph">${img(s.img,s.nom)}<span class="num">${i+1}</span></div><div class="bd"><h4>${esc(s.nom)}</h4><p>${esc(s.txt)}</p><a href="${maps(s.lat+','+s.lon)}" target="_blank" rel="noopener">Voir sur la carte</a></div></article>`).join('')}</div>
     </div>
-    ${g.note?`<div class="tip"><span class="hand">Bon à savoir</span>${esc(g.note)}</div>`:''}
+    ${g.note?`<div class="tip"><span class="hand">Bon à savoir</span>${E(g.note)}</div>`:''}
     </div></section>`}).join('');
 }
 

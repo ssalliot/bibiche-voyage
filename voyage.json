@@ -1,5 +1,22 @@
 {
  "maj": "2026-12-14",
+ "taux": {
+  "date": "2026-12-07",
+  "src": "Banque de France, Bank Al-Maghrib",
+  "EUR": {
+   "CHF": 0.9259,
+   "GBP": 0.8367,
+   "USD": 1.0865,
+   "THB": 36.78,
+   "MAD": 11.02,
+   "CVE": 110.265,
+   "HRK": 7.5345
+  },
+  "fixe": [
+   "CVE",
+   "HRK"
+  ]
+ },
  "voyages": [
   {
    "id": "croatie2021",
