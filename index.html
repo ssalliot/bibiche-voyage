@@ -547,7 +547,7 @@ $('#agv').addEventListener('change',e=>{AG.voice=frVoices().find(v=>v.voiceURI==
 $('#agtest').addEventListener('click',()=>say("Bonjour les Bibiches, c'est moi qui vous guiderai pendant la balade."));
 $('#agx').addEventListener('click',()=>{AG.on=false;speechSynthesis.cancel();try{AG.sil&&AG.sil.pause()}catch(e){}ico();gps(false);$('#ag').classList.remove('on');document.querySelectorAll('.stop.now').forEach(e=>e.classList.remove('now'));try{AG.wake?.release()}catch(e){}});
 
-function defDay(){return dayOf(today)?today:(today<V.debut?V.debut:V.jours[V.jours.length-1].date)}
+function defDay(){return dayOf(today)?today:V.jours[0].date}
 function goToday(){const t=iso(new Date());if(t!==today){today=t;header2()}pick(defDay())}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&V&&iso(new Date())!==today&&!$('#jour').hidden)goToday()});
 
