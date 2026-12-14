@@ -293,7 +293,7 @@ function guides(){
       <div class="dates">${esc(lab(c.du))} → ${esc(lab(c.au))}</div><h2>${esc(c.nom)}</h2>
       <p>${esc(g.intro)}</p><span class="flag">${esc(c.pays)}</span><span style="color:var(--mute);font-size:14px">${esc(g.monnaie||'')}</span>
     </div></div>
-    <div class="box" style="border-color:var(--red)"><h3>Concerts rock et metal pendant votre séjour</h3>${gigs||''}${g.concertsNote?`<div class="note">${esc(g.concertsNote)}</div>`:''}</div>
+    ${gigs?`<div class="box" style="border-color:var(--red)"><h3>Concerts rock et metal pendant ton séjour</h3>${gigs}</div>`:''}
     <div class="box" id="${c.id}-walk"><div class="walkhead"><h3>City walk <span class="hand">${esc(w.duree||'')}</span></h3>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn agbtn" data-ag="${c.id}">Écouter l'audioguide</button><a class="btn" href="${walkUrl(w.stops)}" target="_blank" rel="noopener">Ouvrir l'itinéraire dans Google Maps</a>
       <div class="nav2"><button aria-label="Arrêt précédent" data-sc="${c.id}" data-dir="-1">‹</button><button aria-label="Arrêt suivant" data-sc="${c.id}" data-dir="1">›</button></div></div></div>
