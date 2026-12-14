@@ -160,6 +160,7 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 .fl:not(.open) .xtra{display:none!important}
 .fold{margin-top:12px;background:none;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font:700 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
 .fold:hover{border-color:var(--pine2)}
+.px{font:700 14px Inter,sans-serif;letter-spacing:1px;color:var(--line);white-space:nowrap;margin-left:4px}.px span{color:var(--red)}
 .btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}.btns .fold{margin-top:0;padding:8px 9px;font-size:13px;white-space:nowrap}
 a.fold{text-decoration:none;display:inline-block}
 .note{margin-top:10px;font-size:14px;color:var(--mute);border-left:3px solid var(--gold);padding-left:10px}
@@ -347,11 +348,13 @@ function walkUrl(st){
   u.searchParams.set('travelmode','walking');return u.href;
 }
 const MAX=10,VIS=3;
+const PXL=['','pas cher','prix moyen','plutôt cher','très cher'];
+const prix=n=>n>=1&&n<=4?` <span class="px" title="${PXL[n]}" aria-label="Prix : ${PXL[n]}"><span>${'€'.repeat(n)}</span>${'€'.repeat(4-n)}</span>`:'';
 const xc=i=>i>=VIS?' class="xtra"':'';
 const foldBtn=n=>n>VIS?`<button class="fold" type="button" data-fold aria-expanded="false">Voir les ${n-VIS} autres</button>`:'';
 function top5(list,note,extra){
   list=(list||[]).slice(0,MAX);
-  return `<ol class="top5">${list.map((b,i)=>`<li${xc(i)}><b>${esc(b.nom)}</b><p>${esc(b.txt)}</p><span class="lk"><a href="${maps(b.q)}" target="_blank" rel="noopener">Sur Maps</a>${b.u?`<a href="${esc(b.u)}" target="_blank" rel="noopener">Infos</a>`:''}</span></li>`).join('')}</ol>${foldBtn(list.length)||extra?`<div class="btns">${foldBtn(list.length)}${extra||''}</div>`:''}${note?`<div class="note">${esc(note)}</div>`:''}`;
+  return `<ol class="top5">${list.map((b,i)=>`<li${xc(i)}><b>${esc(b.nom)}${prix(b.prix)}</b><p>${esc(b.txt)}</p><span class="lk"><a href="${maps(b.q)}" target="_blank" rel="noopener">Sur Maps</a>${b.u?`<a href="${esc(b.u)}" target="_blank" rel="noopener">Infos</a>`:''}</span></li>`).join('')}</ol>${foldBtn(list.length)||extra?`<div class="btns">${foldBtn(list.length)}${extra||''}</div>`:''}${note?`<div class="note">${esc(note)}</div>`:''}`;
 }
 function guides(){
   $('#guides').innerHTML=gids().map(id=>{

@@ -529,57 +529,67 @@
        "nom": "Zeughauskeller",
        "txt": "Ancien arsenal de 1487 transformé en brasserie : saucisses, rösti, émincé zurichois. Le grand classique.",
        "q": "Zeughauskeller Zürich",
-       "u": "https://www.zeughauskeller.ch"
+       "u": "https://www.zeughauskeller.ch",
+       "prix": 2
       },
       {
        "nom": "Zunfthaus zur Waag",
        "txt": "Maison de corporation du XIIIe face au Fraumünster. Plus chic : le Zürcher Geschnetzeltes (veau à la crème) y est réputé.",
        "q": "Zunfthaus zur Waag Zürich",
-       "u": "https://www.zunfthaus-zur-waag.ch"
+       "u": "https://www.zunfthaus-zur-waag.ch",
+       "prix": 3
       },
       {
        "nom": "Le Dézaley",
        "txt": "Fondue et spécialités vaudoises dans une maison ancienne du Niederdorf.",
        "q": "Le Dezaley Zürich",
-       "u": "https://www.le-dezaley.ch"
+       "u": "https://www.le-dezaley.ch",
+       "prix": 2
       },
       {
        "nom": "Rheinfelder Bierhalle",
        "txt": "Brasserie populaire et pas chère du Niederdorf, célèbre pour son cordon-bleu géant « Jumbo ».",
        "q": "Rheinfelder Bierhalle Zürich",
-       "u": ""
+       "u": "",
+       "prix": 1
       },
       {
        "nom": "Swiss Chuchi",
        "txt": "Fondue et raclette dans le Niederdorf (Hotel Adler), parfait un soir de froid.",
        "q": "Swiss Chuchi Zürich",
-       "u": "https://www.hotel-adler.ch"
+       "u": "https://www.hotel-adler.ch",
+       "prix": 2
       },
       {
        "nom": "Kronenhalle",
        "txt": "Institution depuis 1924, avec de vrais Picasso, Chagall et Giacometti aux murs. On y vient pour l'émincé zurichois et la mousse au chocolat. Ouvert tous les jours.",
        "q": "Kronenhalle Rämistrasse 4 Zürich",
-       "u": "https://www.kronenhalle.com"
+       "u": "https://www.kronenhalle.com",
+       "prix": 4
       },
       {
        "nom": "Oepfelchammer",
        "txt": "La plus vieille taverne à vin de Zurich, ancienne cantine de l'écrivain Gottfried Keller. Cuisine suisse copieuse et ambiance sans chichis.",
-       "q": "Oepfelchammer Zürich"
+       "q": "Oepfelchammer Zürich",
+       "prix": 2
       },
       {
        "nom": "Sternen Grill",
        "txt": "Le stand de saucisses culte de Bellevue : bratwurst, pain croustillant et moutarde forte. Le vrai street food zurichois.",
-       "q": "Sternen Grill Bellevue Zürich"
+       "q": "Sternen Grill Bellevue Zürich",
+       "prix": 1
       },
       {
        "nom": "Restaurant Metzgerhalle",
        "txt": "Cuisine suisse rustique, grosses portions et service rapide.",
-       "q": "Restaurant Metzgerhalle Zürich"
+       "q": "Restaurant Metzgerhalle Zürich",
+       "prix": 2
       },
       {
        "nom": "Lindenhofkeller",
        "txt": "Cave voûtée près du Lindenhof, cuisine suisse et française.",
-       "q": "Restaurant Lindenhofkeller Zürich"
+       "q": "Restaurant Lindenhofkeller Zürich",
+       "prix": 3
       }
      ],
      "concerts": [
@@ -759,51 +769,60 @@
        "nom": "Stüvetta (réservé le 23 à 20h)",
        "txt": "Votre dîner fondue réservé : ambiance de stube engadinoise.",
        "q": "Restaurant Stüvetta St. Moritz",
-       "u": ""
+       "u": "",
+       "prix": 2
       },
       {
        "nom": "Veltlinerkeller",
        "txt": "« Le classique des classiques » de St-Moritz, maison familiale : pizzoccheri, risotto, grillades au charbon de bois.",
        "q": "Restaurant Veltlinerkeller Via dal Bagn 11 St. Moritz",
-       "u": "https://www.stmoritz.com/en/directory/restaurants/restaurant-veltlinerkeller"
+       "u": "https://www.stmoritz.com/en/directory/restaurants/restaurant-veltlinerkeller",
+       "prix": 2
       },
       {
        "nom": "Lärchen",
        "txt": "Cuisine simple et régionale : capuns, pizzoccheri, raclette, fondue viande ou fromage.",
        "q": "Lärchen Restaurant Via Maistra 50 St. Moritz",
-       "u": "https://www.graubuenden.ch/en/gastronomy/larchen-restaurant"
+       "u": "https://www.graubuenden.ch/en/gastronomy/larchen-restaurant",
+       "prix": 2
       },
       {
        "nom": "Chesa Veglia : Patrizier Stuben",
        "txt": "Dans une ferme engadinoise de 1658, stubes rustiques depuis 1936. Plus cher.",
        "q": "Chesa Veglia St. Moritz",
-       "u": "https://www.app.graubuenden.ch/en/chesa-veglia-patrizier-stuben"
+       "u": "https://www.app.graubuenden.ch/en/chesa-veglia-patrizier-stuben",
+       "prix": 4
       },
       {
        "nom": "Heimatli",
        "txt": "Classiques suisses et plats régionaux, dont les Pizokel engadinois au séré.",
        "q": "Heimatli St. Moritz",
-       "u": "https://graubuenden.ch/en/gastronomy/heimatli"
+       "u": "https://graubuenden.ch/en/gastronomy/heimatli",
+       "prix": 2
       },
       {
        "nom": "Restaurant Stüva (Giardino Mountain)",
        "txt": "À Champfèr, la vraie cuisine engadinoise : capuns, pizzoccheri et spécialités poêlées.",
-       "q": "Restaurant Stüva Giardino Mountain Champfèr"
+       "q": "Restaurant Stüva Giardino Mountain Champfèr",
+       "prix": 3
       },
       {
        "nom": "La Stalla",
        "txt": "Un classique engadinois au cœur de St-Moritz, dans un décor traditionnel.",
-       "q": "La Stalla St. Moritz"
+       "q": "La Stalla St. Moritz",
+       "prix": 3
       },
       {
        "nom": "Restaurant Engiadina",
        "txt": "Sa fondue au fromage est souvent citée comme la meilleure de St-Moritz. Pizzoccheri et capuns aussi.",
-       "q": "Restaurant Engiadina St. Moritz"
+       "q": "Restaurant Engiadina St. Moritz",
+       "prix": 2
       },
       {
        "nom": "Restaurant Corvatsch",
        "txt": "Cuisine engadinoise authentique, en plein centre.",
-       "q": "Hotel Restaurant Corvatsch St. Moritz"
+       "q": "Hotel Restaurant Corvatsch St. Moritz",
+       "prix": 2
       }
      ],
      "concerts": [],
@@ -946,51 +965,60 @@
        "nom": "Hosteria del Platano",
        "txt": "Recommandée par le Michelin : cuisine classique du territoire et poissons du lac, maison familiale avec vue.",
        "q": "Hosteria del Platano Varenna",
-       "u": "https://guide.michelin.com/ch/it/lombardia/varenna/ristorante/hosteria-del-platano"
+       "u": "https://guide.michelin.com/ch/it/lombardia/varenna/ristorante/hosteria-del-platano",
+       "prix": 2
       },
       {
        "nom": "Il Cavatappi",
        "txt": "Petite trattoria très bien notée : pâtes maison, cuisine italienne simple.",
        "q": "Il Cavatappi Varenna",
-       "u": ""
+       "u": "",
+       "prix": 2
       },
       {
        "nom": "Osteria Quatro Pass",
        "txt": "Spécialités du lac : risotto à la perche, lavaret, missoltini (aloses séchées) avec polenta.",
        "q": "Osteria Quatro Pass Varenna",
-       "u": ""
+       "u": "",
+       "prix": 2
       },
       {
        "nom": "Al Prato",
        "txt": "Plats traditionnels du chef Giulio, bon rapport qualité-prix.",
        "q": "Al Prato Varenna",
-       "u": ""
+       "u": "",
+       "prix": 2
       },
       {
        "nom": "Vecchia Varenna",
        "txt": "Au bord de l'eau, cuisine lombarde. Fermé lundi et mardi en basse saison.",
        "q": "Ristorante Vecchia Varenna",
-       "u": "https://www.italia.it/en/lombardia/varenna/where-to-eat/ristorante-vecchia-varenna"
+       "u": "https://www.italia.it/en/lombardia/varenna/where-to-eat/ristorante-vecchia-varenna",
+       "prix": 2
       },
       {
        "nom": "Locanda Cavallino",
        "txt": "Spécialités de poisson du lac, au bord de l'eau.",
-       "q": "Locanda Cavallino Varenna"
+       "q": "Locanda Cavallino Varenna",
+       "prix": 2
       },
       {
        "nom": "La Scarpetta",
        "txt": "Petite adresse italienne très bien notée par les habitués.",
-       "q": "La Scarpetta Varenna"
+       "q": "La Scarpetta Varenna",
+       "prix": 2
       },
       {
        "nom": "Ristorante La Vista",
        "txt": "Terrasse avec vue sur le lac, demande une table dehors si le temps le permet.",
-       "q": "Ristorante La Vista Varenna"
+       "q": "Ristorante La Vista Varenna",
+       "prix": 3
       },
       {
        "nom": "Visteria (Hotel Royal Victoria)",
        "txt": "Table étoilée au guide Michelin sur la place centrale, vue sur Bellagio. Pour une belle occasion.",
-       "q": "Visteria Royal Victoria Varenna"
+       "q": "Visteria Royal Victoria Varenna",
+       "prix": 4
       }
      ],
      "concerts": [],
@@ -1173,51 +1201,60 @@
        "nom": "Goldener Adler",
        "txt": "Dans l'une des plus vieilles maisons d'Innsbruck : spécialités tyroliennes. Ouvert tous les jours 11h30-22h30.",
        "q": "Goldener Adler Herzog-Friedrich-Straße 6 Innsbruck",
-       "u": "https://www.tirol.at/aktivitaeten/kulinarik/gastronomie/hotel-restaurant-goldener-adler"
+       "u": "https://www.tirol.at/aktivitaeten/kulinarik/gastronomie/hotel-restaurant-goldener-adler",
+       "prix": 2
       },
       {
        "nom": "Weisses Rössl",
        "txt": "Le plus vieux restaurant de la ville, bois de cerfs aux murs, cuisine tyrolienne de taverne. Fermé le dimanche (donc pas le 27).",
        "q": "Weisses Rössl Kiebachgasse 8 Innsbruck",
-       "u": "https://www.roessl.at"
+       "u": "https://www.roessl.at",
+       "prix": 2
       },
       {
        "nom": "Ottoburg",
        "txt": "Maison-tour du XVe au bord de l'Inn, petites salles boisées, cuisine autrichienne.",
        "q": "Ottoburg Innsbruck",
-       "u": ""
+       "u": "",
+       "prix": 2
       },
       {
        "nom": "Weinhaus Happ",
        "txt": "Cuisine autrichienne dans la vieille ville, à deux pas du Petit Toit d'or.",
        "q": "Weinhaus Happ Innsbruck",
-       "u": ""
+       "u": "",
+       "prix": 2
       },
       {
        "nom": "Stiftskeller",
        "txt": "Grande brasserie tyrolienne près de la Hofburg : Gröstl, Knödel, bière à la pression.",
        "q": "Stiftskeller Innsbruck",
-       "u": ""
+       "u": "",
+       "prix": 2
       },
       {
        "nom": "Gasthaus Goldenes Dachl",
        "txt": "Cuisine traditionnelle sous le Petit Toit d'or, ouvert tous les jours de 11h à minuit.",
-       "q": "Gasthaus Goldenes Dachl Hofgasse 1 Innsbruck"
+       "q": "Gasthaus Goldenes Dachl Hofgasse 1 Innsbruck",
+       "prix": 2
       },
       {
        "nom": "Gasthaus Anich",
        "txt": "Le bistrot classique des Innsbruckois, produits des fermes voisines. Fermé le week-end et les jours fériés : seulement le lundi 28 pour toi.",
-       "q": "Gasthaus Anich Anichstraße 15 Innsbruck"
+       "q": "Gasthaus Anich Anichstraße 15 Innsbruck",
+       "prix": 1
       },
       {
        "nom": "Gasthaus Riese Haymon",
        "txt": "Auberge chaleureuse et très appréciée des habitants : Tiroler Gröstl, Knödel.",
-       "q": "Gasthaus Riese Haymon Haymongasse 4 Innsbruck"
+       "q": "Gasthaus Riese Haymon Haymongasse 4 Innsbruck",
+       "prix": 1
       },
       {
        "nom": "Gasthaus Schießstand",
        "txt": "Cuisine tyrolienne maison sur les hauteurs de Hötting, avec la vue. Ouvert le week-end et les jours fériés.",
-       "q": "Gasthaus Schießstand Schwabeneckweg 7 Innsbruck"
+       "q": "Gasthaus Schießstand Schwabeneckweg 7 Innsbruck",
+       "prix": 1
       }
      ],
      "concerts": [],
@@ -1410,56 +1447,66 @@
        "nom": "St. Peter Stiftskulinarium",
        "txt": "Dans l'abbaye Saint-Pierre, le restaurant qui se dit le plus vieux d'Europe. Cuisine autrichienne, cadre exceptionnel.",
        "q": "St. Peter Stiftskulinarium Salzburg",
-       "u": "https://www.stpeter.at"
+       "u": "https://www.stpeter.at",
+       "prix": 3
       },
       {
        "nom": "Sternbräu",
        "txt": "Grande brasserie traditionnelle à plusieurs salles et cours, entre Getreidegasse et rivière : schnitzel, Salzburger Nockerl.",
        "q": "Sternbräu Salzburg",
-       "u": "https://www.sternbrau.com"
+       "u": "https://www.sternbrau.com",
+       "prix": 2
       },
       {
        "nom": "Zum Zirkelwirt",
        "txt": "Petite auberge salzbourgeoise de la vieille ville, cuisine simple et copieuse.",
        "q": "Zum Zirkelwirt Salzburg",
-       "u": ""
+       "u": "",
+       "prix": 2
       },
       {
        "nom": "Bärenwirt",
        "txt": "Auberge de Mülln réputée pour son poulet frit (Backhendl), à côté d'Augustiner.",
        "q": "Bärenwirt Müllner Hauptstraße 8 Salzburg",
-       "u": "https://www.baerenwirt-salzburg.at"
+       "u": "https://www.baerenwirt-salzburg.at",
+       "prix": 2
       },
       {
        "nom": "Zipfer Bierhaus",
        "txt": "Taverne voûtée de la vieille ville, cuisine autrichienne de tous les jours.",
        "q": "Zipfer Bierhaus Salzburg",
-       "u": ""
+       "u": "",
+       "prix": 2
       },
       {
        "nom": "Gasthof Goldgasse",
        "txt": "Recettes salzbourgeoises tirées d'un livre de cuisine de 1719, sous une voûte en bois. Schweinsbraten le week-end.",
-       "q": "Gasthof Goldgasse 10 Salzburg"
+       "q": "Gasthof Goldgasse 10 Salzburg",
+       "prix": 2
       },
       {
        "nom": "Stiegl-Keller",
        "txt": "Au pied de la forteresse : Salzburger Nockerl, assiettes de charcuterie et bière Stiegl, vue sur la vieille ville.",
-       "q": "Stiegl-Keller Festungsgasse 10 Salzburg"
+       "q": "Stiegl-Keller Festungsgasse 10 Salzburg",
+       "prix": 2
       },
       {
        "nom": "Gablerbräu",
        "txt": "L'une des plus vieilles auberges de la ville : on y brassait déjà de la bière en 1408.",
-       "q": "Gablerbräu Linzer Gasse Salzburg"
+       "q": "Gablerbräu Linzer Gasse Salzburg",
+       "prix": 2
       },
       {
        "nom": "Zum Fidelen Affen",
        "txt": "Auberge typique de la rive droite, cuisine autrichienne copieuse.",
-       "q": "Gastwirtschaft zum fidelen Affen Salzburg"
+       "q": "Gastwirtschaft zum fidelen Affen Salzburg",
+       "prix": 2
       },
       {
        "nom": "Wirtshaus Goldene Kugel",
        "txt": "Cave voûtée en pierre de la Judengasse, plats salzbourgeois et bière.",
-       "q": "Wirtshaus Goldene Kugel Judengasse 3 Salzburg"
+       "q": "Wirtshaus Goldene Kugel Judengasse 3 Salzburg",
+       "prix": 2
       }
      ],
      "concerts": [],
@@ -1642,56 +1689,66 @@
        "nom": "Figlmüller",
        "txt": "La maison du schnitzel depuis 1905 : une escalope plus grande que l'assiette. Réservez.",
        "q": "Figlmüller Wollzeile Wien",
-       "u": "https://www.figlmueller.at"
+       "u": "https://www.figlmueller.at",
+       "prix": 2
       },
       {
        "nom": "Plachutta Wollzeile",
        "txt": "Le temple du Tafelspitz, le bœuf bouilli impérial servi dans sa marmite avec son bouillon.",
        "q": "Plachutta Wollzeile Wien",
-       "u": "https://www.plachutta-wollzeile.at"
+       "u": "https://www.plachutta-wollzeile.at",
+       "prix": 3
       },
       {
        "nom": "Gasthaus Pöschl",
        "txt": "Petit Beisl (bistrot viennois) chaleureux près du Stephansdom.",
        "q": "Gasthaus Pöschl Weihburggasse Wien",
-       "u": ""
+       "u": "",
+       "prix": 2
       },
       {
        "nom": "Glacis Beisl",
        "txt": "Beisl caché dans le MuseumsQuartier, cuisine viennoise et grand jardin.",
        "q": "Glacis Beisl Wien",
-       "u": "https://www.glacisbeisl.at"
+       "u": "https://www.glacisbeisl.at",
+       "prix": 2
       },
       {
        "nom": "Zum Schwarzen Kameel",
        "txt": "Épicerie fine et restaurant depuis 1618 : tartines viennoises au comptoir, Art nouveau à l'intérieur.",
        "q": "Zum Schwarzen Kameel Bognergasse Wien",
-       "u": "https://www.kameel.at"
+       "u": "https://www.kameel.at",
+       "prix": 3
       },
       {
        "nom": "Gasthaus Ubl",
        "txt": "L'un des Beisl les plus authentiques, près du Naschmarkt : Wiener Schnitzel, foie poêlé, boudin.",
-       "q": "Gasthaus Ubl Preßgasse 26 Wien"
+       "q": "Gasthaus Ubl Preßgasse 26 Wien",
+       "prix": 2
       },
       {
        "nom": "Gasthaus Wolf",
        "txt": "Un Beisl comme dans les livres, avec un joli comptoir à l'entrée et une excellente cuisine viennoise.",
-       "q": "Gasthaus Wolf Wien"
+       "q": "Gasthaus Wolf Wien",
+       "prix": 2
       },
       {
        "nom": "Steman",
        "txt": "Plus de cent ans de cuisine viennoise, dans la Otto-Bauer-Gasse.",
-       "q": "Steman Otto-Bauer-Gasse Wien"
+       "q": "Steman Otto-Bauer-Gasse Wien",
+       "prix": 2
       },
       {
        "nom": "Plachuttas Gasthaus zur Oper",
        "txt": "Boiseries vertes et loges en bois, tous les classiques dont le Wiener Schnitzel. Tous les jours 11h30-23h30.",
-       "q": "Plachuttas Gasthaus zur Oper Wien"
+       "q": "Plachuttas Gasthaus zur Oper Wien",
+       "prix": 3
       },
       {
        "nom": "Huth Gastwirtschaft",
        "txt": "Cuisine viennoise soignée, ouvert tous les jours de 12h à 23h.",
-       "q": "Huth Gastwirtschaft Wien"
+       "q": "Huth Gastwirtschaft Wien",
+       "prix": 2
       }
      ],
      "concerts": [],
