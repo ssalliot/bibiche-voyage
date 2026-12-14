@@ -55,7 +55,7 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
     <div class="hand" style="font-size:24px;color:var(--gold)">Carnet de route</div>
     <h1 id="titre">Les Bibiches plein d'en-trains</h1>
     <div class="sub" id="soustitre">Chargement du carnet…</div>
-    <div class="status" id="status"></div>
+    <div class="status" id="status" style="display:none"></div>
   </div>
   <div id="mini" aria-hidden="true"></div>
   </div>
@@ -284,7 +284,7 @@ function days(){
 }
 function daycard(){
   const j=dayOf(cur),c=city(j.ville),g0=gid(c),g=V.guides[g0];
-  $('#jourT').textContent=cur===today?"Aujourd'hui":(today<V.debut&&cur===V.debut?'Jour du départ':'Ce jour-là');
+  const nj=Math.round((pd(V.debut)-pd(today))/864e5);$('#jourT').textContent=cur===today?"Aujourd'hui":(nj>0&&cur===V.debut?'J-'+nj+' avant le départ':'Ce jour-là');
   const legs=(j.trajets||[]).map(t=>`<div class="ticket"><span class="t">${esc(t.dep)}</span><span class="st">${esc(t.de)} <span class="ar">→</span> ${esc(t.a)}</span><span class="t">${esc(t.arr)}</span><span class="num">${esc(MODE[t.mode]||'Train')}${t.num?' '+esc(t.num):''}${t.info?' · '+esc(t.info):''}</span></div>`).join('');
   const lieux=(j.lieux||[]).map(l=>`<a class="btn alt" href="${maps(l.q)}" target="_blank" rel="noopener">${esc(l.nom)} sur Maps</a>`).join('');
   const i=V.jours.indexOf(j),nx=V.jours[i+1];
