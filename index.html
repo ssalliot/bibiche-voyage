@@ -212,7 +212,7 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const lab=s=>{const d=pd(s);return JOURS[d.getDay()]+' '+d.getDate()+' '+MOIS[d.getMonth()]};
 const maps=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const img=(src,alt)=>src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
-const today=iso(new Date());
+let today=iso(new Date());
 let V,cur;
 
 function header(){
@@ -370,6 +370,14 @@ $('#agprev').addEventListener('click',()=>{if(AG.i>0)play(AG.i-1);else play(0)})
 $('#aggps').addEventListener('click',()=>gps(!AG.gps));
 $('#agx').addEventListener('click',()=>{AG.on=false;speechSynthesis.cancel();ico();gps(false);$('#ag').classList.remove('on');document.querySelectorAll('.stop.now').forEach(e=>e.classList.remove('now'));try{AG.wake?.release()}catch(e){}});
 
+function defDay(){return dayOf(today)?today:(today<V.debut?V.debut:V.jours[V.jours.length-1].date)}
+function goToday(){const t=iso(new Date());if(t!==today){today=t;header2()}pick(defDay())}
+function header2(){const n=Math.round((pd(V.debut)-pd(today))/864e5),st=$('#status');
+  if(n>0) st.innerHTML=`<b>J-${n}</b><span>avant le départ, ${esc(lab(V.debut))}</span>`;
+  else if(today<=V.fin){const k=Math.round((pd(today)-pd(V.debut))/864e5)+1,t=Math.round((pd(V.fin)-pd(V.debut))/864e5)+1;st.innerHTML=`<b>Jour ${k}/${t}</b><span>en ce moment : ${esc(city(dayOf(today)?.ville)?.nom||'')}</span>`}
+  else st.innerHTML=`<b>Terminé</b><span>bon retour les Bibiches !</span>`;route()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&V&&iso(new Date())!==today&&!$('#jour').hidden)goToday()});
+
 function view(){
   const h=decodeURIComponent(location.hash.slice(1))||'jour',vs=[...document.querySelectorAll('.view')];
   const v=vs.find(e=>h===e.id||h.startsWith(e.id+'-'))||vs[0];
@@ -377,18 +385,19 @@ function view(){
   document.body.classList.toggle('sub',v.id!=='jour');
   document.querySelectorAll('#navtop a').forEach(a=>{const on=a.getAttribute('href')==='#'+v.id;a.toggleAttribute('aria-current',on);if(on){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}});
   if(h!==v.id)document.getElementById(h)?.scrollIntoView();else scrollTo(0,0);
-  if(v.id==='jour')$('#days .on')?.scrollIntoView({block:'nearest',inline:'center'});
+  if(v.id==='jour'){goToday();$('#days .on')?.scrollIntoView({block:'nearest',inline:'center'})}
 }
 
 function pick(d){cur=d;days();daycard()}
 function init(v){
-  V=v;cur=dayOf(today)?today:(today<V.debut?V.debut:V.jours[V.jours.length-1].date);
+  V=v;cur=defDay();
   header();pick(cur);route();guides();
   $('#days').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)pick(b.dataset.d)});
   $('#days').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=V.jours.findIndex(j=>j.date===cur)+(e.key==='ArrowRight'?1:-1);if(V.jours[i]){pick(V.jours[i].date);$('#days .on')?.focus()}});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;const el=document.getElementById(b.dataset.sc+'-stops');el.scrollBy({left:(el.querySelector('.stop')?.offsetWidth+14||300)*b.dataset.dir,behavior:'smooth'})});
   document.addEventListener('keydown',e=>{const el=e.target.closest?.('.stops');if(!el)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();el.scrollBy({left:(e.key==='ArrowRight'?1:-1)*(el.querySelector('.stop')?.offsetWidth+14||300),behavior:'smooth'})}});
   addEventListener('hashchange',view);view();
+  $('#navtop a[href="#jour"]').addEventListener('click',()=>{if(location.hash==='#jour'||!location.hash)setTimeout(view)});
 }
 fetch('voyage.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(init).catch(e=>{$('#soustitre').textContent='Impossible de charger le carnet ('+e.message+'). Recharge la page.'});
 }
