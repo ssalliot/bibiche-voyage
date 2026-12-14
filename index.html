@@ -309,7 +309,7 @@ function daycard(){
   $('#daycard').innerHTML=`<article class="daycard"><div class="ph">${g?img(g.photo,c.nom):''}<span class="lbl">${esc(c.nom)}</span></div><div class="dc">
     <div class="date">${esc(lab(j.date))}</div><h3>${esc(j.titre)}</h3>${legs}
     <ul class="plan">${(j.programme||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
-    ${j.hotel?`<div class="hotel"><span>Ce soir : <b>${esc(j.hotel.nom)}</b></span><a href="${maps(j.hotel.q)}" target="_blank" rel="noopener">Itinéraire →</a></div>`:''}
+    ${j.hotel?`<div class="hotel"><span>Logement : <b>${esc(j.hotel.nom)}</b></span><a href="${maps(j.hotel.q)}" target="_blank" rel="noopener">Itinéraire →</a></div>`:''}
     <div class="links">${lieux}${gl}</div>
     ${nx?`<div class="tomorrow">Demain, ${esc(lab(nx.date))} : <b>${esc(nx.titre)}</b>${nx.trajets?' · départ '+esc(nx.trajets[0].dep)+' de '+esc(nx.trajets[0].de):''}</div>`:''}
   </div></article>`;
