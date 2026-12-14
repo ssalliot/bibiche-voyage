@@ -471,57 +471,77 @@
        "nom": "Ebrietas",
        "txt": "Bar metal et rock du Niederdorf, cave voûtée du XVIIIe peinte en noir où jouent des groupes (hardcore, heavy, punk). La musique y est lourde, toujours.",
        "q": "Ebrietas Zähringerstrasse 39 Zürich",
-       "u": "https://www.hellozurich.ch/en/location/ebrietas.html"
+       "u": "https://www.hellozurich.ch/en/location/ebrietas.html",
+       "entree": "Entrée libre",
+       "biere": "8 CHF"
       },
       {
        "nom": "Kater",
        "txt": "Bar rock sombre et sans chichi : bières pas chères, banquettes, souvenirs de groupes locaux. DJ le samedi et le lundi, c'est soirée metal (bonne nouvelle : le 21 déc. est un lundi).",
        "q": "Kater Bar Kanonengasse 33 Zürich",
-       "u": "https://www.inyourpocket.com/switzerland/zurich/venues/kater"
+       "u": "https://www.inyourpocket.com/switzerland/zurich/venues/kater",
+       "entree": "Entrée libre",
+       "biere": "8 CHF"
       },
       {
        "nom": "Gonzo",
        "txt": "Petit club rock en sous-sol aux murs rouges, ambiance décontractée. Souvent la queue pour y descendre, mais ça vaut le coup.",
        "q": "Gonzo Club Zürich",
-       "u": "https://www.inyourpocket.com/switzerland/zurich/venues/gonzo"
+       "u": "https://www.inyourpocket.com/switzerland/zurich/venues/gonzo",
+       "entree": "Entrée payante en soirée",
+       "biere": "8 CHF"
       },
       {
        "nom": "Acapulco",
        "txt": "« Dernier refuge du bon rock honnête » d'après Time Out : baby-foot au sous-sol et karaoké le dimanche soir.",
        "q": "Acapulco Bar Neugasse 56 Zürich",
-       "u": "https://www.timeout.com/switzerland/bars-and-pubs/acapulco"
+       "u": "https://www.timeout.com/switzerland/bars-and-pubs/acapulco",
+       "entree": "Entrée libre",
+       "biere": "7 CHF"
       },
       {
        "nom": "Züri Bar",
        "txt": "Bar d'habitués où il n'y a que du rock. Les clients ont l'air rudes, ils sont plutôt sympas.",
        "q": "Züri Bar Zürich",
-       "u": "https://www.inyourpocket.com/switzerland/zurich/venues/zuri-bar"
+       "u": "https://www.inyourpocket.com/switzerland/zurich/venues/zuri-bar",
+       "entree": "Entrée libre",
+       "biere": "8 CHF"
       },
       {
        "nom": "Hafenkneipe",
        "txt": "Petite Kneipe de la Militärstrasse, près de la gare, réputée pour son bon goût musical : rock et punk, bières et drinks.",
-       "q": "Hafenkneipe Militärstrasse 12 Zürich"
+       "q": "Hafenkneipe Militärstrasse 12 Zürich",
+       "entree": "Entrée libre",
+       "biere": "8 CHF"
       },
       {
        "nom": "Kinski",
        "txt": "Club de la Langstrasse co-tenu par Martin Stricker, figure de la scène metal zurichoise : concerts et soirées de tous styles.",
-       "q": "Kinski Langstrasse 112 Zürich"
+       "q": "Kinski Langstrasse 112 Zürich",
+       "entree": "Entrée libre, concerts payants",
+       "biere": "8 CHF"
       },
       {
        "nom": "Kir Royal",
        "txt": "Bar de la Langstrasse qui accueille régulièrement des groupes rock, psyché et punk.",
-       "q": "Kir Royal Langstrasse 62 Zürich"
+       "q": "Kir Royal Langstrasse 62 Zürich",
+       "entree": "Entrée libre, concerts payants",
+       "biere": "8 CHF"
       },
       {
        "nom": "Poli Bar",
        "txt": "Bar de quartier où se retrouvent les metalheads de Zurich : rock et metal en fond sonore.",
-       "q": "Poli Bar Gertrudstrasse 50 Zürich"
+       "q": "Poli Bar Gertrudstrasse 50 Zürich",
+       "entree": "Entrée libre",
+       "biere": "7 CHF"
       },
       {
        "nom": "Dynamo",
        "txt": "Le centre culturel jeunesse au bord de la Limmat : salles de concert metal et hardcore, programmation sans concession.",
        "q": "Dynamo Wasserwerkstrasse 21 Zürich",
-       "u": "https://www.dynamo.ch"
+       "u": "https://www.dynamo.ch",
+       "entree": "Entrée selon le concert",
+       "biere": "7 CHF"
       }
      ],
      "restos": [
@@ -728,39 +748,53 @@
        "nom": "Bobby's Pub",
        "txt": "Pub à l'anglaise ouvert depuis les années 1980 : bières, billard, fléchettes, musique pop-rock. Le plus rock de la station (12h à 1h30).",
        "q": "Bobby's Pub Via dal Bagn 50a St. Moritz",
-       "u": "https://www.stmoritz.com/en/directory/restaurants/bobbys-pub"
+       "u": "https://www.stmoritz.com/en/directory/restaurants/bobbys-pub",
+       "entree": "Entrée libre",
+       "biere": "10 CHF"
       },
       {
        "nom": "Devil's Place",
        "txt": "Le bar à whisky le mieux fourni au monde (2 500 références, inscrit au Guinness), à l'Hôtel Waldhaus am See. Ouvert dès 16h.",
        "q": "Devil's Place Waldhaus am See St. Moritz",
-       "u": "https://www.stmoritz.com/en/directory/bars-nightlife/devils-place"
+       "u": "https://www.stmoritz.com/en/directory/bars-nightlife/devils-place",
+       "entree": "Entrée libre",
+       "biere": "14 CHF"
       },
       {
        "nom": "Bars de l'Hôtel Schweizerhof",
        "txt": "Trois bars dans le même hôtel, du plus calme au plus animé : c'est là que l'après-ski déborde.",
        "q": "Hotel Schweizerhof St. Moritz",
-       "u": ""
+       "u": "",
+       "entree": "Entrée libre",
+       "biere": "12 CHF"
       },
       {
        "nom": "Hauser Roo Bar",
        "txt": "L'après-ski légendaire de la Sonnenplatz : bière locale, vin chaud maison et musique live ou concerts.",
-       "q": "Hauser Roo Bar St. Moritz"
+       "q": "Hauser Roo Bar St. Moritz",
+       "entree": "Entrée libre",
+       "biere": "10 CHF"
       },
       {
        "nom": "Crystal Piano Bar",
        "txt": "Bar de l'Hôtel Crystal avec un groupe live en saison d'hiver, cocktails soignés.",
-       "q": "Crystal Piano Bar St. Moritz"
+       "q": "Crystal Piano Bar St. Moritz",
+       "entree": "Entrée libre",
+       "biere": "14 CHF"
       },
       {
        "nom": "Anton's Bar (Suvretta House)",
        "txt": "Bar d'hiver du palace Suvretta, connu pour sa musique live et son grand choix de gins.",
-       "q": "Anton's Bar Suvretta House St. Moritz"
+       "q": "Anton's Bar Suvretta House St. Moritz",
+       "entree": "Entrée libre",
+       "biere": "16 CHF"
       },
       {
        "nom": "Paradiso",
        "txt": "Club en altitude sur les pistes : DJ et musiciens live, ambiance festive dès l'après-ski.",
-       "q": "Paradiso St. Moritz Via Engiadina"
+       "q": "Paradiso St. Moritz Via Engiadina",
+       "entree": "Entrée libre",
+       "biere": "14 CHF"
       }
      ],
      "barsNote": "Pas de vrai bar rock ou metal à St-Moritz : c'est une station de luxe. Voici les trois adresses les plus sympas.",
@@ -944,19 +978,25 @@
        "nom": "Varenna Caffè Bistrot",
        "txt": "Le café-bistrot le plus apprécié du village pour un verre au bord de l'eau.",
        "q": "Varenna Caffè Bistrot",
-       "u": ""
+       "u": "",
+       "entree": "Entrée libre",
+       "biere": "6 €"
       },
       {
        "nom": "Bar Il Molo",
        "txt": "Bar en terrasse au-dessus du lac. Attention : il ouvre surtout d'avril à octobre, il y a de fortes chances qu'il soit fermé à Noël.",
        "q": "Bar Il Molo Varenna",
-       "u": ""
+       "u": "",
+       "entree": "Entrée libre",
+       "biere": "7 €"
       },
       {
        "nom": "Enoteca Il Cavatappi",
        "txt": "Minuscule trattoria-enoteca dans une ruelle, idéale pour un verre de vin de Valteline.",
        "q": "Il Cavatappi Varenna",
-       "u": ""
+       "u": "",
+       "entree": "Entrée libre",
+       "biere": "6 €"
       }
      ],
      "barsNote": "Varenna est un village de 800 habitants : aucun bar rock. Pour sortir, il faut aller à Lecco (30 min de train).",
@@ -1154,46 +1194,62 @@
        "nom": "Abyss Bar",
        "txt": "LE bar metal d'Innsbruck : death, black et metal extrême, public en noir, barmaids sympas, cocktails corrects. Ouvert tard.",
        "q": "Abyss Bar Innsbruck",
-       "u": "https://wanderlog.com/place/details/2429489"
+       "u": "https://wanderlog.com/place/details/2429489",
+       "entree": "Entrée libre",
+       "biere": "5 €"
       },
       {
        "nom": "Rox Musicbar",
        "txt": "Bar-diner à l'américaine avec musique rock, bières et burgers.",
        "q": "Rox Musicbar Brunecker Straße 1 Innsbruck",
-       "u": ""
+       "u": "",
+       "entree": "Entrée libre, concerts payants",
+       "biere": "5 €"
       },
       {
        "nom": "Music-Bar Zappa",
        "txt": "Bar musical très fréquenté par les étudiants, plus de 50 cocktails. Tous les jours de 17h à 1h.",
        "q": "Zappa Music Bar Innsbruck",
-       "u": "https://www.tyrol.com/activities/food/restaurants/music-bar-zappa"
+       "u": "https://www.tyrol.com/activities/food/restaurants/music-bar-zappa",
+       "entree": "Entrée libre",
+       "biere": "5 €"
       },
       {
        "nom": "Hard Rock Cafe Innsbruck",
        "txt": "Le classique, sur la Maria-Theresien-Strasse : 300 places, viande et pain locaux.",
        "q": "Hard Rock Cafe Innsbruck",
-       "u": "https://www.hardrock.com/cafes/innsbruck/"
+       "u": "https://www.hardrock.com/cafes/innsbruck/",
+       "entree": "Entrée libre",
+       "biere": "8 €"
       },
       {
        "nom": "Treibhaus",
        "txt": "Centre culturel alternatif avec café-bar et concerts, sous une grande tente en hiver.",
        "q": "Treibhaus Angerzellgasse 8 Innsbruck",
-       "u": "https://www.treibhaus.at"
+       "u": "https://www.treibhaus.at",
+       "entree": "Entrée libre, concerts payants",
+       "biere": "5 €"
       },
       {
        "nom": "Tribaun",
        "txt": "Gastropub à bières artisanales avec de la musique live, ambiance super sympa.",
-       "q": "Tribaun Innsbruck"
+       "q": "Tribaun Innsbruck",
+       "entree": "Entrée libre",
+       "biere": "6 €"
       },
       {
        "nom": "Weekender Club",
        "txt": "Salle de concerts et club alternatif d'Innsbruck.",
-       "q": "Weekender Club Innsbruck"
+       "q": "Weekender Club Innsbruck",
+       "entree": "Entrée selon le concert",
+       "biere": "5 €"
       },
       {
        "nom": "Music Hall",
        "txt": "Salle de concerts qui accueille régulièrement du metal et du hard rock.",
-       "q": "Music Hall Innsbruck"
+       "q": "Music Hall Innsbruck",
+       "entree": "Entrée selon le concert",
+       "biere": "6 €"
       }
      ],
      "restos": [
@@ -1390,56 +1446,76 @@
        "nom": "Rockhouse Bar",
        "txt": "Le bar du Rockhouse, la salle rock et metal de Salzbourg (Queens of the Stone Age et Rammstein y sont passés). Ouvert même les soirs sans concert, sous une voûte.",
        "q": "Rockhouse Salzburg Schallmooser Hauptstraße 46",
-       "u": "https://www.rockhouse.at/en/about-us/rockhouse-bar"
+       "u": "https://www.rockhouse.at/en/about-us/rockhouse-bar",
+       "entree": "Entrée libre, concerts payants",
+       "biere": "5 €"
       },
       {
        "nom": "Bricks Music Bar",
        "txt": "Une institution pour les fans de hard rock : rock et metal, billard, fléchettes, cave en sous-sol. Du mardi au samedi, 20h-4h (donc ouvert les 29 et 30).",
        "q": "Bricks Music Bar Lederergasse 8 Salzburg",
-       "u": "https://salzburg-altstadt.at/en/business-directory/bricks-music-bar_c_9194"
+       "u": "https://salzburg-altstadt.at/en/business-directory/bricks-music-bar_c_9194",
+       "entree": "Entrée libre",
+       "biere": "5 €"
       },
       {
        "nom": "Saitensprung",
        "txt": "Bar-discothèque de la Steingasse : rustique, enfumé, murs de pierre et cire de bougie séchée. Une institution.",
        "q": "Saitensprung Steingasse 11 Salzburg",
-       "u": "https://www.salzburg-altstadt.at/en/business-directory/saitensprung-bar_c_8519"
+       "u": "https://www.salzburg-altstadt.at/en/business-directory/saitensprung-bar_c_8519",
+       "entree": "Entrée libre",
+       "biere": "5 €"
       },
       {
        "nom": "Die Weisse",
        "txt": "Brasserie de bière blanche, rock en fond sonore, bières belges et IPA.",
        "q": "Die Weisse Salzburg",
-       "u": "https://www.dieweisse.at"
+       "u": "https://www.dieweisse.at",
+       "entree": "Entrée libre",
+       "biere": "6 €"
       },
       {
        "nom": "Augustiner Bräu Mülln",
        "txt": "Pas rock du tout, mais immanquable : la brasserie des moines, chope en grès à remplir soi-même et stands de charcuterie dans les couloirs.",
        "q": "Augustiner Bräu Kloster Mülln Salzburg",
-       "u": "https://www.augustinerbier.at"
+       "u": "https://www.augustinerbier.at",
+       "entree": "Entrée libre",
+       "biere": "5 €"
       },
       {
        "nom": "Shamrock Irish Pub",
        "txt": "Pub irlandais du Rudolfskai avec des groupes maison en live tous les jours.",
-       "q": "Shamrock Irish Pub Rudolfskai 12 Salzburg"
+       "q": "Shamrock Irish Pub Rudolfskai 12 Salzburg",
+       "entree": "Entrée libre",
+       "biere": "7 €"
       },
       {
        "nom": "Irokäse",
        "txt": "Petit bar où jouent des groupes de punk rock autrichiens.",
-       "q": "Irokäse Salzburg"
+       "q": "Irokäse Salzburg",
+       "entree": "Entrée libre, concerts payants",
+       "biere": "5 €"
       },
       {
        "nom": "Plan B",
        "txt": "Café musical de la Schallmooser Hauptstraße, tout près du Rockhouse.",
-       "q": "Plan B Schallmooser Hauptstraße Salzburg"
+       "q": "Plan B Schallmooser Hauptstraße Salzburg",
+       "entree": "Entrée libre",
+       "biere": "5 €"
       },
       {
        "nom": "Denkmal",
        "txt": "Club associatif avec plusieurs soirées par semaine, dont une jam session ouverte à tous le lundi.",
-       "q": "Denkmal Salzburg"
+       "q": "Denkmal Salzburg",
+       "entree": "Entrée selon la soirée",
+       "biere": "5 €"
       },
       {
        "nom": "StageBar",
        "txt": "Seul bar de la vieille ville avec de la musique live régulière : jazz, blues, rock and roll.",
-       "q": "StageBar Salzburg"
+       "q": "StageBar Salzburg",
+       "entree": "Entrée libre",
+       "biere": "6 €"
       }
      ],
      "restos": [
@@ -1642,46 +1718,62 @@
        "nom": "Escape Metalcorner",
        "txt": "LE bar metal de Vienne : bar « bien maléfique » en haut, salle de concert dans la cave, focus metal et hardcore. Vendredi et samedi, 20h-4h : pile le 1er et le 2 janvier.",
        "q": "Escape Metalcorner Neustiftgasse 116 Wien",
-       "u": "https://www.escape-metalcorner.at"
+       "u": "https://www.escape-metalcorner.at",
+       "entree": "Entrée libre, concerts payants",
+       "biere": "5 €"
       },
       {
        "nom": "Viper Room",
        "txt": "Le club « noir » de Vienne : concerts, DJ, soirées 80s, côté sombre du rock (ex-Monastery).",
        "q": "Viper Room Landstraßer Hauptstraße 38 Wien",
-       "u": "https://www.viper-room.at"
+       "u": "https://www.viper-room.at",
+       "entree": "Entrée souvent payante (soirées, concerts)",
+       "biere": "5 €"
       },
       {
        "nom": "Chelsea",
        "txt": "Sous les arches du métro U6 sur le Gürtel : concerts indie-rock et DJ, une institution.",
        "q": "Chelsea Lerchenfelder Gürtel Wien",
-       "u": "https://www.chelsea.co.at"
+       "u": "https://www.chelsea.co.at",
+       "entree": "Entrée libre, concerts payants",
+       "biere": "5 €"
       },
       {
        "nom": "B72",
        "txt": "Autre arche du Gürtel, concerts rock et alternatifs.",
        "q": "B72 Hernalser Gürtel Wien",
-       "u": "https://www.b72.at"
+       "u": "https://www.b72.at",
+       "entree": "Entrée libre, concerts payants",
+       "biere": "5 €"
       },
       {
        "nom": "Tunnel Vienna Live",
        "txt": "Bar-club en cave avec l'un des programmes de concerts les plus denses de la ville.",
        "q": "Tunnel Vienna Live Florianigasse 39 Wien",
-       "u": "https://www.tunnel-vienna-live.at"
+       "u": "https://www.tunnel-vienna-live.at",
+       "entree": "Entrée libre, concerts payants",
+       "biere": "5 €"
       },
       {
        "nom": "Flex",
        "txt": "Club mythique au bord du canal du Danube, concerts rock et metal depuis des années.",
-       "q": "Flex Wien Donaukanal"
+       "q": "Flex Wien Donaukanal",
+       "entree": "Entrée selon le concert",
+       "biere": "6 €"
       },
       {
        "nom": "Arena Wien",
        "txt": "Ancien abattoir devenu salle alternative : metal, punk, rock.",
-       "q": "Arena Wien Baumgasse 80"
+       "q": "Arena Wien Baumgasse 80",
+       "entree": "Entrée selon le concert",
+       "biere": "5 €"
       },
       {
        "nom": "Szene Wien",
        "txt": "Salle moyenne de Simmering où passent beaucoup de groupes metal en tournée.",
-       "q": "Szene Wien Hauffgasse 26"
+       "q": "Szene Wien Hauffgasse 26",
+       "entree": "Entrée selon le concert",
+       "biere": "5 €"
       }
      ],
      "restos": [
