@@ -105,12 +105,19 @@
      ],
      "programme": [
       "Arrivée à Zurich en milieu d'après-midi",
-      "Installation à l'hôtel, première balade dans la vieille ville"
+      "Installation à l'hôtel, première balade dans la vieille ville",
+      "Le soir : concert metal à l'Ebrietas Bar (Sauvageoness, Petit Bureau, Anger Mgmt)"
      ],
      "hotel": {
       "nom": "VISIONAPARTMENTS Zweierstrasse",
       "q": "VISIONAPARTMENTS Zweierstrasse Zürich"
-     }
+     },
+     "lieux": [
+      {
+       "nom": "Ebrietas Bar",
+       "q": "Ebrietas Bar Zähringerstrasse 39 Zürich"
+      }
+     ]
     },
     {
      "date": "2026-12-20",
@@ -642,6 +649,14 @@
      ],
      "concerts": [
       {
+       "date": "2026-12-19",
+       "nom": "Sauvageoness + Petit Bureau + Anger Mgmt",
+       "lieu": "Ebrietas Bar",
+       "heure": "soir",
+       "txt": "Soirée metal au bar Ebrietas, prévue dans ta note.",
+       "u": "https://ebrietas.ch"
+      },
+      {
        "date": "2026-12-20",
        "nom": "Hecht",
        "lieu": "X-TRA (Limmathaus)",
@@ -656,14 +671,6 @@
        "heure": "19:30",
        "txt": "Plateau hardcore avec des groupes de Stuttgart et de Lucerne, dans le centre culturel alternatif au bord de la Limmat.",
        "u": "https://zuri.net/de/zurich/agenda/konzerte/20-12-2026"
-      },
-      {
-       "date": "2026-12-21",
-       "nom": "Soirée metal au Kater",
-       "lieu": "Kater",
-       "heure": "soir",
-       "txt": "Pas un concert, mais le lundi le Kater passe du metal.",
-       "u": "https://www.inyourpocket.com/switzerland/zurich/venues/kater"
       }
      ],
      "activites": [
