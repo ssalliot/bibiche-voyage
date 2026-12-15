@@ -309,6 +309,11 @@ function centerDay(){
   const f=()=>{const b=$('#days'),o=b&&b.querySelector('.on');if(!o||!b.clientWidth)return;b.scrollLeft=Math.max(0,o.offsetLeft-(b.clientWidth-o.offsetWidth)/2)};
   f();requestAnimationFrame(f);setTimeout(f,120);setTimeout(f,400);
 }
+function dayPhoto(j,g0,g){
+  const pics=[...new Set([g.photo,...((g.walk||{}).stops||[]).map(s=>s.img)].filter(Boolean))];
+  const k=V.jours.filter(x=>x.date<j.date&&gid(city(x.ville))===g0).length;
+  return pics[k%pics.length];
+}
 function daycard(){
   const j=dayOf(cur),c=city(j.ville),g0=gid(c),g=V.guides[g0];
   const nj=Math.round((pd(V.debut)-pd(today))/864e5);$('#jourT').textContent=cur===today?"Aujourd'hui":(nj>0&&cur===V.debut?"On n'a jamais été aussi près !":'Ce jour-là');
@@ -316,7 +321,7 @@ function daycard(){
   const lieux=(j.lieux||[]).map(l=>`<a class="btn alt" href="${maps(l.q)}" target="_blank" rel="noopener">${esc(l.nom)} sur Maps</a>`).join('');
   const i=V.jours.indexOf(j),nx=V.jours[i+1];
   const gl=g?`<a class="btn" href="#${g0}">Guide de ${esc(c.nom)}</a>`:'';
-  $('#daycard').innerHTML=`<article class="daycard"><div class="ph">${g?img(g.photo,c.nom):c.id==='paris'?img(PARIS_PH,c.nom):''}<span class="lbl">${esc(c.nom)}</span></div><div class="dc">
+  $('#daycard').innerHTML=`<article class="daycard"><div class="ph">${g?img(dayPhoto(j,g0,g),c.nom):c.id==='paris'?img(PARIS_PH,c.nom):''}<span class="lbl">${esc(c.nom)}</span></div><div class="dc">
     <div class="date">${esc(lab(j.date))}</div><h3>${esc(j.titre)}</h3>${legs}
     <ul class="plan">${(j.programme||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
     ${j.hotel?`<div class="hotel"><span>Logement : <b>${esc(j.hotel.nom)}</b></span><a href="${maps(j.hotel.q)}" target="_blank" rel="noopener">Itinéraire →</a></div>`:''}
