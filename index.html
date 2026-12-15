@@ -132,6 +132,7 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 .chero .dates{font:600 26px/1 Caveat,cursive;color:var(--red)}
 .chero h2{font-size:clamp(36px,6vw,58px);margin:4px 0 10px}
 .chero p{margin:0 0 12px;max-width:62ch}
+.rmap{height:440px;border-radius:inherit;z-index:0}.rtip{background:#fff;border:0;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.25);font:700 13px Archivo,Inter,sans-serif;color:#0f3b2e;padding:2px 7px}.rtip:before{display:none}
 .wmap{height:340px;border-radius:14px;overflow:hidden;margin:4px 0 10px;border:1px solid var(--line);z-index:0}.wmap.err{display:grid;place-items:center;color:var(--mute);font-size:14px;height:auto;padding:18px}.mapnote{font-size:14px;color:var(--mute);margin:-4px 0 10px}.wpin span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#d23b2a;color:#fff;font:700 13px Inter,system-ui,sans-serif;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .cur{display:flex;gap:8px;align-items:flex-start;margin:6px 0 12px;font-size:14px;color:var(--mute);line-height:1.45}.cur b{color:var(--ink)}.cur .gn{font-weight:600;font-size:13px;color:#b8860b;white-space:nowrap;margin-left:2px}.gn i{font-style:normal;font-weight:400;color:var(--mute)}
 .flag{flex:none;margin:1px 0 0}
@@ -352,6 +353,7 @@ function route(){
      ${P.map(q=>{const c=q.c,on=c.id===cur_;return `<a href="#${c.du?gid(c):'route'}"><circle cx="${q.x}" cy="${q.y}" r="${on?13:9}" fill="${on?'var(--red)':'var(--pine2)'}" stroke="var(--card)" stroke-width="3"/><text x="${q.x}" y="${q.y-20}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="18" fill="var(--ink)">${esc(c.nom)}</text>${c.du?`<text x="${q.x}" y="${q.y+32}" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="var(--mute)">${esc(pd(c.du).getDate()+'–'+pd(c.au).getDate()+' '+MOIS[pd(c.au).getMonth()])}</text>`:''}</a>`}).join('')}</svg>`;
   }
   $('#map').innerHTML=svg;
+  routeMap(all,cur_);
   const tot=Math.round((pd(V.fin)-pd(V.debut))/864e5);
   const nb=all.filter(c=>c.du).map(c=>({c,n:Math.round((pd(c.au)-pd(c.du))/864e5)}));
   const mx=Math.max(...nb.map(o=>o.n));
@@ -519,6 +521,25 @@ function gps(onoff){
   },e=>{$('#ag').classList.add('open');$('#agg').textContent="Je n'ai pas accès à ta position : autorise la localisation pour ce site dans les réglages de Safari.";gps(false)},{enableHighAccuracy:true,maximumAge:5000});
 }
 
+
+/* ---------- Carte du trajet sur fond de carte ---------- */
+let RMAP=null;
+async function routeMap(all,cur_){
+  let L;try{L=await leaflet()}catch(e){return}
+  const box=$('#map');if(RMAP){RMAP.remove();RMAP=null}
+  box.innerHTML='<div class="rmap"></div>';const el=box.firstChild;
+  const m=L.map(el,{scrollWheelZoom:false,zoomSnap:.25,attributionControl:true});RMAP=m;
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:18,subdomains:'abcd',attribution:'© OpenStreetMap · © CARTO'}).addTo(m);
+  const ret=[...all,all[0]],ll=ret.map(c=>[c.lat,c.lon]);
+  L.polyline(ll,{color:'#0f3b2e',weight:7,opacity:.15}).addTo(m);
+  const line=L.polyline(ll,{color:'#d23b2a',weight:3,dashArray:'8 7'}).addTo(m);
+  all.forEach(c=>{const on=c.id===cur_,mk=L.circleMarker([c.lat,c.lon],{radius:on?10:7,color:'#fff',weight:2,fillColor:on?'#d23b2a':'#0f3b2e',fillOpacity:1}).addTo(m);
+    mk.bindTooltip(esc(c.nom),{permanent:true,direction:'top',offset:[0,-8],className:'rtip'});
+    mk.on('click',()=>{location.hash=c.du?gid(c):'route'})});
+  m.fitBounds(line.getBounds(),{padding:[36,36]});
+  setTimeout(()=>m.invalidateSize(),200);
+}
+addEventListener('hashchange',()=>{if(location.hash==='#route'&&RMAP)setTimeout(()=>{RMAP.invalidateSize();},60)});
 /* ---------- Carte du city walk ---------- */
 const MAPS={};let LL=null;
 function leaflet(){
