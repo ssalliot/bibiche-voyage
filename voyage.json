@@ -2136,16 +2136,16 @@
      "trajets": [
       {
        "mode": "avion",
-       "num": "Transavia",
+       "num": "Transavia TO1204",
        "dep": "17:05",
        "de": "Paris",
-       "arr": "",
+       "arr": "19:15",
        "a": "Porto",
        "info": "Déplacement professionnel"
       }
      ],
      "programme": [
-      "Arrivée à Porto en soirée"
+      "Arrivée à Porto à 19 h 15"
      ],
      "lieux": []
     },
@@ -2166,10 +2166,10 @@
      "trajets": [
       {
        "mode": "avion",
-       "num": "Transavia",
+       "num": "Transavia TO1205",
        "dep": "14:05",
        "de": "Porto",
-       "arr": "",
+       "arr": "17:58",
        "a": "Paris",
        "info": ""
       }
