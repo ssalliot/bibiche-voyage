@@ -2139,13 +2139,13 @@
        "num": "Transavia TO1204",
        "dep": "17:05",
        "de": "Paris",
-       "arr": "19:15",
+       "arr": "18:25",
        "a": "Porto",
        "info": "Déplacement professionnel"
       }
      ],
      "programme": [
-      "Arrivée à Porto à 19 h 15"
+      "Arrivée à Porto à 18 h 25"
      ],
      "lieux": []
     },
@@ -2167,9 +2167,9 @@
       {
        "mode": "avion",
        "num": "Transavia TO1205",
-       "dep": "14:05",
+       "dep": "14:35",
        "de": "Porto",
-       "arr": "17:58",
+       "arr": "17:50",
        "a": "Paris",
        "info": ""
       }
