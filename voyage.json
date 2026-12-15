@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-14",
+ "maj": "2026-12-15",
  "taux": {
   "date": "2026-12-07",
   "src": "Banque de France, Bank Al-Maghrib",
@@ -22,9 +22,9 @@
    "id": "noel2026",
    "label": "Noël 2026",
    "titre": "Le Bibiche Express",
-   "sousTitre": "Paris · Zurich · St-Moritz · Varenna · Innsbruck · Salzbourg · Vienne · Paris",
+   "sousTitre": "Paris · Zurich · St-Moritz · Varenna · Innsbruck · Salzbourg · Vienne · Paris · Marseille",
    "debut": "2026-12-19",
-   "fin": "2027-01-03",
+   "fin": "2027-01-05",
    "villes": [
     {
      "id": "paris",
@@ -86,6 +86,15 @@
      "lon": 16.3738,
      "du": "2026-12-31",
      "au": "2027-01-03"
+    },
+    {
+     "id": "marseille",
+     "nom": "Marseille",
+     "pays": "FR",
+     "lat": 43.2965,
+     "lon": 5.3698,
+     "du": "2027-01-05",
+     "au": "2027-01-05"
     }
    ],
    "jours": [
@@ -415,6 +424,26 @@
      "programme": [
       "Retour à la maison"
      ]
+    },
+    {
+     "date": "2027-01-05",
+     "ville": "marseille",
+     "titre": "Paris → Marseille",
+     "trajets": [
+      {
+       "mode": "train",
+       "num": "TGV",
+       "dep": "08:08",
+       "de": "Paris Gare de Lyon",
+       "arr": "",
+       "a": "Marseille",
+       "info": "Places réservées (iCloud)"
+      }
+     ],
+     "programme": [
+      "Journée libre à Marseille"
+     ],
+     "lieux": []
     }
    ],
    "guides": {
@@ -2100,6 +2129,620 @@
      "note": "Le 1er janvier, beaucoup de restaurants et commerces sont fermés : réservez le déjeuner. Le 3, le train part de Wien Hütteldorf (U4), pas de la gare centrale.",
      "gyg": "https://www.getyourguide.fr/s/?q=Vienna",
      "ta": "Vienne"
+    },
+    "marseille": {
+     "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Notre_Dame_de_la_Garde.jpg/960px-Notre_Dame_de_la_Garde.jpg",
+     "intro": "La plus vieille ville de France, fondée par des marins grecs il y a 2 600 ans : un port, des collines, le mistral et Notre-Dame-de-la-Garde qui veille sur tout. Tu arrives en TGV à la gare Saint-Charles, la balade part de là.",
+     "monnaie": "Euro",
+     "ta": "Marseille",
+     "gyg": "https://www.getyourguide.fr/s/?q=Marseille",
+     "walk": {
+      "duree": "2 h · 3,5 km à pied",
+      "stops": [
+       {
+        "nom": "Gare Saint-Charles et son grand escalier",
+        "lat": 43.3027,
+        "lon": 5.3806,
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Fa%C3%A7ade_de_la_gare_de_Marseille-Saint-Charles-7689.jpg/960px-Fa%C3%A7ade_de_la_gare_de_Marseille-Saint-Charles-7689.jpg",
+        "txt": "Te voici à la gare Saint-Charles, perchée sur sa butte au-dessus de la ville. Avant de descendre, retourne-toi vers le grand escalier monumental : il a été achevé à la fin des années mille neuf cent vingt, et ses statues représentent les ports et les terres d'outre-mer avec lesquels Marseille commerçait. D'en haut, tu as déjà un premier aperçu des toits et, au loin, de Notre-Dame-de-la-Garde sur sa colline. Descends les marches tranquillement, puis prends le boulevard d'Athènes vers le bas : la mer est à un quart d'heure."
+       },
+       {
+        "nom": "La Canebière et le palais de la Bourse",
+        "lat": 43.2967,
+        "lon": 5.3768,
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Marseille_Canebi%C3%A8re_and_Palais_de_la_Bourse.jpg/960px-Marseille_Canebi%C3%A8re_and_Palais_de_la_Bourse.jpg",
+        "txt": "Tu es sur la Canebière, la grande avenue qui descend jusqu'au Vieux-Port. Son nom vient du provençal canebe, le chanvre : on fabriquait ici les cordages des bateaux. Regarde le palais de la Bourse, le grand bâtiment à colonnes inauguré au milieu du dix-neuvième siècle : il abrite la chambre de commerce de Marseille, la plus ancienne de France, créée en mille cinq cent quatre-vingt-dix-neuf. Les Marseillais disent fièrement que si Paris avait une Canebière, ce serait un petit Marseille."
+       },
+       {
+        "nom": "Le Vieux-Port",
+        "lat": 43.2952,
+        "lon": 5.3741,
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Marseille_Old_Port.jpg/960px-Marseille_Old_Port.jpg",
+        "txt": "Voici le Vieux-Port, le cœur de la ville depuis l'Antiquité. C'est ici que des marins grecs venus de Phocée ont fondé Massalia, vers six cents avant Jésus-Christ. Avance sous l'Ombrière, le grand miroir posé sur des piliers fins, dessiné par l'architecte Norman Foster : lève la tête pour te voir à l'envers. Le matin, les pêcheurs vendent encore leur poisson sur le quai des Belges. Et regarde le petit ferry-boat qui traverse le port d'un quai à l'autre depuis la fin du dix-neuvième siècle : la traversée dure à peine quelques minutes."
+       },
+       {
+        "nom": "L'hôtel de ville",
+        "lat": 43.296,
+        "lon": 5.3697,
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Marseille-H%C3%B4tel_de_ville-bjs180810-02.jpg/960px-Marseille-H%C3%B4tel_de_ville-bjs180810-02.jpg",
+        "txt": "Longe le quai du Port jusqu'à l'hôtel de ville, un élégant bâtiment baroque du dix-septième siècle, posé au bord de l'eau. Il fait partie des rares survivants du quartier : en mille neuf cent quarante-trois, l'armée allemande a dynamité presque tous les vieux immeubles derrière le quai, et la mairie a été épargnée. Les grands immeubles blancs que tu vois autour datent de la reconstruction d'après-guerre. Juste derrière commence la montée vers le Panier, le plus vieux quartier de Marseille."
+       },
+       {
+        "nom": "Le Panier",
+        "lat": 43.2981,
+        "lon": 5.3683,
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Rue_Panier_Marseille.jpg/960px-Rue_Panier_Marseille.jpg",
+        "txt": "Bienvenue au Panier, le quartier le plus ancien de Marseille, construit à l'endroit même de la ville grecque. Perds-toi dans ses ruelles en pente, ses escaliers et ses petites places aux façades colorées. Regarde les murs : le quartier est couvert de fresques et de collages d'artistes de rue. Pendant des siècles, il a accueilli les vagues d'immigrés arrivés par le port : Italiens, Corses, Arméniens, Maghrébins. La place de Lenche, un peu plus bas, serait l'ancien emplacement de l'agora grecque."
+       },
+       {
+        "nom": "La Vieille Charité",
+        "lat": 43.2995,
+        "lon": 5.3676,
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/L%27hospice_de_La_Vieille_Charit%C3%A9_qui_abrite_le_Mus%C3%A9e_de_la_Vieille_Charit%C3%A9.jpg/960px-L%27hospice_de_La_Vieille_Charit%C3%A9_qui_abrite_le_Mus%C3%A9e_de_la_Vieille_Charit%C3%A9.jpg",
+        "txt": "Pousse la porte de la Vieille Charité, un ancien hospice construit aux dix-septième et dix-huitième siècles sur les plans de Pierre Puget, l'architecte du roi né à Marseille. On y enfermait les pauvres et les mendiants de la ville. Admire la cour, entourée de trois étages de galeries en pierre rose, et la chapelle au centre, coiffée d'une coupole ovale. Après la guerre, le bâtiment tombait en ruine, et Le Corbusier s'est battu pour le sauver. Il abrite aujourd'hui des musées d'archéologie méditerranéenne et d'arts d'Afrique, d'Océanie et des Amériques."
+       },
+       {
+        "nom": "La cathédrale de la Major",
+        "lat": 43.2993,
+        "lon": 5.3637,
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Cath%C3%A9drale_Sainte-Marie-Majeure_de_Marseille_le_11_f%C3%A9vrier_2023-1_%28cropped%29.jpg/960px-Cath%C3%A9drale_Sainte-Marie-Majeure_de_Marseille_le_11_f%C3%A9vrier_2023-1_%28cropped%29.jpg",
+        "txt": "Te voici devant la cathédrale de la Major, avec ses rayures de pierre verte et blanche et ses coupoles qui rappellent Byzance. Elle a été construite dans la seconde moitié du dix-neuvième siècle, sous Napoléon Trois, et c'est l'une des plus grandes églises bâties en France à cette époque : plus de cent quarante mètres de long. Juste à côté, regarde la petite église plus basse : c'est la Vieille Major, l'ancienne cathédrale romane, en partie démolie pour faire de la place à la nouvelle. Depuis le parvis, la vue sur les bateaux de la Joliette est superbe."
+       },
+       {
+        "nom": "Le fort Saint-Jean et le Mucem",
+        "lat": 43.2962,
+        "lon": 5.3613,
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Marseille_-_Fort_Saint-Jean_16.jpg/960px-Marseille_-_Fort_Saint-Jean_16.jpg",
+        "txt": "On termine à l'entrée du port, au fort Saint-Jean. Il a été construit par Louis Quatorze, avec ses canons tournés autant vers la ville que vers la mer, pour surveiller des Marseillais jugés trop rebelles. Traverse le fort et sa tour du roi René, puis emprunte la longue passerelle suspendue au-dessus de l'eau : elle mène au Mucem, le musée des civilisations de l'Europe et de la Méditerranée, ouvert en deux mille treize. Regarde sa résille de béton noir, comme une dentelle, signée Rudy Ricciotti. Attention : le musée est fermé le mardi, mais le fort et les passerelles valent le détour."
+       }
+      ]
+     },
+     "bars": [
+      {
+       "nom": "La Maison Hantée",
+       "txt": "Pub à l'ambiance rock et metal, rue Vian, à deux pas du Cours Julien, le quartier alternatif de Marseille. Ouvre vers 19 h.",
+       "q": "La Maison Hantée 10 Rue Vian Marseille",
+       "entree": "Entrée libre",
+       "biere": "7 €",
+       "gnote": 4.7,
+       "gavis": 419
+      },
+      {
+       "nom": "Le Molotov",
+       "txt": "Bar et salle de concerts de la place Paul-Cézanne (la Plaine) : rock, punk, metal, avec de vraies têtes d'affiche (Eyehategod y joue en novembre 2026). Ouvert les soirs de programmation, probablement fermé le mardi 5 : vérifie l'agenda.",
+       "q": "Le Molotov 3 Place Paul Cézanne Marseille",
+       "entree": "Entrée selon le concert",
+       "biere": "6 €",
+       "gnote": 4.6,
+       "gavis": 788
+      },
+      {
+       "nom": "White Rabbit",
+       "txt": "Bar à l'ambiance rock côté Joliette, près des docks, avec happy hour en début de soirée. Ouvre vers 17 h 30.",
+       "q": "White Rabbit 23 Quai de la Joliette Marseille",
+       "entree": "Entrée libre",
+       "biere": "7 €",
+       "gnote": 4.5,
+       "gavis": 1123
+      },
+      {
+       "nom": "La Salle Gueule",
+       "txt": "Petite salle de concert de la rue d'Italie, scène rock et indé. Ouvre surtout du jeudi au samedi : sûrement fermée le mardi 5.",
+       "q": "La Salle Gueule 8 Rue d'Italie Marseille",
+       "entree": "Entrée selon le concert",
+       "biere": "6 €",
+       "gnote": 4.6,
+       "gavis": 110
+      },
+      {
+       "nom": "L'Intermédiaire",
+       "txt": "Bar de la place Jean-Jaurès (la Plaine) où passent des groupes et des DJ, ambiance de quartier.",
+       "q": "L'Intermédiaire 63 Place Jean Jaurès Marseille",
+       "entree": "Entrée selon la soirée",
+       "biere": "6 €",
+       "gnote": 4.3,
+       "gavis": 302
+      },
+      {
+       "nom": "Glam Rock",
+       "txt": "Bar à thème rock du boulevard Baille, soirées à thème et matchs sur écran.",
+       "q": "Glam Rock 252 Boulevard Baille Marseille",
+       "entree": "Entrée libre",
+       "biere": "6 €",
+       "gnote": 4.1,
+       "gavis": 620
+      }
+     ],
+     "restos": [
+      {
+       "nom": "Chez Fonfon",
+       "txt": "La bouillabaisse historique, servie dans le petit port de pêcheurs du Vallon des Auffes. Réserve.",
+       "q": "Chez Fonfon Vallon des Auffes Marseille",
+       "prix": 4,
+       "gnote": 4.2,
+       "gavis": 3875
+      },
+      {
+       "nom": "Restaurant Michel",
+       "txt": "Restaurant de poissons historique du quartier des Catalans, l'autre grande adresse de la bouillabaisse.",
+       "q": "Restaurant Michel 6 Rue des Catalans Marseille",
+       "prix": 4,
+       "gnote": 4.5,
+       "gavis": 1250
+      },
+      {
+       "nom": "Le Bouchon Provençal",
+       "txt": "Cuisine provençale sur la place aux Huiles, juste à côté du Vieux-Port, avec terrasse.",
+       "q": "Le Bouchon Provençal 6 Place aux Huiles Marseille",
+       "prix": 2,
+       "gnote": 4.6,
+       "gavis": 2698
+      },
+      {
+       "nom": "Chez Nous",
+       "txt": "Petite adresse de cuisine provençale sur la place Notre-Dame-du-Mont, près du Cours Julien et des bars rock.",
+       "q": "Chez Nous 22 Place Notre Dame du Mont Marseille",
+       "prix": 2,
+       "gnote": 4.9,
+       "gavis": 938
+      },
+      {
+       "nom": "Chez Étienne",
+       "txt": "L'institution du Panier : pizzas au feu de bois et supions frits, sans réservation possible, on fait la queue.",
+       "q": "Chez Etienne 43 Rue de Lorette Marseille",
+       "prix": 2,
+       "gnote": 4.3,
+       "gavis": 2061
+      },
+      {
+       "nom": "Au Bout du Quai",
+       "txt": "Produits de la mer au bout du Vieux-Port, côté fort Saint-Jean, cadre chic mais détendu.",
+       "q": "Au Bout du Quai 1 Avenue de Saint-Jean Marseille",
+       "prix": 3,
+       "gnote": 4.6,
+       "gavis": 1598
+      },
+      {
+       "nom": "Le Miramar",
+       "txt": "Bouillabaisse face au Vieux-Port, une adresse classique (et chère) des touristes comme des Marseillais.",
+       "q": "Le Miramar 12 Quai du Port Marseille",
+       "prix": 4,
+       "gnote": 3.8,
+       "gavis": 2454
+      },
+      {
+       "nom": "Le Rhul",
+       "txt": "Bouillabaisse avec vue sur la mer, sur la Corniche Kennedy.",
+       "q": "Le Rhul Corniche Kennedy Marseille",
+       "prix": 4,
+       "gnote": 4.0,
+       "gavis": 1683
+      },
+      {
+       "nom": "La Table Marseillaise",
+       "txt": "Cuisine marseillaise de quartier, loin des touristes, dans le 4e arrondissement.",
+       "q": "La Table Marseillaise Marseille",
+       "prix": 2,
+       "gnote": 4.7,
+       "gavis": 439
+      }
+     ],
+     "concerts": [],
+     "activites": [
+      {
+       "nom": "Notre-Dame-de-la-Garde",
+       "txt": "La Bonne Mère, sur sa colline : la plus belle vue sur Marseille, les îles et la mer. Bus 60 depuis le Vieux-Port.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Notre-Dame-de-la-Garde%20Marseille"
+      },
+      {
+       "nom": "Château d'If en bateau",
+       "txt": "La prison du Comte de Monte-Cristo, sur son île à 20 min de bateau du Vieux-Port (selon la météo).",
+       "u": "https://www.getyourguide.fr/s/?q=Ch%C3%A2teau%20d%27If"
+      },
+      {
+       "nom": "Calanques en bateau",
+       "txt": "Les falaises blanches et les criques turquoise entre Marseille et Cassis, en bateau depuis le Vieux-Port.",
+       "u": "https://www.getyourguide.fr/s/?q=Calanques%20Marseille%20bateau"
+      },
+      {
+       "nom": "Vallon des Auffes",
+       "txt": "Minuscule port de pêcheurs caché sous la Corniche, avec ses cabanons et ses barques colorées.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Vallon%20des%20Auffes%20Marseille"
+      },
+      {
+       "nom": "Mucem et fort Saint-Jean",
+       "txt": "Le musée de la Méditerranée et ses passerelles. Le musée est fermé le mardi, le fort reste accessible.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Mucem%20Marseille"
+      },
+      {
+       "nom": "Visite de l'Orange Vélodrome",
+       "txt": "Les coulisses du stade de l'OM : vestiaires, tunnel et pelouse.",
+       "u": "https://www.getyourguide.fr/s/?q=Orange%20V%C3%A9lodrome%20visite"
+      },
+      {
+       "nom": "La Cité radieuse de Le Corbusier",
+       "txt": "L'immeuble-village de Le Corbusier, avec sa rue commerçante et son toit-terrasse.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Cit%C3%A9%20radieuse%20Le%20Corbusier%20Marseille"
+      },
+      {
+       "nom": "Le Cours Julien",
+       "txt": "Le quartier alternatif : street art partout, disquaires, friperies, bars et terrasses.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Cours%20Julien%20Marseille"
+      },
+      {
+       "nom": "Le Palais Longchamp",
+       "txt": "Château d'eau monumental du dix-neuvième siècle avec cascade, parc et musée des Beaux-Arts.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Palais%20Longchamp%20Marseille"
+      },
+      {
+       "nom": "La Friche la Belle de Mai",
+       "txt": "Ancienne manufacture de tabac devenue lieu de culture, avec un grand toit-terrasse.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Friche%20la%20Belle%20de%20Mai%20Marseille"
+      }
+     ],
+     "note": "Le mardi 5 janvier, le Mucem et plusieurs salles de concert sont fermés. La gare Saint-Charles est en haut d'une butte : le grand escalier descend vers le centre."
+    }
+   }
+  },
+  {
+   "id": "porto2027",
+   "label": "Janv. 2027",
+   "titre": "Porto",
+   "sousTitre": "Paris · Porto · Paris",
+   "debut": "2027-01-26",
+   "fin": "2027-01-28",
+   "villes": [
+    {
+     "id": "paris",
+     "nom": "Paris",
+     "pays": "FR",
+     "lat": 48.8566,
+     "lon": 2.3522
+    },
+    {
+     "id": "porto",
+     "nom": "Porto",
+     "pays": "PT",
+     "lat": 41.1496,
+     "lon": -8.6109,
+     "du": "2027-01-26",
+     "au": "2027-01-28"
+    }
+   ],
+   "jours": [
+    {
+     "date": "2027-01-26",
+     "ville": "porto",
+     "titre": "Paris → Porto",
+     "trajets": [
+      {
+       "mode": "avion",
+       "num": "Transavia",
+       "dep": "17:05",
+       "de": "Paris",
+       "arr": "",
+       "a": "Porto",
+       "info": "Déplacement professionnel"
+      }
+     ],
+     "programme": [
+      "Séminaire BPCE"
+     ],
+     "lieux": []
+    },
+    {
+     "date": "2027-01-27",
+     "ville": "porto",
+     "titre": "Porto",
+     "trajets": [],
+     "programme": [
+      "Journée libre à Porto"
+     ],
+     "lieux": []
+    },
+    {
+     "date": "2027-01-28",
+     "ville": "paris",
+     "titre": "Porto → Paris",
+     "trajets": [
+      {
+       "mode": "avion",
+       "num": "Transavia",
+       "dep": "14:05",
+       "de": "Porto",
+       "arr": "",
+       "a": "Paris",
+       "info": ""
+      }
+     ],
+     "programme": [
+      "Retour à Paris"
+     ],
+     "lieux": []
+    }
+   ],
+   "guides": {
+    "porto": {
+     "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Puente_Don_Luis_I%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_13.JPG/960px-Puente_Don_Luis_I%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_13.JPG",
+     "intro": "Porto dégringole sur les rives du Douro : ruelles en pente, façades couvertes d'azulejos, ponts de fer et caves de vin de Porto juste en face, à Vila Nova de Gaia. Le centre historique est classé au patrimoine mondial de l'Unesco.",
+     "monnaie": "Euro",
+     "ta": "Porto",
+     "gyg": "https://www.getyourguide.fr/s/?q=Porto",
+     "walk": {
+      "duree": "2 h · 3 km à pied",
+      "stops": [
+       {
+        "nom": "Avenida dos Aliados",
+        "lat": 41.1488,
+        "lon": -8.611,
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Portugal_%2815435766568%29.jpg/960px-Portugal_%2815435766568%29.jpg",
+        "txt": "On commence en haut de l'Avenida dos Aliados, la grande avenue de Porto, bordée d'immeubles cossus en granit. Son nom, l'avenue des Alliés, rend hommage aux pays alliés de la Première Guerre mondiale. Tout en haut, l'hôtel de ville et sa tour d'horloge ferment la perspective. Au milieu de l'avenue, la grande esplanade a été redessinée au début des années deux mille par deux architectes de Porto récompensés par le prix Pritzker, Álvaro Siza et Eduardo Souto de Moura. Descends l'avenue vers la gare de São Bento."
+       },
+       {
+        "nom": "Gare de São Bento",
+        "lat": 41.1456,
+        "lon": -8.6108,
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Exterior_of_S%C3%A3o_Bento_train_station_01.jpg/960px-Exterior_of_S%C3%A3o_Bento_train_station_01.jpg",
+        "txt": "Entre dans le grand hall de la gare de São Bento : c'est l'une des plus belles gares du monde. Elle a été construite à l'emplacement d'un ancien couvent de bénédictines, d'où son nom, et inaugurée en mille neuf cent seize. Lève les yeux : environ vingt mille carreaux de faïence bleue, les azulejos, peints par Jorge Colaço, racontent l'histoire du Portugal. Cherche la bataille de Valdevez, la prise de Ceuta, ou l'arrivée à Porto du roi Jean Premier et de Philippa de Lancastre. Tout en haut, une frise en couleurs montre l'histoire des transports."
+       },
+       {
+        "nom": "Cathédrale de Porto (Sé)",
+        "lat": 41.1428,
+        "lon": -8.6113,
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Catedral_de_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_13.JPG/960px-Catedral_de_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_13.JPG",
+        "txt": "Monte jusqu'à la cathédrale, la Sé, posée sur la colline la plus ancienne de la ville. Avec ses tours carrées et ses créneaux, elle ressemble à une forteresse : elle a été commencée au douzième siècle, dans le style roman. À l'intérieur, ne rate pas le cloître gothique, couvert d'azulejos du dix-huitième siècle. Sur le parvis, regarde le pilori, la colonne de pierre torsadée où l'on exposait autrefois les condamnés. De la terrasse, la vue plonge sur les toits rouges de la Ribeira et sur le Douro."
+       },
+       {
+        "nom": "Pont Dom-Luís-Premier",
+        "lat": 41.14,
+        "lon": -8.6094,
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Puente_Don_Luis_I%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_02.JPG/960px-Puente_Don_Luis_I%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_02.JPG",
+        "txt": "Voici le pont Dom-Luís-Premier, le symbole de Porto, avec sa grande arche de fer au-dessus du Douro. Il a été inauguré en mille huit cent quatre-vingt-six, et dessiné par l'ingénieur belge Théophile Seyrig, ancien associé de Gustave Eiffel : la ressemblance avec la tour Eiffel n'est pas un hasard. Il a deux tabliers : en haut passe le métro, en bas les voitures. Si tu as le vertige, reste sur le tablier du bas ; sinon, la traversée par le haut offre une vue incroyable sur la ville et les caves de Gaia."
+       },
+       {
+        "nom": "La Ribeira",
+        "lat": 41.1406,
+        "lon": -8.6133,
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Ribera_area_along_the_river_Duoro%2C_Porto%2C_Portugal%2C_2019.jpg/960px-Ribera_area_along_the_river_Duoro%2C_Porto%2C_Portugal%2C_2019.jpg",
+        "txt": "Descends sur le quai de la Ribeira, le vieux port de Porto, au bord du Douro. Les maisons étroites aux façades colorées, avec leur linge aux fenêtres, s'empilent les unes sur les autres. C'est ici que battait le cœur commerçant de la ville au Moyen Âge. Sur l'eau, regarde les rabelos, les bateaux à fond plat chargés de tonneaux : ils descendaient autrefois le vin de la vallée du Douro jusqu'aux caves de Vila Nova de Gaia, juste en face. Le quartier fait partie du centre historique classé par l'Unesco en mille neuf cent quatre-vingt-seize."
+       },
+       {
+        "nom": "Palais de la Bourse",
+        "lat": 41.1412,
+        "lon": -8.6156,
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Exterior_of_Pal%C3%A1cio_da_Bolsa_no_Porto_22.jpg/960px-Exterior_of_Pal%C3%A1cio_da_Bolsa_no_Porto_22.jpg",
+        "txt": "Voici le palais de la Bourse, construit au dix-neuvième siècle par l'association commerciale de Porto. Il s'élève sur les ruines du couvent de São Francisco, détruit par un incendie en mille huit cent trente-deux, pendant le siège de Porto lors de la guerre civile entre libéraux et absolutistes. La façade est sobre, mais l'intérieur est spectaculaire. La pièce la plus célèbre est le salon arabe, couvert de dorures et inspiré de l'Alhambra de Grenade, où la ville reçoit encore les chefs d'État. La visite se fait uniquement avec un guide."
+       },
+       {
+        "nom": "Église São Francisco",
+        "lat": 41.1409,
+        "lon": -8.6159,
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/West_fa%C3%A7ade_of_Igreja_de_S%C3%A3o_Francisco_%28Porto%29_11.jpg/960px-West_fa%C3%A7ade_of_Igreja_de_S%C3%A3o_Francisco_%28Porto%29_11.jpg",
+        "txt": "Juste à côté, l'église São Francisco cache bien son jeu. De l'extérieur, c'est une église gothique assez austère, du quatorzième siècle. Mais à l'intérieur, presque tout est recouvert de bois sculpté et doré à la feuille d'or, dans le style baroque : colonnes, autels, angelots, jusqu'au plafond. C'est l'un des plus beaux exemples de talha dourada du Portugal. Sous l'église, des catacombes abritent les tombes des membres de la confrérie franciscaine, avec un ossuaire où l'on aperçoit des milliers d'ossements."
+       },
+       {
+        "nom": "Tour des Clérigos",
+        "lat": 41.1457,
+        "lon": -8.614,
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Vitoria-Igreja_e_Torre_dos_Cl%C3%A9rigos_%281%29_%28cropped%29.jpg/960px-Vitoria-Igreja_e_Torre_dos_Cl%C3%A9rigos_%281%29_%28cropped%29.jpg",
+        "txt": "Remonte jusqu'à la tour des Clérigos, la silhouette la plus reconnaissable de Porto. L'église et sa tour baroque ont été construites au milieu du dix-huitième siècle par Nicolau Nasoni, un architecte italien installé à Porto, qui est d'ailleurs enterré dans l'église. Pendant longtemps, la tour a été le bâtiment le plus haut du Portugal, avec ses soixante-quinze mètres environ. Elle servait aussi de repère aux bateaux qui remontaient le Douro. Si tu as du souffle, monte les deux cents marches et quelques : la vue sur toute la ville est la récompense."
+       },
+       {
+        "nom": "Librairie Lello",
+        "lat": 41.1469,
+        "lon": -8.6149,
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Livraria_Lello%2C_Porto.jpg/960px-Livraria_Lello%2C_Porto.jpg",
+        "txt": "On termine devant la librairie Lello, ouverte dans ce bâtiment en mille neuf cent six. Regarde sa façade néogothique, puis, si tu entres, son incroyable escalier rouge qui se sépare en deux, ses boiseries sculptées et sa verrière. On raconte souvent que J.K. Rowling, qui a vécu à Porto au début des années quatre-vingt-dix, s'en serait inspirée pour Harry Potter, mais elle a elle-même démenti l'avoir jamais visitée. L'entrée est payante, avec un billet à réserver en ligne, déduit si tu achètes un livre. Viens tôt le matin pour éviter la file."
+       }
+      ]
+     },
+     "bars": [
+      {
+       "nom": "Hard Club",
+       "txt": "LA salle de concerts rock et metal de Porto, installée dans l'ancien marché Ferreira Borges, avec bar et restaurant. U.D.O. y joue le 29 janvier, le lendemain de ton départ.",
+       "q": "Hard Club Mercado Ferreira Borges Porto",
+       "entree": "Entrée selon le concert",
+       "biere": "4 €",
+       "gnote": 4.3,
+       "gavis": 4099
+      },
+      {
+       "nom": "Ferro Bar",
+       "txt": "Bar alternatif de la rue da Madeira, la ruelle en escalier qui longe la gare de São Bento : rock, bières et ambiance étudiante.",
+       "q": "Ferro Bar Rua da Madeira 84 Porto",
+       "entree": "Entrée libre",
+       "biere": "3 €",
+       "gnote": 4.4,
+       "gavis": 1159
+      },
+      {
+       "nom": "HD Bar to Be Wild",
+       "txt": "Bar rock et motard dans la rue de la Galeria de Paris, la rue des bars du centre.",
+       "q": "HD Bar to Be Wild Rua da Galeria de Paris 113 Porto",
+       "entree": "Entrée libre",
+       "biere": "4 €",
+       "gnote": 4.4,
+       "gavis": 922
+      },
+      {
+       "nom": "Castle Rock Pub",
+       "txt": "Pub rock de la rue do Conde de Vizela, à deux pas de la tour des Clérigos.",
+       "q": "Castle Rock Pub Rua do Conde de Vizela 114 Porto",
+       "entree": "Entrée libre",
+       "biere": "4 €",
+       "gnote": 4.4,
+       "gavis": 439
+      },
+      {
+       "nom": "Wish You Were Here",
+       "txt": "Bar rock de la rue da Constituição, au nom tiré de Pink Floyd. Ouvre en soirée à partir du mercredi : fermé le mardi 26.",
+       "q": "Wish You Were Here Rua da Constituição 997 Porto",
+       "entree": "Entrée libre",
+       "biere": "3 €",
+       "gnote": 4.5,
+       "gavis": 743
+      },
+      {
+       "nom": "Woodstock69 Rock Bar",
+       "txt": "Bar rock du quartier de Campanhã, à l'est du centre, ouvre vers 20 h 30.",
+       "q": "Woodstock69 Rock Bar Rua São Roque da Lameira Porto",
+       "entree": "Entrée libre",
+       "biere": "3 €",
+       "gnote": 4.5,
+       "gavis": 258
+      },
+      {
+       "nom": "Tasquinha do Rock",
+       "txt": "Petit bar rock de quartier, au nord du centre, très bien noté.",
+       "q": "Tasquinha Do Rock Rua Álvaro de Castelões 150 Porto",
+       "entree": "Entrée libre",
+       "biere": "3 €",
+       "gnote": 4.8,
+       "gavis": 108
+      },
+      {
+       "nom": "Hard Rock Cafe Porto",
+       "txt": "Le classique, dans la rue do Almada, près de l'avenue des Aliados.",
+       "q": "Hard Rock Cafe Porto Rua do Almada 120",
+       "entree": "Entrée libre",
+       "biere": "7 €",
+       "gnote": 4.4,
+       "gavis": 11563
+      }
+     ],
+     "restos": [
+      {
+       "nom": "Casa Guedes Tradicional",
+       "txt": "Le célèbre sandwich au porc rôti (pernil), à prendre avec le fromage de la Serra da Estrela. Une institution.",
+       "q": "Casa Guedes Praça dos Poveiros 130 Porto",
+       "prix": 1,
+       "gnote": 4.5,
+       "gavis": 20703
+      },
+      {
+       "nom": "Café Santiago",
+       "txt": "L'une des meilleures francesinhas de Porto, le sandwich-croque géant nappé de sauce. Souvent la queue.",
+       "q": "Café Santiago Rua de Passos Manuel 226 Porto",
+       "prix": 1,
+       "gnote": 4.4,
+       "gavis": 18859
+      },
+      {
+       "nom": "Conga",
+       "txt": "La maison des bifanas, les petits pains au porc mariné et épicé, depuis des décennies.",
+       "q": "Conga Rua do Bonjardim 318 Porto",
+       "prix": 1,
+       "gnote": 4.5,
+       "gavis": 12046
+      },
+      {
+       "nom": "Muro do Bacalhau",
+       "txt": "Morue sous toutes ses formes, sur le quai de la Ribeira.",
+       "q": "Muro do Bacalhau Cais da Estiva 122 Porto",
+       "prix": 2,
+       "gnote": 4.6,
+       "gavis": 4306
+      },
+      {
+       "nom": "Bacalhau",
+       "txt": "Cuisine portugaise autour de la morue, en terrasse le long du vieux rempart de la Ribeira.",
+       "q": "Bacalhau Muro dos Bacalhoeiros 154 Porto",
+       "prix": 2,
+       "gnote": 4.6,
+       "gavis": 5052
+      },
+      {
+       "nom": "A Grade",
+       "txt": "Petite adresse traditionnelle dans une ruelle de la Ribeira.",
+       "q": "A Grade Rua de São Nicolau 9 Porto",
+       "prix": 2,
+       "gnote": 4.6,
+       "gavis": 2242
+      },
+      {
+       "nom": "Escondidinho do Barredo",
+       "txt": "Cuisine portugaise maison, caché dans le quartier du Barredo, au-dessus des quais.",
+       "q": "Escondidinho do Barredo Rua dos Canastreiros 28 Porto",
+       "prix": 2,
+       "gnote": 4.5,
+       "gavis": 1908
+      },
+      {
+       "nom": "Adega Dona Antónia",
+       "txt": "Petite adega de la rue dos Mercadores, dans la Ribeira, très appréciée.",
+       "q": "Adega Dona Antónia Rua dos Mercadores 15 Porto",
+       "prix": 2,
+       "gnote": 4.7,
+       "gavis": 723
+      },
+      {
+       "nom": "À Bolina",
+       "txt": "Cuisine portugaise soignée au bord du Douro, près du pont Dom-Luís. Réserve.",
+       "q": "À Bolina Avenida Gustavo Eiffel 204 Porto",
+       "prix": 3,
+       "gnote": 4.8,
+       "gavis": 2773
+      }
+     ],
+     "concerts": [],
+     "activites": [
+      {
+       "nom": "Caves de vin de Porto à Gaia",
+       "txt": "Visite et dégustation dans les caves de Vila Nova de Gaia, juste en face de la Ribeira, après la traversée du pont.",
+       "u": "https://www.getyourguide.fr/s/?q=Porto%20caves%20d%C3%A9gustation%20Gaia"
+      },
+      {
+       "nom": "Croisière des six ponts",
+       "txt": "Petite croisière en rabelo sur le Douro, sous les six ponts de la ville (environ 50 min).",
+       "u": "https://www.getyourguide.fr/s/?q=Porto%20croisi%C3%A8re%20six%20ponts"
+      },
+      {
+       "nom": "Librairie Lello",
+       "txt": "Billet à réserver en ligne, déduit de l'achat d'un livre. Viens à l'ouverture.",
+       "u": "https://www.getyourguide.fr/s/?q=Livraria%20Lello"
+      },
+      {
+       "nom": "Tour des Clérigos",
+       "txt": "Les marches jusqu'en haut de la tour baroque, pour la plus belle vue sur Porto.",
+       "u": "https://www.getyourguide.fr/s/?q=Torre%20dos%20Cl%C3%A9rigos"
+      },
+      {
+       "nom": "Palais de la Bourse",
+       "txt": "Visite guidée obligatoire, pour le salon arabe tout en dorures.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Pal%C3%A1cio%20da%20Bolsa%20Porto"
+      },
+      {
+       "nom": "Tram 1 jusqu'à Foz",
+       "txt": "Le vieux tramway en bois longe le Douro jusqu'à l'océan, à Foz do Douro.",
+       "u": "https://www.google.com/maps/search/?api=1&query=El%C3%A9trico%20linha%201%20Porto%20Infante"
+      },
+      {
+       "nom": "Mercado do Bolhão",
+       "txt": "Le grand marché couvert du centre, rénové : poissons, fruits, charcuterie et petites échoppes.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Mercado%20do%20Bolh%C3%A3o%20Porto"
+      },
+      {
+       "nom": "Fondation Serralves",
+       "txt": "Musée d'art contemporain d'Álvaro Siza et grand parc Art déco.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Serralves%20Porto"
+      },
+      {
+       "nom": "World of Wine (WOW)",
+       "txt": "Quartier de musées autour du vin, du liège et de la mode, à Gaia, avec une belle vue sur Porto.",
+       "u": "https://www.google.com/maps/search/?api=1&query=World%20of%20Wine%20Vila%20Nova%20de%20Gaia"
+      },
+      {
+       "nom": "Téléphérique de Gaia",
+       "txt": "Petite télécabine au-dessus des caves de Gaia, entre le quai et le haut du pont Dom-Luís.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Telef%C3%A9rico%20de%20Gaia"
+      },
+      {
+       "nom": "Casa da Música",
+       "txt": "La salle de concerts géométrique de Rem Koolhaas, visites guidées en journée.",
+       "u": "https://www.google.com/maps/search/?api=1&query=Casa%20da%20M%C3%BAsica%20Porto"
+      }
+     ],
+     "note": "Porto est très en pente : prévois de bonnes chaussures. Pour descendre sur les quais sans effort, le funiculaire dos Guindais relie le haut de la ville à la Ribeira."
     }
    }
   }
