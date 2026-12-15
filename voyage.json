@@ -490,15 +490,9 @@
        "q": "Ebrietas Zähringerstrasse 39 Zürich",
        "u": "https://www.hellozurich.ch/en/location/ebrietas.html",
        "entree": "Entrée libre",
-       "biere": "8 CHF"
-      },
-      {
-       "nom": "Kater",
-       "txt": "Bar rock sombre et sans chichi : bières pas chères, banquettes, souvenirs de groupes locaux. DJ le samedi et le lundi, c'est soirée metal (bonne nouvelle : le 21 déc. est un lundi).",
-       "q": "Kater Bar Kanonengasse 33 Zürich",
-       "u": "https://www.inyourpocket.com/switzerland/zurich/venues/kater",
-       "entree": "Entrée libre",
-       "biere": "8 CHF"
+       "biere": "8 CHF",
+       "gnote": 4.6,
+       "gavis": 775
       },
       {
        "nom": "Gonzo",
@@ -506,15 +500,9 @@
        "q": "Gonzo Club Zürich",
        "u": "https://www.inyourpocket.com/switzerland/zurich/venues/gonzo",
        "entree": "Entrée payante en soirée",
-       "biere": "8 CHF"
-      },
-      {
-       "nom": "Acapulco",
-       "txt": "« Dernier refuge du bon rock honnête » d'après Time Out : baby-foot au sous-sol et karaoké le dimanche soir.",
-       "q": "Acapulco Bar Neugasse 56 Zürich",
-       "u": "https://www.timeout.com/switzerland/bars-and-pubs/acapulco",
-       "entree": "Entrée libre",
-       "biere": "7 CHF"
+       "biere": "8 CHF",
+       "gnote": 3.4,
+       "gavis": 246
       },
       {
        "nom": "Züri Bar",
@@ -522,35 +510,36 @@
        "q": "Züri Bar Zürich",
        "u": "https://www.inyourpocket.com/switzerland/zurich/venues/zuri-bar",
        "entree": "Entrée libre",
-       "biere": "8 CHF"
+       "biere": "8 CHF",
+       "gnote": 4.6,
+       "gavis": 362
       },
       {
        "nom": "Hafenkneipe",
        "txt": "Petite Kneipe de la Militärstrasse, près de la gare, réputée pour son bon goût musical : rock et punk, bières et drinks.",
        "q": "Hafenkneipe Militärstrasse 12 Zürich",
        "entree": "Entrée libre",
-       "biere": "8 CHF"
-      },
-      {
-       "nom": "Kinski",
-       "txt": "Club de la Langstrasse co-tenu par Martin Stricker, figure de la scène metal zurichoise : concerts et soirées de tous styles.",
-       "q": "Kinski Langstrasse 112 Zürich",
-       "entree": "Entrée libre, concerts payants",
-       "biere": "8 CHF"
+       "biere": "8 CHF",
+       "gnote": 4.6,
+       "gavis": 733
       },
       {
        "nom": "Kir Royal",
        "txt": "Bar de la Langstrasse qui accueille régulièrement des groupes rock, psyché et punk.",
        "q": "Kir Royal Langstrasse 62 Zürich",
        "entree": "Entrée libre, concerts payants",
-       "biere": "8 CHF"
+       "biere": "8 CHF",
+       "gnote": 4.6,
+       "gavis": 260
       },
       {
        "nom": "Poli Bar",
        "txt": "Bar de quartier où se retrouvent les metalheads de Zurich : rock et metal en fond sonore.",
        "q": "Poli Bar Gertrudstrasse 50 Zürich",
        "entree": "Entrée libre",
-       "biere": "7 CHF"
+       "biere": "7 CHF",
+       "gnote": 4.6,
+       "gavis": 308
       },
       {
        "nom": "Dynamo",
@@ -558,7 +547,9 @@
        "q": "Dynamo Wasserwerkstrasse 21 Zürich",
        "u": "https://www.dynamo.ch",
        "entree": "Entrée selon le concert",
-       "biere": "7 CHF"
+       "biere": "7 CHF",
+       "gnote": 4.2,
+       "gavis": 453
       }
      ],
      "restos": [
@@ -784,7 +775,9 @@
        "q": "Bobby's Pub Via dal Bagn 50a St. Moritz",
        "u": "https://www.stmoritz.com/en/directory/restaurants/bobbys-pub",
        "entree": "Entrée libre",
-       "biere": "10 CHF"
+       "biere": "10 CHF",
+       "gnote": 4.1,
+       "gavis": 745
       },
       {
        "nom": "Devil's Place",
@@ -792,7 +785,9 @@
        "q": "Devil's Place Waldhaus am See St. Moritz",
        "u": "https://www.stmoritz.com/en/directory/bars-nightlife/devils-place",
        "entree": "Entrée libre",
-       "biere": "14 CHF"
+       "biere": "14 CHF",
+       "gnote": 5.0,
+       "gavis": 6
       },
       {
        "nom": "Bars de l'Hôtel Schweizerhof",
@@ -800,21 +795,27 @@
        "q": "Hotel Schweizerhof St. Moritz",
        "u": "",
        "entree": "Entrée libre",
-       "biere": "12 CHF"
+       "biere": "12 CHF",
+       "gnote": 4.7,
+       "gavis": 108
       },
       {
        "nom": "Hauser Roo Bar",
        "txt": "L'après-ski légendaire de la Sonnenplatz : bière locale, vin chaud maison et musique live ou concerts.",
        "q": "Hauser Roo Bar St. Moritz",
        "entree": "Entrée libre",
-       "biere": "10 CHF"
+       "biere": "10 CHF",
+       "gnote": 4.2,
+       "gavis": 85
       },
       {
        "nom": "Crystal Piano Bar",
        "txt": "Bar de l'Hôtel Crystal avec un groupe live en saison d'hiver, cocktails soignés.",
        "q": "Crystal Piano Bar St. Moritz",
        "entree": "Entrée libre",
-       "biere": "14 CHF"
+       "biere": "14 CHF",
+       "gnote": 4.3,
+       "gavis": 4
       },
       {
        "nom": "Anton's Bar (Suvretta House)",
@@ -828,7 +829,9 @@
        "txt": "Club en altitude sur les pistes : DJ et musiciens live, ambiance festive dès l'après-ski.",
        "q": "Paradiso St. Moritz Via Engiadina",
        "entree": "Entrée libre",
-       "biere": "14 CHF"
+       "biere": "14 CHF",
+       "gnote": 3.8,
+       "gavis": 389
       }
      ],
      "barsNote": "Pas de vrai bar rock ou metal à St-Moritz : c'est une station de luxe. Voici les trois adresses les plus sympas.",
@@ -1031,7 +1034,9 @@
        "q": "Varenna Caffè Bistrot",
        "u": "",
        "entree": "Entrée libre",
-       "biere": "6 €"
+       "biere": "6 €",
+       "gnote": 4.1,
+       "gavis": 1658
       },
       {
        "nom": "Bar Il Molo",
@@ -1039,15 +1044,19 @@
        "q": "Bar Il Molo Varenna",
        "u": "",
        "entree": "Entrée libre",
-       "biere": "7 €"
+       "biere": "7 €",
+       "gnote": 3.5,
+       "gavis": 4802
       },
       {
        "nom": "Enoteca Il Cavatappi",
-       "txt": "Minuscule trattoria-enoteca dans une ruelle, idéale pour un verre de vin de Valteline.",
+       "txt": "Minuscule trattoria-enoteca dans une ruelle, idéale pour un verre de vin de Valteline. Attention : Google l'indique fermé temporairement (pause d'hiver probable), vérifie avant d'y aller.",
        "q": "Il Cavatappi Varenna",
        "u": "",
        "entree": "Entrée libre",
-       "biere": "6 €"
+       "biere": "6 €",
+       "gnote": 4.5,
+       "gavis": 1203
       }
      ],
      "barsNote": "Varenna est un village de 800 habitants : aucun bar rock. Pour sortir, il faut aller à Lecco (30 min de train).",
@@ -1259,15 +1268,9 @@
        "q": "Abyss Bar Innsbruck",
        "u": "https://wanderlog.com/place/details/2429489",
        "entree": "Entrée libre",
-       "biere": "5 €"
-      },
-      {
-       "nom": "Rox Musicbar",
-       "txt": "Bar-diner à l'américaine avec musique rock, bières et burgers.",
-       "q": "Rox Musicbar Brunecker Straße 1 Innsbruck",
-       "u": "",
-       "entree": "Entrée libre, concerts payants",
-       "biere": "5 €"
+       "biere": "5 €",
+       "gnote": 4.7,
+       "gavis": 155
       },
       {
        "nom": "Music-Bar Zappa",
@@ -1275,15 +1278,9 @@
        "q": "Zappa Music Bar Innsbruck",
        "u": "https://www.tyrol.com/activities/food/restaurants/music-bar-zappa",
        "entree": "Entrée libre",
-       "biere": "5 €"
-      },
-      {
-       "nom": "Hard Rock Cafe Innsbruck",
-       "txt": "Le classique, sur la Maria-Theresien-Strasse : 300 places, viande et pain locaux.",
-       "q": "Hard Rock Cafe Innsbruck",
-       "u": "https://www.hardrock.com/cafes/innsbruck/",
-       "entree": "Entrée libre",
-       "biere": "8 €"
+       "biere": "5 €",
+       "gnote": 4.7,
+       "gavis": 427
       },
       {
        "nom": "Treibhaus",
@@ -1291,28 +1288,27 @@
        "q": "Treibhaus Angerzellgasse 8 Innsbruck",
        "u": "https://www.treibhaus.at",
        "entree": "Entrée libre, concerts payants",
-       "biere": "5 €"
+       "biere": "5 €",
+       "gnote": 4.6,
+       "gavis": 1572
       },
       {
        "nom": "Tribaun",
        "txt": "Gastropub à bières artisanales avec de la musique live, ambiance super sympa.",
        "q": "Tribaun Innsbruck",
        "entree": "Entrée libre",
-       "biere": "6 €"
-      },
-      {
-       "nom": "Weekender Club",
-       "txt": "Salle de concerts et club alternatif d'Innsbruck.",
-       "q": "Weekender Club Innsbruck",
-       "entree": "Entrée selon le concert",
-       "biere": "5 €"
+       "biere": "6 €",
+       "gnote": 4.6,
+       "gavis": 779
       },
       {
        "nom": "Music Hall",
        "txt": "Salle de concerts qui accueille régulièrement du metal et du hard rock.",
        "q": "Music Hall Innsbruck",
        "entree": "Entrée selon le concert",
-       "biere": "6 €"
+       "biere": "6 €",
+       "gnote": 4.2,
+       "gavis": 569
       }
      ],
      "restos": [
@@ -1528,7 +1524,9 @@
        "q": "Rockhouse Salzburg Schallmooser Hauptstraße 46",
        "u": "https://www.rockhouse.at/en/about-us/rockhouse-bar",
        "entree": "Entrée libre, concerts payants",
-       "biere": "5 €"
+       "biere": "5 €",
+       "gnote": 4.7,
+       "gavis": 1367
       },
       {
        "nom": "Bricks Music Bar",
@@ -1536,7 +1534,9 @@
        "q": "Bricks Music Bar Lederergasse 8 Salzburg",
        "u": "https://salzburg-altstadt.at/en/business-directory/bricks-music-bar_c_9194",
        "entree": "Entrée libre",
-       "biere": "5 €"
+       "biere": "5 €",
+       "gnote": 4.6,
+       "gavis": 522
       },
       {
        "nom": "Saitensprung",
@@ -1544,7 +1544,9 @@
        "q": "Saitensprung Steingasse 11 Salzburg",
        "u": "https://www.salzburg-altstadt.at/en/business-directory/saitensprung-bar_c_8519",
        "entree": "Entrée libre",
-       "biere": "5 €"
+       "biere": "5 €",
+       "gnote": 4.4,
+       "gavis": 231
       },
       {
        "nom": "Die Weisse",
@@ -1552,7 +1554,9 @@
        "q": "Die Weisse Salzburg",
        "u": "https://www.dieweisse.at",
        "entree": "Entrée libre",
-       "biere": "6 €"
+       "biere": "6 €",
+       "gnote": 4.6,
+       "gavis": 4796
       },
       {
        "nom": "Augustiner Bräu Mülln",
@@ -1560,42 +1564,27 @@
        "q": "Augustiner Bräu Kloster Mülln Salzburg",
        "u": "https://www.augustinerbier.at",
        "entree": "Entrée libre",
-       "biere": "5 €"
+       "biere": "5 €",
+       "gnote": 4.5,
+       "gavis": 6505
       },
       {
        "nom": "Shamrock Irish Pub",
        "txt": "Pub irlandais du Rudolfskai avec des groupes maison en live tous les jours.",
        "q": "Shamrock Irish Pub Rudolfskai 12 Salzburg",
        "entree": "Entrée libre",
-       "biere": "7 €"
-      },
-      {
-       "nom": "Irokäse",
-       "txt": "Petit bar où jouent des groupes de punk rock autrichiens.",
-       "q": "Irokäse Salzburg",
-       "entree": "Entrée libre, concerts payants",
-       "biere": "5 €"
-      },
-      {
-       "nom": "Plan B",
-       "txt": "Café musical de la Schallmooser Hauptstraße, tout près du Rockhouse.",
-       "q": "Plan B Schallmooser Hauptstraße Salzburg",
-       "entree": "Entrée libre",
-       "biere": "5 €"
-      },
-      {
-       "nom": "Denkmal",
-       "txt": "Club associatif avec plusieurs soirées par semaine, dont une jam session ouverte à tous le lundi.",
-       "q": "Denkmal Salzburg",
-       "entree": "Entrée selon la soirée",
-       "biere": "5 €"
+       "biere": "7 €",
+       "gnote": 4.2,
+       "gavis": 1918
       },
       {
        "nom": "StageBar",
        "txt": "Seul bar de la vieille ville avec de la musique live régulière : jazz, blues, rock and roll.",
        "q": "StageBar Salzburg",
        "entree": "Entrée libre",
-       "biere": "6 €"
+       "biere": "6 €",
+       "gnote": 4.7,
+       "gavis": 522
       }
      ],
      "restos": [
@@ -1817,7 +1806,9 @@
        "q": "Escape Metalcorner Neustiftgasse 116 Wien",
        "u": "https://www.escape-metalcorner.at",
        "entree": "Entrée libre, concerts payants",
-       "biere": "5 €"
+       "biere": "5 €",
+       "gnote": 4.6,
+       "gavis": 471
       },
       {
        "nom": "Viper Room",
@@ -1825,7 +1816,9 @@
        "q": "Viper Room Landstraßer Hauptstraße 38 Wien",
        "u": "https://www.viper-room.at",
        "entree": "Entrée souvent payante (soirées, concerts)",
-       "biere": "5 €"
+       "biere": "5 €",
+       "gnote": 4.4,
+       "gavis": 1245
       },
       {
        "nom": "Chelsea",
@@ -1833,7 +1826,9 @@
        "q": "Chelsea Lerchenfelder Gürtel Wien",
        "u": "https://www.chelsea.co.at",
        "entree": "Entrée libre, concerts payants",
-       "biere": "5 €"
+       "biere": "5 €",
+       "gnote": 4.2,
+       "gavis": 2143
       },
       {
        "nom": "B72",
@@ -1841,7 +1836,9 @@
        "q": "B72 Hernalser Gürtel Wien",
        "u": "https://www.b72.at",
        "entree": "Entrée libre, concerts payants",
-       "biere": "5 €"
+       "biere": "5 €",
+       "gnote": 4.3,
+       "gavis": 767
       },
       {
        "nom": "Tunnel Vienna Live",
@@ -1849,28 +1846,36 @@
        "q": "Tunnel Vienna Live Florianigasse 39 Wien",
        "u": "https://www.tunnel-vienna-live.at",
        "entree": "Entrée libre, concerts payants",
-       "biere": "5 €"
+       "biere": "5 €",
+       "gnote": 4.2,
+       "gavis": 1626
       },
       {
        "nom": "Flex",
        "txt": "Club mythique au bord du canal du Danube, concerts rock et metal depuis des années.",
        "q": "Flex Wien Donaukanal",
        "entree": "Entrée selon le concert",
-       "biere": "6 €"
+       "biere": "6 €",
+       "gnote": 4.0,
+       "gavis": 2081
       },
       {
        "nom": "Arena Wien",
        "txt": "Ancien abattoir devenu salle alternative : metal, punk, rock.",
        "q": "Arena Wien Baumgasse 80",
        "entree": "Entrée selon le concert",
-       "biere": "5 €"
+       "biere": "5 €",
+       "gnote": 4.7,
+       "gavis": 5917
       },
       {
        "nom": "Szene Wien",
        "txt": "Salle moyenne de Simmering où passent beaucoup de groupes metal en tournée.",
        "q": "Szene Wien Hauffgasse 26",
        "entree": "Entrée selon le concert",
-       "biere": "5 €"
+       "biere": "5 €",
+       "gnote": 4.5,
+       "gavis": 1956
       }
      ],
      "restos": [

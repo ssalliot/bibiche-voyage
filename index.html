@@ -133,7 +133,8 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 .chero h2{font-size:clamp(36px,6vw,58px);margin:4px 0 10px}
 .chero p{margin:0 0 12px;max-width:62ch}
 .wmap{height:340px;border-radius:14px;overflow:hidden;margin:4px 0 10px;border:1px solid var(--line);z-index:0}.wmap.err{display:grid;place-items:center;color:var(--mute);font-size:14px;height:auto;padding:18px}.mapnote{font-size:14px;color:var(--mute);margin:-4px 0 10px}.wpin span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#d23b2a;color:#fff;font:700 13px Inter,system-ui,sans-serif;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
-.cur{display:flex;gap:8px;align-items:flex-start;margin:6px 0 12px;font-size:14px;color:var(--mute);line-height:1.45}.cur b{color:var(--ink)}.cur .flag{flex:none;margin:1px 0 0}
+.cur{display:flex;gap:8px;align-items:flex-start;margin:6px 0 12px;font-size:14px;color:var(--mute);line-height:1.45}.cur b{color:var(--ink)}.cur .gn{font-weight:600;font-size:13px;color:#b8860b;white-space:nowrap;margin-left:2px}.gn i{font-style:normal;font-weight:400;color:var(--mute)}
+.flag{flex:none;margin:1px 0 0}
 .flag{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--pine2);color:#fff;margin-right:6px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 22px;margin-top:22px}
 .box h3{font-size:24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -384,13 +385,14 @@ function curLine(g){
   const n=v=>String(Math.round(v*100)/100).replace('.',',');
   return `${esc(g.monnaie)}<br><b>1 € ${fx?'=':'≈'} ${n(r)} ${SYM[c]}</b> · ${u} ${SYM[c]} ≈ ${n(u/r)} €${fx?' (taux fixe)':''}`;
 }
-const bx=b=>b.entree||b.biere?` <span class="bx" title="Estimation : entrée et prix d'une bière de 0,5 l">${[b.entree,b.biere?'bière ≈ '+b.biere:''].filter(Boolean).map(E).join(' · ')}</span>`:'';
+const bx=b=>b.entree||b.biere?` <span class="bx" title="Estimation : entrée et prix d'une bière de 0,5 l">${[b.entree,b.biere?'bière ≈ '+b.biere:''].filter(Boolean).map(esc).join(' · ')}</span>`:'';
+const gn=b=>b.gnote?` <span class="gn" title="Note Google et nombre d'avis">★ ${String(b.gnote).replace('.',',')} <i>(${Number(b.gavis||0).toLocaleString('fr-FR')})</i></span>`:'';
 const prix=n=>n>=1&&n<=4?` <span class="px" title="${PXL[n]}" aria-label="Prix : ${PXL[n]}"><span>${'€'.repeat(n)}</span>${'€'.repeat(4-n)}</span>`:'';
 const xc=i=>i>=VIS?' class="xtra"':'';
 const foldBtn=n=>n>VIS?`<button class="fold" type="button" data-fold aria-expanded="false">Voir les ${n-VIS} autres</button>`:'';
 function top5(list,note,extra){
   list=(list||[]).slice(0,MAX);
-  return `<ol class="top5">${list.map((b,i)=>`<li${xc(i)}><b>${esc(b.nom)}${prix(b.prix)}${bx(b)}</b><p>${E(b.txt)}</p><span class="lk"><a href="${maps(b.q)}" target="_blank" rel="noopener">Sur Maps</a>${b.u?`<a href="${esc(b.u)}" target="_blank" rel="noopener">Infos</a>`:''}</span></li>`).join('')}</ol>${foldBtn(list.length)||extra?`<div class="btns">${foldBtn(list.length)}${extra||''}</div>`:''}${note?`<div class="note">${esc(note)}</div>`:''}`;
+  return `<ol class="top5">${list.map((b,i)=>`<li${xc(i)}><b>${esc(b.nom)}${gn(b)}${prix(b.prix)}${bx(b)}</b><p>${b.entree||b.biere?esc(b.txt):E(b.txt)}</p><span class="lk"><a href="${maps(b.q)}" target="_blank" rel="noopener">Sur Maps</a>${b.u?`<a href="${esc(b.u)}" target="_blank" rel="noopener">Infos</a>`:''}</span></li>`).join('')}</ol>${foldBtn(list.length)||extra?`<div class="btns">${foldBtn(list.length)}${extra||''}</div>`:''}${note?`<div class="note">${esc(note)}</div>`:''}`;
 }
 function acts(g,nom){
   const L=(g.activites||[]).slice(0,13),n=L.length;
