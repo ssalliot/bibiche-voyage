@@ -420,8 +420,8 @@ function guides(){
       <div class="cur"><span class="flag">${esc(pays(c.pays))}</span><span>${curLine(g)}</span></div>
       <p>${E(g.intro)}</p>
     </div></div>
-    ${gigs?`<div class="box fl" style="border-color:var(--red)"><h3>Concerts rock et metal pendant ton séjour</h3>${gigs}${foldBtn(gl.length)}</div>`:''}
     ${bars||restos?`<div class="${bars&&restos?'two':''}">${bars}${restos}</div>`:''}
+    ${gigs?`<div class="box fl" style="border-color:var(--red)"><h3>Concerts rock et metal pendant ton séjour</h3>${gigs}${foldBtn(gl.length)}</div>`:''}
     <div class="box fl"><h3>À faire à ${esc(nom)}</h3><div class="acts">${acts(g,nom)}</div><button class="fold" type="button" data-fold aria-expanded="false">Voir les autres</button></div>
     <div class="box" id="${id}-walk"><div class="walkhead"><h3>City walk <span class="hand">${esc(w.duree||'')}</span></h3>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn agbtn" data-ag="${id}">Audioguide</button><button class="btn alt" type="button" data-map="${id}" aria-expanded="false">Carte</button><a class="btn" href="${walkUrl(w.stops)}" target="_blank" rel="noopener">Itinéraire</a>
