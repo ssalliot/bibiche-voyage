@@ -178,7 +178,7 @@ a.fold{text-decoration:none;display:inline-block}.btns .kb{margin-left:auto}
 .act span{font-size:14px;color:var(--mute)}
 .act.ta{background:#34E0A1;border-color:#34E0A1}.act.ta b,.act.ta span,.act.ta em{color:#000}
 .act.gyg{background:#FF5533;border-color:#FF5533}.act.gyg b,.act.gyg span,.act.gyg em{color:#fff}
-.act.brand{align-items:center;justify-content:center;text-align:center;gap:14px}.act.brand em{margin-top:0;font-size:15px}.blogo{display:block;width:82%;max-width:220px;height:84px;object-fit:contain;font:800 24px Archivo,sans-serif;margin:6px auto 0}.act.gyg .blogo{height:110px;filter:brightness(0) invert(1)}
+.act.brand{align-items:center;justify-content:center;text-align:center;gap:14px}.act.brand em{margin-top:0;font-size:15px}.blogo{display:block;width:82%;max-width:220px;height:84px;object-fit:contain;font:800 24px Archivo,sans-serif;margin:0 auto}.act.gyg .blogo{height:110px;filter:brightness(0) invert(1)}
 .act em{font-style:normal;font-weight:700;font-size:14px;color:var(--red);margin-top:auto}
 .tip{margin-top:18px;padding:14px 18px;border-radius:16px;background:light-dark(#fbefd2,#2c2614);font-size:15px}
 .tip .hand{font-size:22px;color:var(--red);margin-right:6px}
@@ -399,8 +399,8 @@ function top5(list,note,extra){
 }
 function acts(g,nom){
   const L=(g.activites||[]).slice(0,13),n=L.length;
-  const ta=`<a class="act brand ta${n>=VIS?' xtra':''}" href="https://www.tripadvisor.fr/Search?q=${encodeURIComponent(g.ta||nom)}" target="_blank" rel="noopener"><img class="blogo" src="https://upload.wikimedia.org/wikipedia/commons/7/73/Tripadvisor_2025_Logo.svg" alt="Tripadvisor" loading="lazy"><em>Voir sur Tripadvisor</em></a>`;
-  const gy=`<a class="act brand gyg${n+1>=VIS?' xtra':''}" href="${esc(g.gyg||'https://www.getyourguide.fr/s/?q='+encodeURIComponent(nom))}" target="_blank" rel="noopener"><img class="blogo" src="https://upload.wikimedia.org/wikipedia/commons/d/dc/GetYourGuide_Logo.svg" alt="GetYourGuide" loading="lazy"><em>Voir sur GetYourGuide</em></a>`;
+  const ta=`<a aria-label="Voir sur Tripadvisor" class="act brand ta${n>=VIS?' xtra':''}" href="https://www.tripadvisor.fr/Search?q=${encodeURIComponent(g.ta||nom)}" target="_blank" rel="noopener"><img class="blogo" src="https://upload.wikimedia.org/wikipedia/commons/7/73/Tripadvisor_2025_Logo.svg" alt="Tripadvisor" loading="lazy"></a>`;
+  const gy=`<a aria-label="Voir sur GetYourGuide" class="act brand gyg${n+1>=VIS?' xtra':''}" href="${esc(g.gyg||'https://www.getyourguide.fr/s/?q='+encodeURIComponent(nom))}" target="_blank" rel="noopener"><img class="blogo" src="https://upload.wikimedia.org/wikipedia/commons/d/dc/GetYourGuide_Logo.svg" alt="GetYourGuide" loading="lazy"></a>`;
   return L.map((a,i)=>`<a class="act${i>=VIS?' xtra':''}" href="${esc(a.u)}" target="_blank" rel="noopener"><b>${esc(a.nom)}</b><span>${E(a.txt)}</span><em>Voir et réserver →</em></a>`).join('')+ta+gy;
 }
 function guides(){
