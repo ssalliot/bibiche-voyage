@@ -140,13 +140,14 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 .box h3{font-size:24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .box h3 .hand{font-size:22px;color:var(--mute);font-weight:600}
 .walkhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.stops{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.stops{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;align-items:flex-start}
 .stop{flex:0 0 min(300px,82%);scroll-snap-align:start;background:var(--bg);border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
 .stop .ph{height:180px}
 .stop .num{position:absolute;left:12px;top:12px;z-index:1;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font:800 17px/36px Archivo,sans-serif;text-align:center}
 .stop .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .stop h4{margin:0;font:800 18px/1.15 Archivo,sans-serif}
 .stop p{margin:0;font-size:15px}
+.stop:not(.open) .tx{display:none}.sbtn{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:4px}.stop .sbtn a.go{margin-top:0}.more{min-height:40px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font:700 14px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
 .stop a{margin-top:auto;font-size:14px;font-weight:700;color:var(--red)}
 .stop a.go{align-self:flex-start;color:#fff;min-height:40px;padding:8px 18px;margin-top:auto}
 .nav2{display:flex;gap:8px}
@@ -426,7 +427,7 @@ function guides(){
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn agbtn" data-ag="${id}">Audioguide</button><button class="btn alt" type="button" data-map="${id}" aria-expanded="false">Carte</button><a class="btn" href="${walkUrl(w.stops)}" target="_blank" rel="noopener">Itinéraire</a>
       <div class="nav2"><button aria-label="Arrêt précédent" data-sc="${id}" data-dir="-1">‹</button><button aria-label="Arrêt suivant" data-sc="${id}" data-dir="1">›</button></div></div></div>
       <div class="wmap" id="${id}-map" hidden></div><div class="mapnote" id="${id}-mapnote" hidden></div>
-      <div class="stops" id="${id}-stops" tabindex="0">${w.stops.map((s,i)=>`<article class="stop" id="${id}-s${i}"><div class="ph">${img(s.img,s.nom)}<span class="num">${i+1}</span></div><div class="bd"><h4>${esc(s.nom)}</h4><p>${esc(s.txt)}</p><a class="btn go" href="${goUrl(w.stops,i)}" target="_blank" rel="noopener" aria-label="J'y vais : itinéraire à pied vers ${esc(s.nom)}">J'y vais</a></div></article>`).join('')}</div>
+      <div class="stops" id="${id}-stops" tabindex="0">${w.stops.map((s,i)=>`<article class="stop" id="${id}-s${i}"><div class="ph">${img(s.img,s.nom)}<span class="num">${i+1}</span></div><div class="bd"><h4>${esc(s.nom)}</h4><p class="tx" id="${id}-t${i}">${esc(s.txt)}</p><div class="sbtn"><button type="button" class="more" data-more="${id}-s${i}" aria-expanded="false" aria-controls="${id}-t${i}">Lire</button><a class="btn go" href="${goUrl(w.stops,i)}" target="_blank" rel="noopener" aria-label="J'y vais : itinéraire à pied vers ${esc(s.nom)}">J'y vais</a></div></div></article>`).join('')}</div>
     </div>
     ${g.note?`<div class="tip"><span class="hand">Bon à savoir</span>${E(g.note)}</div>`:''}
     </div></section>`}).join('');
@@ -483,7 +484,7 @@ function show(){
   $('#agc').textContent=gname(AG.c)+' · arrêt '+(AG.i+1)+'/'+st.length;
   $('#agn').textContent=s.nom;
   document.querySelectorAll('.stop.now').forEach(e=>e.classList.remove('now'));
-  const el=document.getElementById(AG.c+'-s'+AG.i);if(el){el.classList.add('now');el.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}
+  const el=document.getElementById(AG.c+'-s'+AG.i);if(el){el.classList.add('now','open');const mb=el.querySelector('.more');if(mb){mb.setAttribute('aria-expanded','true');mb.textContent='Replier'}el.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}
 }
 function play(i){
   AG.i=i;AG.done.add(i);show();
@@ -540,6 +541,7 @@ async function showMap(id,btn){
   m.fitBounds(line.getBounds(),{padding:[28,28]});
   if(st.length>1)try{const r=await footRoute(st);m.removeLayer(line);L.polyline(r.pts,{color:'#d23b2a',weight:5,opacity:.9}).addTo(m);nt.textContent=`Trajet à pied : environ ${String(Math.round(r.km*10)/10).replace('.',',')} km`;nt.hidden=false}catch(e){}
 }
+document.addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(m){const a=document.getElementById(m.dataset.more),o=a.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'Replier':'Lire'}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(b)showMap(b.dataset.map,b);const g=e.target.closest('[data-goto]');if(g){e.preventDefault();document.getElementById(g.dataset.goto)?.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ag]');if(b){unlock();openAG(b.dataset.ag)}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fold]');if(!b)return;const box=b.closest('.fl'),o=box.classList.toggle('open'),n=box.querySelectorAll('.xtra').length;b.setAttribute('aria-expanded',o);b.textContent=o?'Replier':`Voir les ${n} autres`});
