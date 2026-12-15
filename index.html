@@ -174,13 +174,13 @@ a.fold{text-decoration:none;display:inline-block}.btns .kb{margin-left:auto}
 .gig{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .gig .d{background:var(--red);color:#fff;border-radius:12px;text-align:center;padding:6px 4px;font:800 22px/1 Archivo,sans-serif}
 .gig .d small{display:block;font:600 12px/1.4 Inter,sans-serif}
-.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+.acts{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 2px;padding:2px 2px 10px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.acts>.act{flex:0 0 min(78%,250px);scroll-snap-align:start;box-sizing:border-box}
 .act{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--line);text-decoration:none}
 .act b{font-size:16px}
 .act span{font-size:14px;color:var(--mute)}
 .act.ta{background:#34E0A1;border-color:#34E0A1}.act.ta b,.act.ta span,.act.ta em{color:#000}
 .act.gyg{background:#FF5533;border-color:#FF5533}.act.gyg b,.act.gyg span,.act.gyg em{color:#fff}
-.act.brand{align-items:center;justify-content:center;text-align:center;gap:14px}@media(max-width:560px){.act.brand{height:150px;box-sizing:border-box}}.act.brand em{margin-top:0;font-size:15px}.blogo{display:block;width:82%;max-width:220px;height:96px;object-fit:contain;font:800 24px Archivo,sans-serif;margin:0 auto}.act.gyg .blogo{filter:brightness(0) invert(1)}
+.act.brand{align-items:center;justify-content:center;text-align:center;gap:14px}.act.brand em{margin-top:0;font-size:15px}.blogo{display:block;width:82%;max-width:220px;height:96px;object-fit:contain;font:800 24px Archivo,sans-serif;margin:0 auto}.act.gyg .blogo{filter:brightness(0) invert(1)}
 .act em{font-style:normal;font-weight:700;font-size:14px;color:var(--red);margin-top:auto}
 .tip{margin-top:18px;padding:14px 18px;border-radius:16px;background:light-dark(#fbefd2,#2c2614);font-size:15px}
 .tip .hand{font-size:22px;color:var(--red);margin-right:6px}
@@ -410,9 +410,9 @@ function top5(list,note,extra){
 }
 function acts(g,nom){
   const L=(g.activites||[]).slice(0,13),n=L.length;
-  const ta=`<a aria-label="Voir sur Tripadvisor" class="act brand ta${n>=VIS?' xtra':''}" href="https://www.tripadvisor.fr/Search?q=${encodeURIComponent(g.ta||nom)}" target="_blank" rel="noopener"><img class="blogo" src="https://upload.wikimedia.org/wikipedia/commons/7/73/Tripadvisor_2025_Logo.svg" alt="Tripadvisor" loading="lazy"></a>`;
-  const gy=`<a aria-label="Voir sur GetYourGuide" class="act brand gyg${n+1>=VIS?' xtra':''}" href="${esc(g.gyg||'https://www.getyourguide.fr/s/?q='+encodeURIComponent(nom))}" target="_blank" rel="noopener"><img class="blogo" src="https://upload.wikimedia.org/wikipedia/commons/d/dc/GetYourGuide_Logo.svg" alt="GetYourGuide" loading="lazy"></a>`;
-  return L.map((a,i)=>`<a class="act${i>=VIS?' xtra':''}" href="${esc(a.u)}" target="_blank" rel="noopener"><b>${esc(a.nom)}</b><span>${E(a.txt)}</span><em>Voir et réserver →</em></a>`).join('')+ta+gy;
+  const ta=`<a aria-label="Voir sur Tripadvisor" class="act brand ta" href="https://www.tripadvisor.fr/Search?q=${encodeURIComponent(g.ta||nom)}" target="_blank" rel="noopener"><img class="blogo" src="https://upload.wikimedia.org/wikipedia/commons/7/73/Tripadvisor_2025_Logo.svg" alt="Tripadvisor" loading="lazy"></a>`;
+  const gy=`<a aria-label="Voir sur GetYourGuide" class="act brand gyg" href="${esc(g.gyg||'https://www.getyourguide.fr/s/?q='+encodeURIComponent(nom))}" target="_blank" rel="noopener"><img class="blogo" src="https://upload.wikimedia.org/wikipedia/commons/d/dc/GetYourGuide_Logo.svg" alt="GetYourGuide" loading="lazy"></a>`;
+  return L.map((a,i)=>`<a class="act" href="${esc(a.u)}" target="_blank" rel="noopener"><b>${esc(a.nom)}</b><span>${E(a.txt)}</span><em>Voir et réserver →</em></a>`).join('')+ta+gy;
 }
 function guides(){
   $('#guides').innerHTML=gids().map(id=>{
@@ -432,7 +432,7 @@ function guides(){
     </div></div>
     ${bars||restos?`<div class="${bars&&restos?'two':''}">${bars}${restos}</div>`:''}
     ${gigs?`<div class="box fl" style="border-color:var(--red)"><h3>Concerts rock et metal pendant ton séjour</h3>${gigs}${foldBtn(gl.length)}</div>`:''}
-    <div class="box fl"><h3>À faire à ${esc(nom)}</h3><div class="acts">${acts(g,nom)}</div><button class="fold" type="button" data-fold aria-expanded="false">Voir les autres</button></div>
+    <div class="box"><div class="walkhead"><h3 style="margin:0">À faire à ${esc(nom)}</h3><div class="nav2"><button aria-label="Activités précédentes" data-asc="${id}" data-dir="-1">‹</button><button aria-label="Activités suivantes" data-asc="${id}" data-dir="1">›</button></div></div><div class="acts" id="${id}-acts" tabindex="0">${acts(g,nom)}</div></div>
     <div class="box" id="${id}-walk"><div class="walkhead"><h3>City walk <span class="hand">${esc(w.duree||'')}</span></h3>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn agbtn" data-ag="${id}">Audioguide</button><button class="btn alt" type="button" data-map="${id}" aria-expanded="false">Carte</button><a class="btn" href="${walkUrl(w.stops)}" target="_blank" rel="noopener">Itinéraire</a>
       <div class="nav2"><button aria-label="Arrêt précédent" data-sc="${id}" data-dir="-1">‹</button><button aria-label="Arrêt suivant" data-sc="${id}" data-dir="1">›</button></div></div></div>
@@ -575,7 +575,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ag]');if(b){unlock();openAG(b.dataset.ag)}});
 
 /* ---------- À faire : autant de cartes que de colonnes ---------- */
-function fitActs(){
+function fitActs(){return;
   document.querySelectorAll('.acts').forEach(g=>{
     if(!g.offsetParent)return;
     const cols=getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length||1,vis=Math.max(VIS,cols),k=[...g.children];
@@ -626,6 +626,7 @@ function init(data){
   $('#days').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=V.jours.findIndex(j=>j.date===cur)+(e.key==='ArrowRight'?1:-1);if(V.jours[i]){pick(V.jours[i].date);$('#days .on')?.focus()}});
   $('#trips').addEventListener('click',e=>{const b=e.target.closest('[data-trip]');if(!b)return;const t=D.voyages.find(x=>x.id===b.dataset.trip);if(t&&t!==V)setTrip(t)});
   $('#navtop').addEventListener('click',e=>{const a=e.target.closest('a[href="#jour"]');if(a&&(location.hash==='#jour'||!location.hash))setTimeout(view)});
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-asc]');if(a){const el=document.getElementById(a.dataset.asc+'-acts');el.scrollBy({left:(el.querySelector('.act')?.offsetWidth+12||260)*a.dataset.dir,behavior:'smooth'})}});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;const el=document.getElementById(b.dataset.sc+'-stops');el.scrollBy({left:(el.querySelector('.stop')?.offsetWidth+14||300)*b.dataset.dir,behavior:'smooth'})});
   document.addEventListener('keydown',e=>{const el=e.target.closest?.('.stops');if(!el)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();el.scrollBy({left:(e.key==='ArrowRight'?1:-1)*(el.querySelector('.stop')?.offsetWidth+14||300),behavior:'smooth'})}});
   addEventListener('hashchange',view);
