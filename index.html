@@ -536,10 +536,10 @@ async function routeMap(all,cur_){
   all.forEach(c=>{const on=c.id===cur_,mk=L.circleMarker([c.lat,c.lon],{radius:on?10:7,color:'#fff',weight:2,fillColor:on?'#d23b2a':'#0f3b2e',fillOpacity:1}).addTo(m);
     mk.bindTooltip(esc(c.nom),{permanent:true,direction:'top',offset:[0,-8],className:'rtip'});
     mk.on('click',()=>{location.hash=c.du?gid(c):'route'})});
-  m.fitBounds(line.getBounds(),{padding:[36,36]});
-  setTimeout(()=>m.invalidateSize(),200);
+  m._bb=line.getBounds();refitRoute();setTimeout(refitRoute,200);
 }
-addEventListener('hashchange',()=>{if(location.hash==='#route'&&RMAP)setTimeout(()=>{RMAP.invalidateSize();},60)});
+function refitRoute(){if(!RMAP||!RMAP.getContainer().offsetWidth)return;RMAP.invalidateSize();RMAP.fitBounds(RMAP._bb,{padding:[36,36]})}
+addEventListener('hashchange',()=>{if(location.hash==='#route')setTimeout(refitRoute,60)});
 /* ---------- Carte du city walk ---------- */
 const MAPS={};let LL=null;
 function leaflet(){
