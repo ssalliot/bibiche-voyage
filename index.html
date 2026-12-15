@@ -148,6 +148,7 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 .stop h4{margin:0;font:800 18px/1.15 Archivo,sans-serif}
 .stop p{margin:0;font-size:15px}
 .stop a{margin-top:auto;font-size:14px;font-weight:700;color:var(--red)}
+.stop a.go{align-self:flex-start;color:#fff;min-height:40px;padding:8px 18px;margin-top:auto}
 .nav2{display:flex;gap:8px}
 .nav2 button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
@@ -424,7 +425,7 @@ function guides(){
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn agbtn" data-ag="${id}">Audioguide</button><button class="btn alt" type="button" data-map="${id}" aria-expanded="false">Carte</button><a class="btn" href="${walkUrl(w.stops)}" target="_blank" rel="noopener">Itinéraire</a>
       <div class="nav2"><button aria-label="Arrêt précédent" data-sc="${id}" data-dir="-1">‹</button><button aria-label="Arrêt suivant" data-sc="${id}" data-dir="1">›</button></div></div></div>
       <div class="wmap" id="${id}-map" hidden></div><div class="mapnote" id="${id}-mapnote" hidden></div>
-      <div class="stops" id="${id}-stops" tabindex="0">${w.stops.map((s,i)=>`<article class="stop" id="${id}-s${i}"><div class="ph">${img(s.img,s.nom)}<span class="num">${i+1}</span></div><div class="bd"><h4>${esc(s.nom)}</h4><p>${esc(s.txt)}</p><a href="${goUrl(w.stops,i)}" target="_blank" rel="noopener">${i?'Y aller':'Y aller depuis ta position actuelle'}</a></div></article>`).join('')}</div>
+      <div class="stops" id="${id}-stops" tabindex="0">${w.stops.map((s,i)=>`<article class="stop" id="${id}-s${i}"><div class="ph">${img(s.img,s.nom)}<span class="num">${i+1}</span></div><div class="bd"><h4>${esc(s.nom)}</h4><p>${esc(s.txt)}</p><a class="btn go" href="${goUrl(w.stops,i)}" target="_blank" rel="noopener" aria-label="J'y vais : itinéraire à pied vers ${esc(s.nom)}">J'y vais</a></div></article>`).join('')}</div>
     </div>
     ${g.note?`<div class="tip"><span class="hand">Bon à savoir</span>${E(g.note)}</div>`:''}
     </div></section>`}).join('');
