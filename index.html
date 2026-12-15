@@ -422,7 +422,7 @@ function guides(){
     </div></div>
     ${gigs?`<div class="box fl" style="border-color:var(--red)"><h3>Concerts rock et metal pendant ton séjour</h3>${gigs}${foldBtn(gl.length)}</div>`:''}
     ${bars||restos?`<div class="${bars&&restos?'two':''}">${bars}${restos}</div>`:''}
-    <div class="box fl"><h3>À faire à ${esc(nom)}</h3><div class="acts">${acts(g,nom)}</div>${foldBtn(Math.min((g.activites||[]).length,13)+2)}</div>
+    <div class="box fl"><h3>À faire à ${esc(nom)}</h3><div class="acts">${acts(g,nom)}</div><button class="fold" type="button" data-fold aria-expanded="false">Voir les autres</button></div>
     <div class="box" id="${id}-walk"><div class="walkhead"><h3>City walk <span class="hand">${esc(w.duree||'')}</span></h3>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn agbtn" data-ag="${id}">Audioguide</button><button class="btn alt" type="button" data-map="${id}" aria-expanded="false">Carte</button><a class="btn" href="${walkUrl(w.stops)}" target="_blank" rel="noopener">Itinéraire</a>
       <div class="nav2"><button aria-label="Arrêt précédent" data-sc="${id}" data-dir="-1">‹</button><button aria-label="Arrêt suivant" data-sc="${id}" data-dir="1">›</button></div></div></div>
@@ -544,6 +544,19 @@ async function showMap(id,btn){
 document.addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(m){const a=document.getElementById(m.dataset.more),o=a.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'Replier':'Lire'}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(b)showMap(b.dataset.map,b);const g=e.target.closest('[data-goto]');if(g){e.preventDefault();document.getElementById(g.dataset.goto)?.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ag]');if(b){unlock();openAG(b.dataset.ag)}});
+
+/* ---------- À faire : autant de cartes que de colonnes ---------- */
+function fitActs(){
+  document.querySelectorAll('.acts').forEach(g=>{
+    if(!g.offsetParent)return;
+    const cols=getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length||1,vis=Math.max(VIS,cols),k=[...g.children];
+    k.forEach((c,i)=>c.classList.toggle('xtra',i>=vis));
+    const box=g.closest('.fl'),b=box&&box.querySelector(':scope > [data-fold]');if(!b)return;
+    const n=Math.max(0,k.length-vis);b.hidden=!n;if(!box.classList.contains('open'))b.textContent=`Voir les ${n} autres`;
+  });
+}
+addEventListener('resize',()=>{clearTimeout(fitActs.t);fitActs.t=setTimeout(fitActs,120)});
+addEventListener('hashchange',()=>setTimeout(fitActs,50));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fold]');if(!b)return;const box=b.closest('.fl'),o=box.classList.toggle('open'),n=box.querySelectorAll('.xtra').length;b.setAttribute('aria-expanded',o);b.textContent=o?'Replier':`Voir les ${n} autres`});
 $('#agplay').addEventListener('click',()=>{if(AG.on){AG.on=false;speechSynthesis.cancel();ico()}else play(AG.i)});
 $('#agnext').addEventListener('click',()=>{const n=stopsOf(AG.c).length;if(AG.i<n-1)play(AG.i+1)});
@@ -568,12 +581,12 @@ function view(){
   document.body.classList.toggle('sub',v.id!=='jour');
   document.querySelectorAll('#navtop a').forEach(a=>{const on=a.getAttribute('href')==='#'+v.id;a.toggleAttribute('aria-current',on);if(on){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}});
   if(h!==v.id)document.getElementById(h)?.scrollIntoView();else scrollTo(0,0);
-  if(v.id==='jour'){goToday();centerDay()}
+  if(v.id==='jour'){goToday();centerDay()}fitActs();
 }
 function setTrip(t,keepHash){
   if(AG.c){AG.on=false;try{speechSynthesis.cancel()}catch(e){};gps(false);$('#ag').classList.remove('on');AG.c=null}
   V=t;try{localStorage.setItem('bv-trip',t.id)}catch(e){}
-  cur=defDay();header();pick(cur);guides();
+  cur=defDay();header();pick(cur);guides();setTimeout(fitActs,0);
   if(!keepHash&&location.hash&&location.hash!=='#jour'){history.replaceState(null,'',location.pathname+location.search);}
   view();
 }
