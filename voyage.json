@@ -2147,7 +2147,11 @@
      "programme": [
       "Arrivée à Porto à 18 h 25"
      ],
-     "lieux": []
+     "lieux": [],
+     "hotel": {
+      "nom": "Hotel Acta The Avenue",
+      "q": "Hotel Acta The Avenue Porto"
+     }
     },
     {
      "date": "2027-01-27",
@@ -2157,7 +2161,11 @@
      "programme": [
       "Séminaire BPCE"
      ],
-     "lieux": []
+     "lieux": [],
+     "hotel": {
+      "nom": "Hotel Acta The Avenue",
+      "q": "Hotel Acta The Avenue Porto"
+     }
     },
     {
      "date": "2027-01-28",
