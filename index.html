@@ -282,12 +282,14 @@ function mini(){
   const W=400,H=170,now=dayOf(today)?.ville;
   let P,lbl;
   if(compact()){
-    const cs=V.villes.filter(c=>c.du),p=26;
+    const cs0=V.villes.filter(c=>c.du),one=cs0.length<2,cs=one?V.villes.filter((c,i)=>c.du||i===0):cs0,p=26;
     const lo=cs.map(c=>c.lon),la=cs.map(c=>c.lat),x0=Math.min(...lo),x1=Math.max(...lo),y0=Math.min(...la),y1=Math.max(...la),k=Math.cos((y0+y1)/2*Math.PI/180);
     const sx=(W-2*p-30)/((x1-x0)*k),sy=(H-64)/(y1-y0);
     const X=c=>p+30+(c.lon-x0)*k*sx,Y=c=>H-40-(c.lat-y0)*sy;
-    P=[{x:8,y:Y(cs[0])+4,n:'Paris',id:'paris'},...cs.map(c=>({x:X(c),y:Y(c),n:c.nom,id:c.id}))];
+    P=one?cs.map(c=>({x:X(c),y:Y(c),n:c.nom,id:c.id})):[{x:8,y:Y(cs[0])+4,n:'Paris',id:'paris'},...cs.map(c=>({x:X(c),y:Y(c),n:c.nom,id:c.id}))];
+    if(one)P.push({...P[0],n:''});
     lbl=q=>{const L=LBL[q.id]||['middle',-1],tx=L[1]===0?q.x+10:L[1]===2?q.x+8:q.id==='paris'?q.x-6:q.id==='vienne'?q.x+6:q.x,ty=L[1]<0?q.y-11:L[1]===2?q.y+20:L[1]>0?q.y+22:q.y+6;return [tx,ty,L[0]]};
+    if(one)lbl=q=>{const r=q.x>W/2;return [q.x+(r?-10:10),q.y+(q.y<H/2?22:-11),r?'end':'start']};
   }else{
     const list=V.villes.filter((c,i)=>c.du||i===0);
     P=schemaPts(W,H-30,16,list,16).map(o=>({x:o.x,y:o.y+4,n:o.i===0?'':o.c.nom,id:o.c.id,i:o.i}));
@@ -333,11 +335,11 @@ function route(){
   const all=V.villes,cur_=dayOf(today)?.ville,W=640;
   let svg;
   if(compact()){
-    const cs=all.filter(c=>c.id!=='paris'),ret=[...all,all[0]],H=400,p=60,lo=cs.map(c=>c.lon),la=cs.map(c=>c.lat);
+    const one=all.filter(c=>c.id!=='paris').length<2,cs=one?all:all.filter(c=>c.id!=='paris'),ret=[...all,all[0]],H=400,p=60,lo=cs.map(c=>c.lon),la=cs.map(c=>c.lat);
     const x0=Math.min(...lo),x1=Math.max(...lo),y0=Math.min(...la),y1=Math.max(...la),k=Math.cos((y0+y1)/2*Math.PI/180);
     const s=Math.min((W-2*p-40)/((x1-x0)*k),(H-2*p)/(y1-y0));
     const ox=40+p+((W-2*p-40)-(x1-x0)*k*s)/2,oy=((H-2*p)-(y1-y0)*s)/2;
-    const X=c=>c.id==='paris'?26:ox+(c.lon-x0)*k*s,Y=c=>c.id==='paris'?p+10:H-p-(c.lat-y0)*s-oy;
+    const X=c=>c.id==='paris'&&!one?26:ox+(c.lon-x0)*k*s,Y=c=>c.id==='paris'&&!one?p+10:H-p-(c.lat-y0)*s-oy;
     const L={paris:[1,-1],zurich:[-1,-1],stmoritz:[1,0],varenna:[-1,1],innsbruck:[1,1],salzburg:[-1,-1],vienne:[-1,2]};
     const pts=ret.map(c=>X(c).toFixed(1)+','+Y(c).toFixed(1)).join(' ');
     svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Carte du trajet"><polyline points="${pts}" fill="none" stroke="var(--line)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${pts}" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round"/>
@@ -355,7 +357,7 @@ function route(){
   const mx=Math.max(...nb.map(o=>o.n));
   $('#legs').innerHTML=nb.map(o=>`<a class="leg" href="#${gid(o.c)}"><span class="n">${esc(lab(o.c.du))}</span><span><span class="c">${esc(o.c.nom)}</span> <span style="color:var(--mute);font-size:14px">· ${o.n} nuit${o.n>1?'s':''}</span><span class="bar"><i style="width:${o.n/mx*100}%"></i></span></span></a>`).join('');
   const cnt={};V.jours.forEach(j=>(j.trajets||[]).forEach(t=>{const m=t.mode||'train';cnt[m]=(cnt[m]||0)+1}));
-  $('#routeinfo').textContent=[`${tot} nuits`,`${gids().length} étapes`,...Object.entries(cnt).map(([m,n])=>n+' '+(MODEP[m]||[m,m])[n>1?1:0])].join(' · ');
+  $('#routeinfo').textContent=[`${tot} nuits`,`${gids().length} étape${gids().length>1?'s':''}`,...Object.entries(cnt).map(([m,n])=>n+' '+(MODEP[m]||[m,m])[n>1?1:0])].join(' · ');
 }
 
 function walkUrl(st){
