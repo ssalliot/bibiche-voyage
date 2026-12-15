@@ -1,14 +1,14 @@
 {
  "maj": "2026-12-15",
  "taux": {
-  "date": "2026-12-07",
-  "src": "Banque de France, Bank Al-Maghrib",
+  "date": "2026-12-14",
+  "src": "Banque centrale européenne, Bank Al-Maghrib",
   "EUR": {
-   "CHF": 0.9259,
-   "GBP": 0.8367,
-   "USD": 1.0865,
-   "THB": 36.78,
-   "MAD": 11.02,
+   "CHF": 0.9306,
+   "GBP": 0.8354,
+   "USD": 1.0754,
+   "THB": 36.628,
+   "MAD": 11.024,
    "CVE": 110.265,
    "HRK": 7.5345
   },
@@ -106,7 +106,7 @@
      "programme": [
       "Arrivée à Zurich en milieu d'après-midi",
       "Installation à l'hôtel, première balade dans la vieille ville",
-      "Le soir : concert metal à l'Ebrietas Bar (Sauvageoness, Petit Bureau, Anger Mgmt)"
+      "Le soir : concert à l'Ebrietas (Sauvageoness, Petit Bureau, Anger Mgmt), portes à 19 h 30"
      ],
      "hotel": {
       "nom": "VISIONAPARTMENTS Zweierstrasse",
@@ -649,12 +649,20 @@
      ],
      "concerts": [
       {
+       "date": "2026-12-20",
+       "nom": "Sunday Night Hardcore : Soulprison, Deadweight, World at War, Cancel",
+       "lieu": "Dynamo (Werk21)",
+       "heure": "19:00",
+       "txt": "Plateau hardcore et metal dans le centre culturel alternatif au bord de la Limmat. Ouverture des portes à 19h, 20 CHF en prévente, 25 CHF sur place.",
+       "u": "https://diytracker.ch/en/zuerich/"
+      },
+      {
        "date": "2026-12-19",
-       "nom": "Sauvageoness + Petit Bureau + Anger Mgmt",
-       "lieu": "Ebrietas Bar",
-       "heure": "soir",
-       "txt": "Soirée metal au bar Ebrietas, prévue dans ta note.",
-       "u": "https://ebrietas.ch"
+       "nom": "Sauvageoness, Petit Bureau, Anger Mgmt.",
+       "lieu": "Ebrietas",
+       "heure": "19:30",
+       "txt": "Soirée post-punk et rock alternatif dans la cave du bar metal du Niederdorf, le soir de ton arrivée. Ouverture des portes à 19h30, 20 CHF, en espèces uniquement.",
+       "u": "https://diytracker.ch/en/zuerich/"
       },
       {
        "date": "2026-12-20",
@@ -665,18 +673,18 @@
        "u": "https://zuri.net/de/zurich/agenda/konzerte/20-12-2026"
       },
       {
-       "date": "2026-12-20",
-       "nom": "Soirée hardcore",
-       "lieu": "Dynamo",
-       "heure": "19:30",
-       "txt": "Plateau hardcore avec des groupes de Stuttgart et de Lucerne, dans le centre culturel alternatif au bord de la Limmat.",
-       "u": "https://zuri.net/de/zurich/agenda/konzerte/20-12-2026"
+       "date": "2026-12-21",
+       "nom": "Soirée metal au Kater",
+       "lieu": "Kater",
+       "heure": "soir",
+       "txt": "Pas un concert, mais le lundi le Kater passe du metal.",
+       "u": "https://www.inyourpocket.com/switzerland/zurich/venues/kater"
       }
      ],
      "activites": [
       {
        "nom": "Mont Titlis (déjà réservé le 21)",
-       "txt": "Téléphérique rotatif Rotair, glacier, pont suspendu Cliff Walk à 3 000 m.",
+       "txt": "Glacier et pont suspendu Cliff Walk à 3 000 m. Attention : la télécabine tournante Rotair est fermée jusqu'au 23 décembre inclus ; on monte avec l'autre téléphérique, le TITLIS Connect, ouvert tous les jours.",
        "u": "https://www.titlis.ch"
       },
       {
@@ -695,9 +703,9 @@
        "u": "https://www.zsg.ch"
       },
       {
-       "nom": "Marché de Noël de la gare (Christkindlimarkt)",
-       "txt": "Sous la verrière de la gare centrale, autour d'un sapin géant décoré de cristaux.",
-       "u": "https://www.google.com/maps/search/?api=1&query=Christkindlimarkt%20Hauptbahnhof%20Z%C3%BCrich"
+       "nom": "Marché de Noël de la gare (Polarzauber)",
+       "txt": "Plus de 100 stands sous la verrière de la gare centrale et un sapin géant Lindt, à la place de l'ancien Christkindlimarkt. Samedi 19 de 11h à 22h, du 20 au 22 de 11h à 21h. Show lumineux à 18h et 20h.",
+       "u": "https://polarzauber.ch/"
       },
       {
        "nom": "Kunsthaus Zürich",
@@ -740,7 +748,7 @@
        "u": "https://www.google.com/maps/search/?api=1&query=Polybahn%20Z%C3%BCrich"
       }
      ],
-     "note": "Les commerces ferment tôt le samedi et sont fermés le dimanche. Le minigolf du 20 : réserver si c'est un minigolf couvert.",
+     "note": "Le dimanche, les commerces sont d'habitude fermés, mais le 20 décembre est un dimanche d'ouverture : les grands magasins du centre ouvrent de 11h à 18h. Le minigolf du 20 : réserver si c'est un minigolf couvert.",
      "gyg": "https://www.getyourguide.fr/s/?q=Zurich",
      "ta": "Zurich"
     },
@@ -861,11 +869,11 @@
        "gavis": 389
       }
      ],
-     "barsNote": "Pas de vrai bar rock ou metal à St-Moritz : c'est une station de luxe. Voici les trois adresses les plus sympas.",
+     "barsNote": "Pas de vrai bar rock ou metal à St-Moritz : c'est une station de luxe. Voici les adresses les plus sympas.",
      "restos": [
       {
        "nom": "Stüvetta (réservé le 23 à 20h)",
-       "txt": "Votre dîner fondue réservé : ambiance de stube engadinoise.",
+       "txt": "Ton dîner fondue réservé : ambiance de stube engadinoise.",
        "q": "Restaurant Stüvetta St. Moritz",
        "u": "",
        "prix": 2,
@@ -940,11 +948,10 @@
       }
      ],
      "concerts": [],
-     "concertsNote": "Aucun concert rock ou metal trouvé à St-Moritz le 22 ou le 23 décembre.",
      "activites": [
       {
        "nom": "Piz Nair (réservé le 23)",
-       "txt": "Funiculaire puis téléphérique jusqu'à 3 057 m, vue sur toute l'Engadine.",
+       "txt": "Funiculaire puis téléphérique jusqu'à 3 057 m, vue sur toute l'Engadine. Le restaurant du sommet sert des plats chauds de 11h à 15h45.",
        "u": "https://www.mountains.ch"
       },
       {
@@ -1014,8 +1021,8 @@
     },
     "varenna": {
      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Varenna_20260811.jpg/960px-Varenna_20260811.jpg",
-     "intro": "Village de pêcheurs aux maisons colorées sur la rive est du lac de Côme, face à Bellagio. En hiver, c'est calme, presque à vous : beaucoup de restos ferment pour la saison, réservez Noël à l'avance.",
-     "monnaie": "Euro",
+     "intro": "Village de pêcheurs aux maisons colorées sur la rive est du lac de Côme, face à Bellagio. En hiver, c'est calme, presque à vous : beaucoup de restos ferment pour la saison, réserve Noël à l'avance.",
+     "monnaie": "Euro (EUR)",
      "walk": {
       "duree": "1 h 30 à 2 h · 4 km, avec une montée vers le château",
       "stops": [
@@ -1172,7 +1179,6 @@
       }
      ],
      "concerts": [],
-     "concertsNote": "Aucun concert rock ou metal à Varenna pendant Noël.",
      "activites": [
       {
        "nom": "Ferry pour Bellagio",
@@ -1191,7 +1197,7 @@
       },
       {
        "nom": "Village de Noël de la Villa Cipressi",
-       "txt": "Les jardins illuminés pour les fêtes.",
+       "txt": "Les jardins illuminés au bord du lac, tous les jours de 10h à 22h (dernière entrée à 21h) jusqu'au 10 janvier. Horaires du 24 et du 25 à vérifier.",
        "u": "https://www.villacipressi.it"
       },
       {
@@ -1235,14 +1241,14 @@
        "u": "https://www.google.com/maps/search/?api=1&query=Abbazia%20di%20Piona"
       }
      ],
-     "note": "Le 25 et le 26 sont fériés en Italie (Natale, Santo Stefano) : beaucoup de choses sont fermées, réservez vos dîners dès maintenant. En hiver, beaucoup d'adresses du lac ferment : appelle avant d'y aller.",
+     "note": "Le 25 et le 26 sont fériés en Italie (Natale, Santo Stefano) : beaucoup de choses sont fermées, réserve tes dîners dès maintenant. En hiver, beaucoup d'adresses du lac ferment : appelle avant d'y aller. Une bonne piste : Il Caminetto, le restaurant de la Villa Cipressi, annonce être ouvert tous les soirs de 18h30 à 21h30 jusqu'au 9 janvier.",
      "gyg": "https://www.getyourguide.fr/s/?q=Lake%20Como",
      "ta": "Varenna"
     },
     "innsbruck": {
      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Innsbruck_-_Maria-Theresia-Stra%C3%9Fe4.jpg/960px-Innsbruck_-_Maria-Theresia-Stra%C3%9Fe4.jpg",
      "intro": "Capitale du Tyrol, coincée entre l'Inn et les sommets de la Nordkette. Deux fois ville olympique, ville impériale des Habsbourg, et des marchés de Noël ouverts jusqu'à début janvier.",
-     "monnaie": "Euro",
+     "monnaie": "Euro (EUR)",
      "walk": {
       "duree": "2 h · 3 km à pied",
       "stops": [
@@ -1314,7 +1320,7 @@
      "bars": [
       {
        "nom": "Abyss Bar",
-       "txt": "LE bar metal d'Innsbruck : death, black et metal extrême, public en noir, barmaids sympas, cocktails corrects. Ouvert tard.",
+       "txt": "LE bar metal d'Innsbruck : death, black et metal extrême, public en noir, barmaids sympas, cocktails corrects. Ouvert tard. Attention : d'après les horaires trouvés en ligne (anciens), il est fermé le dimanche et le lundi, donc sans doute les deux soirs de ton séjour. Vérifie avant d'y aller.",
        "q": "Abyss Bar Innsbruck",
        "u": "https://wanderlog.com/place/details/2429489",
        "entree": "Entrée libre",
@@ -1432,7 +1438,6 @@
       }
      ],
      "concerts": [],
-     "concertsNote": "Aucun concert rock ou metal trouvé à Innsbruck les 27 et 28 décembre (pause des fêtes). À revérifier la semaine prochaine.",
      "activites": [
       {
        "nom": "Nordkette",
@@ -1500,14 +1505,14 @@
        "u": "https://www.google.com/maps/search/?api=1&query=Hall%20in%20Tirol%20Altstadt"
       }
      ],
-     "note": "Le 27 est un dimanche : en Autriche, les magasins sont fermés le dimanche. L'Innsbruck Card inclut Nordkette, Bergisel et transports.",
+     "note": "Le 27 est un dimanche : en Autriche, les magasins sont fermés le dimanche. L'Innsbruck Card inclut Nordkette, Bergisel et transports. Les marchés de Noël encore ouverts : celui de la Maria-Theresien-Strasse, tous les jours de 11h à 21h, et celui de la Hungerburg l'après-midi jusqu'à 18h. Celui de la vieille ville ferme le 23 décembre.",
      "gyg": "https://www.getyourguide.fr/s/?q=Innsbruck",
      "ta": "Innsbruck"
     },
     "salzburg": {
      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Salzburg_%2848489551981%29.jpg/960px-Salzburg_%2848489551981%29.jpg",
      "intro": "La ville de Mozart, entre la Salzach et la forteresse perchée. Vieille ville baroque classée UNESCO, bières de monastère, et le Rockhouse, l'une des meilleures salles rock d'Autriche depuis 1993.",
-     "monnaie": "Euro",
+     "monnaie": "Euro (EUR)",
      "walk": {
       "duree": "2 h · 3 km, plus la montée en funiculaire",
       "stops": [
@@ -1725,7 +1730,6 @@
       }
      ],
      "concerts": [],
-     "concertsNote": "Rien d'annoncé au Rockhouse les 29 et 30 décembre pour l'instant. Le bar reste ouvert. À revérifier la semaine prochaine.",
      "activites": [
       {
        "nom": "Forteresse de Hohensalzburg",
@@ -1800,7 +1804,7 @@
     "vienne": {
      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Wien_-_Stephansdom_%281%29.JPG/960px-Wien_-_Stephansdom_%281%29.JPG",
      "intro": "L'ancienne capitale des Habsbourg : palais, cafés viennois, valses au Nouvel An. Et côté sombre, des caves metal, le club « noir » Viper Room et la tombe de Falco au cimetière central.",
-     "monnaie": "Euro",
+     "monnaie": "Euro (EUR)",
      "walk": {
       "duree": "2 h · 3,5 km à pied",
       "stops": [
@@ -1872,7 +1876,7 @@
      "bars": [
       {
        "nom": "Escape Metalcorner",
-       "txt": "LE bar metal de Vienne : bar « bien maléfique » en haut, salle de concert dans la cave, focus metal et hardcore. Vendredi et samedi, 20h-4h : pile le 1er et le 2 janvier.",
+       "txt": "LE bar metal de Vienne : bar « bien maléfique » en haut, salle de concert dans la cave, focus metal et hardcore. Vendredi et samedi, 20h-2h : pile le 1er et le 2 janvier.",
        "q": "Escape Metalcorner Neustiftgasse 116 Wien",
        "u": "https://www.escape-metalcorner.at",
        "entree": "Entrée libre, concerts payants",
@@ -1882,7 +1886,7 @@
       },
       {
        "nom": "Viper Room",
-       "txt": "Le club « noir » de Vienne : concerts, DJ, soirées 80s, côté sombre du rock (ex-Monastery).",
+       "txt": "Le club « noir » de Vienne : concerts, DJ, soirées 80s, côté sombre du rock (ex-Monastery). DJ annoncés pendant ton séjour : soirée du Nouvel An le 31 dès 21h, puis soirées club le 1er et le 2 dès 22h.",
        "q": "Viper Room Landstraßer Hauptstraße 38 Wien",
        "u": "https://www.viper-room.at",
        "entree": "Entrée souvent payante (soirées, concerts)",
@@ -1951,7 +1955,7 @@
      "restos": [
       {
        "nom": "Figlmüller",
-       "txt": "La maison du schnitzel depuis 1905 : une escalope plus grande que l'assiette. Réservez.",
+       "txt": "La maison du schnitzel depuis 1905 : une escalope plus grande que l'assiette. Réserve.",
        "q": "Figlmüller Wollzeile Wien",
        "u": "https://www.figlmueller.at",
        "prix": 2,
@@ -2036,11 +2040,10 @@
       }
      ],
      "concerts": [],
-     "concertsNote": "Pas de concert rock ou metal annoncé à Vienne du 31 au 2 janvier pour l'instant. L'Escape Metalcorner est ouvert le 1er et le 2. À revérifier la semaine prochaine.",
      "activites": [
       {
        "nom": "Silvesterpfad (31 déc.)",
-       "txt": "Le chemin du Nouvel An : scènes de musique dans tout le centre, valse à minuit sur les places.",
+       "txt": "Le chemin du Nouvel An : huit lieux en musique dans le centre et au Prater, de 14h à 2h, entrée gratuite. Valse à minuit au Graben. Viens tôt : l'an dernier, le site a été fermé avant minuit tant il y avait de monde.",
        "u": "https://www.wien.info"
       },
       {
@@ -2104,7 +2107,7 @@
        "u": "https://www.google.com/maps/search/?api=1&query=Spanische%20Hofreitschule%20Wien"
       }
      ],
-     "note": "Le 1er janvier, beaucoup de restaurants et commerces sont fermés : réservez le déjeuner. Le 3, le train part de Wien Hütteldorf (U4), pas de la gare centrale.",
+     "note": "Le 1er janvier, beaucoup de restaurants et commerces sont fermés : réserve le déjeuner. Le 3, le train part de Wien Hütteldorf (U4), pas de la gare centrale.",
      "gyg": "https://www.getyourguide.fr/s/?q=Vienna",
      "ta": "Vienne"
     }
@@ -2199,7 +2202,7 @@
     "porto": {
      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Puente_Don_Luis_I%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_13.JPG/960px-Puente_Don_Luis_I%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_13.JPG",
      "intro": "Porto dégringole sur les rives du Douro : ruelles en pente, façades couvertes d'azulejos, ponts de fer et caves de vin de Porto juste en face, à Vila Nova de Gaia. Le centre historique est classé au patrimoine mondial de l'Unesco.",
-     "monnaie": "Euro",
+     "monnaie": "Euro (EUR)",
      "ta": "Porto",
      "gyg": "https://www.getyourguide.fr/s/?q=Porto",
      "walk": {
