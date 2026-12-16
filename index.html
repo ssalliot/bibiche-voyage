@@ -142,6 +142,7 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 .box h3.gh{display:block;margin:0 0 16px}.box h3.gh .hand{display:block;line-height:1.05;margin-top:2px}
 .box h3 .hand{font-size:22px;color:var(--mute);font-weight:600}
 #guides .nav2{display:none!important}
+.btn.gm,.stop a.btn.gm{background:#1a73e8;border-color:#1a73e8;color:#fff}.btn.gm:hover{background:#1765cc}
 .walkhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .stops{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;align-items:flex-start}
 .stop{flex:0 0 min(300px,82%);scroll-snap-align:start;background:var(--bg);border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
@@ -443,10 +444,10 @@ function guides(){
     ${gigs?`<div class="box fl" style="border-color:var(--red)"><h3 class="gh">Concerts<span class="hand">rock et metal pendant ton séjour</span></h3><div class="gigs">${gigs}</div><div class="gfold">${foldBtn(gl.length)}</div></div>`:''}
     <div class="box"><div class="walkhead"><h3 style="margin:0">À faire à ${esc(nom)}</h3><div class="nav2"><button aria-label="Activités précédentes" data-asc="${id}-acts" data-dir="-1">‹</button><button aria-label="Activités suivantes" data-asc="${id}-acts" data-dir="1">›</button></div></div><div class="acts" id="${id}-acts" tabindex="0">${acts(g,nom)}</div></div>
     <div class="box" id="${id}-walk"><div class="walkhead"><h3>City walk <span class="hand">${esc(w.duree||'')}</span></h3>
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn agbtn" data-ag="${id}">Audioguide</button><button class="btn alt" type="button" data-map="${id}" aria-expanded="false">Carte</button><a class="btn" href="${walkUrl(w.stops)}" target="_blank" rel="noopener">Itinéraire</a>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn agbtn" data-ag="${id}">Audioguide</button><button class="btn alt" type="button" data-map="${id}" aria-expanded="false">Carte</button><a class="btn gm" href="${walkUrl(w.stops)}" target="_blank" rel="noopener">Itinéraire</a>
       <div class="nav2"><button aria-label="Arrêt précédent" data-sc="${id}" data-dir="-1">‹</button><button aria-label="Arrêt suivant" data-sc="${id}" data-dir="1">›</button></div></div></div>
       <div class="wmap" id="${id}-map" hidden></div><div class="mapnote" id="${id}-mapnote" hidden></div>
-      <div class="stops" id="${id}-stops" tabindex="0">${w.stops.map((s,i)=>`<article class="stop" id="${id}-s${i}"><div class="ph">${img(s.img,s.nom)}<span class="num">${i+1}</span></div><div class="bd"><h4>${esc(s.nom)}</h4><p class="tx" id="${id}-t${i}">${esc(s.txt)}</p><div class="sbtn"><button type="button" class="more" data-more="${id}-s${i}" aria-expanded="false" aria-controls="${id}-t${i}">Lire</button><a class="btn go" href="${goUrl(w.stops,i)}" target="_blank" rel="noopener" aria-label="J'y vais : itinéraire à pied vers ${esc(s.nom)}">J'y vais</a></div></div></article>`).join('')}</div>
+      <div class="stops" id="${id}-stops" tabindex="0">${w.stops.map((s,i)=>`<article class="stop" id="${id}-s${i}"><div class="ph">${img(s.img,s.nom)}<span class="num">${i+1}</span></div><div class="bd"><h4>${esc(s.nom)}</h4><p class="tx" id="${id}-t${i}">${esc(s.txt)}</p><div class="sbtn"><button type="button" class="more" data-more="${id}-s${i}" aria-expanded="false" aria-controls="${id}-t${i}">Lire</button><a class="btn go gm" href="${goUrl(w.stops,i)}" target="_blank" rel="noopener" aria-label="J'y vais : itinéraire à pied vers ${esc(s.nom)}">J'y vais</a></div></div></article>`).join('')}</div>
     </div>
     ${g.note?`<div class="tip"><span class="hand">Bon à savoir</span>${E(g.note)}</div>`:''}
     </div></section>`}).join('');
