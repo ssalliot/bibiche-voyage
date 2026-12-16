@@ -439,7 +439,7 @@ function guides(){
       <p>${E(g.intro)}</p>
     </div></div>
     ${bars}${restos}
-    ${gigs?`<div class="box fl" style="border-color:var(--red)"><h3>Concerts pendant ton séjour<span class="hand" style="display:block">rock et metal</span></h3><div class="gigs">${gigs}</div><div class="gfold">${foldBtn(gl.length)}</div></div>`:''}
+    ${gigs?`<div class="box fl" style="border-color:var(--red)"><h3>Concerts<span class="hand" style="display:block">rock et metal pendant ton séjour</span></h3><div class="gigs">${gigs}</div><div class="gfold">${foldBtn(gl.length)}</div></div>`:''}
     <div class="box"><div class="walkhead"><h3 style="margin:0">À faire à ${esc(nom)}</h3><div class="nav2"><button aria-label="Activités précédentes" data-asc="${id}-acts" data-dir="-1">‹</button><button aria-label="Activités suivantes" data-asc="${id}-acts" data-dir="1">›</button></div></div><div class="acts" id="${id}-acts" tabindex="0">${acts(g,nom)}</div></div>
     <div class="box" id="${id}-walk"><div class="walkhead"><h3>City walk <span class="hand">${esc(w.duree||'')}</span></h3>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn agbtn" data-ag="${id}">Audioguide</button><button class="btn alt" type="button" data-map="${id}" aria-expanded="false">Carte</button><a class="btn" href="${walkUrl(w.stops)}" target="_blank" rel="noopener">Itinéraire</a>
