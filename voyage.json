@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-15",
+ "maj": "2026-12-17",
  "taux": {
   "date": "2026-12-14",
   "src": "Banque centrale européenne, Bank Al-Maghrib",
@@ -668,6 +668,14 @@
        "heure": "19:30",
        "txt": "Soirée post-punk et rock alternatif dans la cave du bar metal du Niederdorf, le soir de ton arrivée. Ouverture des portes à 19h30, 20 CHF, en espèces uniquement.",
        "u": "https://diytracker.ch/en/zuerich/"
+      },
+      {
+       "date": "2026-12-19",
+       "nom": "The Beauty of Gemina Trio+",
+       "lieu": "Altes Krematorium Sihlfeld",
+       "heure": "18:00",
+       "txt": "Rock sombre et dark wave en version intimiste : voix, guitares, violoncelle et batterie dans l'ancien crématorium du cimetière Sihlfeld. Places très limitées, à réserver. C'est le même soir que l'Ebrietas, où les portes ouvrent à 19h30.",
+       "u": "https://oazis.app/de/event/the-beauty-of-gemina-trio-zurich"
       },
       {
        "date": "2026-12-20",
