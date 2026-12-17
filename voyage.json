@@ -2151,12 +2151,12 @@
      "trajets": [
       {
        "mode": "avion",
-       "num": "Transavia TO1204",
+       "num": "Transavia TO7610",
        "dep": "17:05",
        "de": "Paris",
        "arr": "18:25",
        "a": "Porto",
-       "info": "Déplacement professionnel"
+       "info": "Bagages : 1 sac à main (40 × 30 × 20 cm) + 1 bagage cabine (55 × 40 × 25 cm)"
       }
      ],
      "programme": [
@@ -2189,12 +2189,12 @@
      "trajets": [
       {
        "mode": "avion",
-       "num": "Transavia TO1205",
+       "num": "Transavia TO7613",
        "dep": "14:35",
        "de": "Porto",
        "arr": "17:50",
        "a": "Paris",
-       "info": ""
+       "info": "Bagages : 1 sac à main (40 × 30 × 20 cm) + 1 bagage cabine (55 × 40 × 25 cm)"
       }
      ],
      "programme": [
