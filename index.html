@@ -125,6 +125,53 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
   <div class="routebox"><div class="map" id="map"></div><div class="legs" id="legs"></div></div>
 </div></section>
 
+
+<style>
+#interrail{padding:40px 0 20px}
+.irsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;counter-reset:irs}
+.irstep{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px;position:relative}
+.irstep h3{margin:0 0 4px;font-size:21px;display:flex;align-items:center;gap:10px}
+.irstep h3::before{counter-increment:irs;content:counter(irs);flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font:800 17px/34px Archivo,sans-serif;text-align:center}
+.irstep .when{font-family:Caveat,cursive;font-weight:600;font-size:21px;color:var(--mute);margin-bottom:8px}
+.irstep ol,.irstep ul{margin:0;padding-left:20px}.irstep li{margin:6px 0}
+.sw{display:inline-block;width:30px;height:17px;border-radius:9px;vertical-align:-3px;position:relative;background:#b9bfbc}.sw::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fff}.sw.on{background:var(--gold)}.sw.on::after{left:15px}
+.irtrains{display:flex;flex-direction:column;gap:8px}
+.irtr{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.irtr .d{font:800 14px/1.2 Archivo,sans-serif;color:var(--red)}
+.irtr .r{font-weight:700}.irtr .i{color:var(--mute);font-size:14px}
+.irtag{font:700 12px Inter,sans-serif;padding:4px 9px;border-radius:999px;white-space:nowrap;background:var(--pine2);color:#fff}.irtag.res{background:var(--gold);color:var(--pine)}
+.irinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.irinfo .box{margin-top:0}.irinfo ul{margin:0;padding-left:20px}.irinfo li{margin:6px 0}
+@media(max-width:600px){.irtr{grid-template-columns:72px minmax(0,1fr)}.irtr .irtag{grid-column:2;justify-self:start}}
+</style>
+<section id="interrail" class="view" hidden><div class="wrap">
+  <div class="sect-t"><h2>Le pass Interrail</h2><span class="hand" style="font-size:22px;color:var(--mute)">mode d'emploi, les deux pass sont sur ton téléphone</span></div>
+  <div class="irsteps">
+    <div class="irstep"><h3>Avant de partir</h3><div class="when">ne touche pas aux switchs</div>
+      <ul><li>Laisse tous les petits interrupteurs éteints <span class="sw" aria-label="éteint"></span> pour l'instant.</li><li>Ça évite d'activer un jour de voyage par erreur, ou de figer un trajet si vous changez d'horaire à la dernière minute.</li><li>Mets à jour l'appli Rail Planner et vérifie que les deux pass, « Noël » et « Noël 2 », sont bien dedans.</li></ul></div>
+    <div class="irstep"><h3>Le jour du départ</h3><div class="when">sur le quai, 5 à 10 min avant de monter</div>
+      <ol><li>Va dans « Mon voyage ».</li><li>Ouvre « Noël » et bascule le switch du premier train : il passe en jaune <span class="sw on" aria-label="activé"></span>.</li><li>Passe sur « Noël 2 » et bascule aussi le switch du premier train.</li><li>Recommence avant chaque train s'il y a des correspondances.</li></ol></div>
+    <div class="irstep"><h3>Aux portiques et au contrôle</h3><div class="when">deux codes QR, un par pass</div>
+      <ul><li>Va dans « Mon pass » → « Afficher le billet ».</li><li>Montre le code QR du premier pass, puis bascule sur le second pour le contrôleur.</li><li>Garde aussi sous la main, en PDF ou sur papier, les réservations de sièges des trains qui en demandent, et vos pièces d'identité.</li></ul></div>
+  </div>
+
+  <div class="box"><h3 class="gh">Tes trains<span class="hand">les trajets du voyage, jour par jour</span></h3><div class="irtrains" id="irtrains"></div></div>
+
+  <div class="irinfo" style="margin-top:22px">
+    <div class="box"><h3 class="gh">Bon à savoir<span class="hand">les règles du pass</span></h3><ul>
+      <li>Un jour de voyage va de minuit à 23 h 59 : tous les trains pris ce jour-là comptent pour un seul jour.</li>
+      <li>Tu peux annuler un jour de voyage jusqu'à minuit la veille, si vos plans changent.</li>
+      <li>En France, pays où vous habitez, le pass ne couvre qu'un trajet aller pour sortir du pays et un trajet retour pour y rentrer : ici Paris → Zurich et Stuttgart → Paris.</li>
+      <li>Le pass est vérifié en ligne : ouvre l'appli avec du réseau au moins une fois par jour. Elle te prévient avant l'échéance, et le Wi-Fi du train suffit.</li></ul></div>
+    <div class="box"><h3 class="gh">Petites astuces<span class="hand">pour que tout roule</span></h3><ul>
+      <li>Vérifie que tu as du réseau la première fois que tu actives un trajet, le matin du départ.</li>
+      <li>Les deux pass sont sur le même téléphone : pars avec une batterie bien chargée, ou une batterie externe.</li>
+      <li>Les TGV, le train panoramique de la Bernina et la plupart des trains à grande vitesse demandent une réservation de siège en plus du pass. Les trains régionaux non.</li>
+      <li>En cas de doute, l'onglet « Mon pass » affiche la période de validité et les jours de voyage restants.</li></ul>
+      <div class="links"><a class="btn" href="https://apps.apple.com/app/id1206521722" target="_blank" rel="noopener">Appli Rail Planner</a><a class="btn gm" href="https://www.interrail.eu/fr/interrail-passes/interrail-mobile-pass/getting-started" target="_blank" rel="noopener">Guide officiel</a><a class="btn gm" href="https://www.interrail.eu/fr/interrail-passes/interrail-mobile-pass/mobile-pass-faq" target="_blank" rel="noopener">FAQ du pass mobile</a></div></div>
+  </div>
+</div></section>
+
 <style>
 .city{padding:34px 0 10px}
 .chero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
@@ -269,8 +316,8 @@ function header(){
   $('#titre').textContent=V.titre;
   $('#soustitre').textContent=V.sousTitre+' · du '+lab(V.debut)+' au '+lab(V.fin)+' '+V.fin.slice(0,4);
   $('#maj').textContent=lab(D.maj);
-  $('#navtop').innerHTML=`<a href="#jour">Aujourd'hui</a><a href="#route">Le trajet</a>`+gids().map(g=>`<a href="#${g}">${esc(gname(g))}</a>`).join('');
-  header2();
+  $('#navtop').innerHTML=`<a href="#jour">Aujourd'hui</a><a href="#route">Le trajet</a>`+(hasIR()?`<a href="#interrail">Interrail</a>`:'')+gids().map(g=>`<a href="#${g}">${esc(gname(g))}</a>`).join('');
+  header2();irTrains();
 }
 function header2(){const n=Math.round((pd(V.debut)-pd(today))/864e5),st=$('#status');
   if(n>0) st.innerHTML=`<b>J-${n}</b><span>avant le départ, ${esc(lab(V.debut))}</span>`;
@@ -624,12 +671,19 @@ function defDay(){return dayOf(today)?today:V.jours[0].date}
 function goToday(){const t=iso(new Date());if(t!==today){today=t;header2()}pick(defDay())}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&V&&iso(new Date())!==today&&!$('#jour').hidden)goToday()});
 
+
+/* ---------- Onglet Interrail (voyages avec pass) ---------- */
+function hasIR(){return !!(V&&(V.interrail||V.id==='noel2026'))}
+function irTrains(){const el=$('#irtrains');if(!el||!hasIR())return;
+  const R=/réserv|résa|places|billet/i,NR=/non requise|pas de réserv/i;
+  el.innerHTML=V.jours.flatMap(j=>(j.trajets||[]).filter(t=>t.mode==='train').map(t=>{const res=R.test(t.info||'')&&!NR.test(t.info||'');
+    return `<div class="irtr"><div class="d">${esc(lab(j.date))}</div><div><div class="r">${esc(t.de)} ${esc(t.dep||'')} → ${esc(t.a)} ${esc(t.arr||'')}</div><div class="i">${esc([t.num,t.info].filter(Boolean).join(' · '))}</div></div><span class="irtag${res?' res':''}">${res?'Réservé':'Sans réservation'}</span></div>`})).join('')||'<p>Aucun train pour ce voyage.</p>'}
 function view(){
   const h=decodeURIComponent(location.hash.slice(1))||'jour';
   const other=D.voyages.find(t=>t!==V&&t.villes.some(c=>h===gid(c)||h.startsWith(gid(c)+'-')));
   if(other){setTrip(other,true);return}
   const vs=[...document.querySelectorAll('.view')];
-  const v=vs.find(e=>h===e.id||h.startsWith(e.id+'-'))||vs[0];
+  let v=vs.find(e=>h===e.id||h.startsWith(e.id+'-'))||vs[0];if(v.id==='interrail'&&!hasIR())v=vs[0];
   vs.forEach(e=>e.hidden=e!==v);
   document.body.classList.toggle('sub',v.id!=='jour');
   document.querySelectorAll('#navtop a').forEach(a=>{const on=a.getAttribute('href')==='#'+v.id;a.toggleAttribute('aria-current',on);if(on){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}});
