@@ -157,7 +157,7 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
   <div class="sect-t"><h2>Le pass Interrail</h2><span class="hand" style="font-size:22px;color:var(--mute)">mode d'emploi, les deux pass sont sur ton téléphone</span></div>
   <div class="irsteps">
     <div class="irstep"><h3>Avant de partir</h3><div class="when">ne touche pas aux switchs</div>
-      <ul><li>Laisse tous les petits interrupteurs éteints <span class="sw" aria-label="éteint"></span> pour l'instant.</li><li>Ça évite d'activer un jour de voyage par erreur, ou de figer un trajet si vous changez d'horaire à la dernière minute.</li><li>Mets à jour l'appli Rail Planner et vérifie que les deux pass, « Noël » et « Noël 2 », sont bien dedans.</li></ul></div>
+      <ul><li>Laisse tous les petits interrupteurs éteints <span class="sw" aria-label="éteint"></span> pour l'instant.</li><li>Ça évite d'activer un jour de voyage par erreur, ou de figer un trajet si vous changez d'horaire à la dernière minute.</li><li>Mets à jour l'appli Interrail et vérifie que les deux pass, « Noël » et « Noël 2 », sont bien dedans.</li></ul></div>
     <div class="irstep"><h3>Le jour du départ</h3><div class="when">sur le quai, 5 à 10 min avant de monter</div>
       <ol><li>Va dans « Mon voyage ».</li><li>Ouvre « Noël » et bascule le switch du premier train : il passe en jaune <span class="sw on" aria-label="activé"></span>.</li><li>Passe sur « Noël 2 » et bascule aussi le switch du premier train.</li><li>Recommence avant chaque train s'il y a des correspondances.</li></ol></div>
     <div class="irstep"><h3>Aux portiques et au contrôle</h3><div class="when">deux codes QR, un par pass</div>
@@ -179,7 +179,7 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
       <li>Les deux pass sont sur le même téléphone : pars avec une batterie bien chargée, ou une batterie externe.</li>
       <li>Les TGV, le train panoramique de la Bernina et la plupart des trains à grande vitesse demandent une réservation de siège en plus du pass. Les trains régionaux non.</li>
       <li>En cas de doute, l'onglet « Mon pass » affiche la période de validité et les jours de voyage restants.</li></ul>
-      <div class="links"><a class="btn" href="https://apps.apple.com/app/id1206521722" target="_blank" rel="noopener">Appli Rail Planner</a><a class="btn gm" href="https://www.interrail.eu/fr/interrail-passes/interrail-mobile-pass/getting-started" target="_blank" rel="noopener">Guide officiel</a><a class="btn gm" href="https://www.interrail.eu/fr/interrail-passes/interrail-mobile-pass/mobile-pass-faq" target="_blank" rel="noopener">FAQ du pass mobile</a></div></div>
+      <div class="links"><a class="btn" href="https://apps.apple.com/fr/app/id579547877" target="_blank" rel="noopener">Appli Interrail</a><a class="btn gm" href="https://www.interrail.eu/fr/interrail-passes/interrail-mobile-pass/getting-started" target="_blank" rel="noopener">Guide officiel</a><a class="btn gm" href="https://www.interrail.eu/fr/interrail-passes/interrail-mobile-pass/mobile-pass-faq" target="_blank" rel="noopener">FAQ du pass mobile</a></div></div>
   </div>
 </div></section>
 
@@ -385,7 +385,7 @@ function dayPhoto(j,g0,g){
 function daycard(){
   const j=dayOf(cur),c=city(j.ville),g0=gid(c),g=V.guides[g0];
   const nj=Math.round((pd(V.debut)-pd(today))/864e5);$('#jourT').textContent=cur===today?"Aujourd'hui":(nj>0&&cur===V.debut?"On n'a jamais été aussi près !":'Ce jour-là');
-  const legs=(j.trajets||[]).map(t=>`<div class="ticket"><span class="t">${esc(t.dep)}</span><span class="st">${esc(t.de)} <span class="ar">→</span> ${esc(t.a)}</span><span class="t">${esc(t.arr)}</span><span class="num">${esc(MODE[t.mode]||'Train')}${t.num?' '+esc(t.num):''}${t.info?' · '+esc(t.info):''}</span>${t.billet?`<a class="tkb" href="${esc(t.billet)}" target="_blank" rel="noopener">Ouvrir le billet</a>`:''}</div>`).join('');
+  const legs=(j.trajets||[]).map(t=>`<div class="ticket"><span class="t">${esc(t.dep)}</span><span class="st">${esc(t.de)} <span class="ar">→</span> ${esc(t.a)}</span><span class="t">${esc(t.arr)}</span><span class="num">${esc(MODE[t.mode]||'Train')}${t.num?' '+esc(t.num):''}${t.info?' · '+esc(t.info):''}</span>${t.billet?`<a class="tkb" href="${esc(t.billet)}" target="_blank" rel="noopener">Ouvrir les billets</a>`:''}</div>`).join('');
   const lieux=(j.lieux||[]).map(l=>`<a class="btn alt" href="${maps(l.q)}" target="_blank" rel="noopener">${esc(l.nom)} sur Maps</a>`).join('');
   const i=V.jours.indexOf(j),nx=V.jours[i+1];
   const gl=g?`<a class="btn" href="#${g0}">Guide de ${esc(c.nom)}</a>`:'';
@@ -690,7 +690,7 @@ function irIds(){const el=$('#idcards');if(!el)return;const L=V.identites||[];
 function irTrains(){const el=$('#irtrains');if(!el||!hasIR())return;irIds();
   const R=/réserv|résa|places|billet/i,NR=/non requise|pas de réserv/i;
   el.innerHTML=V.jours.flatMap(j=>(j.trajets||[]).filter(t=>t.mode==='train').map(t=>{const res=!!t.billet||R.test(t.info||'')&&!NR.test(t.info||'');
-    return `<div class="irtr"><div class="d">${esc(lab(j.date))}</div><div><div class="r">${esc(t.de)} ${esc(t.dep||'')} → ${esc(t.a)} ${esc(t.arr||'')}</div><div class="i">${esc([t.num,t.info].filter(Boolean).join(' · '))}</div></div>${t.billet?`<a class="tkb" href="${esc(t.billet)}" target="_blank" rel="noopener">Ouvrir le billet</a>`:`<span class="irtag${res?' res':''}">${res?'Réservé':'Sans réservation'}</span>`}</div>`})).join('')||'<p>Aucun train pour ce voyage.</p>'}
+    return `<div class="irtr"><div class="d">${esc(lab(j.date))}</div><div><div class="r">${esc(t.de)} ${esc(t.dep||'')} → ${esc(t.a)} ${esc(t.arr||'')}</div><div class="i">${esc([t.num,t.info].filter(Boolean).join(' · '))}</div></div>${t.billet?`<a class="tkb" href="${esc(t.billet)}" target="_blank" rel="noopener">Ouvrir les billets</a>`:`<span class="irtag${res?' res':''}">${res?'Réservé':'Sans réservation'}</span>`}</div>`})).join('')||'<p>Aucun train pour ce voyage.</p>'}
 function view(){
   const h=decodeURIComponent(location.hash.slice(1))||'jour';
   const other=D.voyages.find(t=>t!==V&&t.villes.some(c=>h===gid(c)||h.startsWith(gid(c)+'-')));
