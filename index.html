@@ -171,7 +171,7 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 .bnav{display:flex;gap:8px}.bnav button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
 
 #extra .box{margin-top:22px}
-.anec{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.anec{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.anec::-webkit-scrollbar{display:none}.anec article{flex:0 0 min(82%,380px);scroll-snap-align:start}
 .anec article{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .anec img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--pine2)}
 .anec .t{padding:14px 16px 16px}.anec .k{font:800 12px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
@@ -742,8 +742,7 @@ const EXTRA={noel2026:{anec:[
 ]}};
 function routeExtra(){const el=$('#extra');if(!el)return;const X=EXTRA[V.id];if(!X){el.innerHTML='';return}
   const ph=g=>{const G=V.guides[g]||{};return G.photo||''};
-  el.innerHTML=`<div class="box"><h3 class="gh">Anecdotes de la route<span class="hand">à raconter dans le train</span></h3><div class="anec">${X.anec.map(a=>`<article>${ph(a.g)?`<img loading="lazy" src="${esc(ph(a.g))}" alt="">`:''}<div class="t"><div class="k">${esc(a.k)}</div><h4>${esc(a.h)}</h4><p>${esc(a.p)}</p></div></article>`).join('')}</div></div>
-  <div class="box"><h3 class="gh">Pour s'inspirer<span class="hand">ils ont fait un bout du même voyage</span></h3><p style="margin:0 0 12px">Personne n'a raconté exactement votre boucle, dans cet ordre. Mais chaque morceau a ses fans : voici les meilleurs récits, photos et guides, surtout en hiver.</p><div class="insp">${X.liens.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener"><b>${esc(l.t)}</b><span>${esc(l.d)}</span></a>`).join('')}</div></div>`}
+  el.innerHTML=`<div class="box"><div style="display:flex;justify-content:space-between;align-items:start;gap:10px"><h3 class="gh">Anecdotes de la route<span class="hand">à raconter dans le train</span></h3><div class="bnav"><button aria-label="Anecdote précédente" data-car="anec">‹</button><button aria-label="Anecdote suivante" data-car="anec" data-dir="1">›</button></div></div><div class="anec" id="anec">${X.anec.map(a=>`<article>${ph(a.g)?`<img loading="lazy" src="${esc(ph(a.g))}" alt="">`:''}<div class="t"><div class="k">${esc(a.k)}</div><h4>${esc(a.h)}</h4><p>${esc(a.p)}</p></div></article>`).join('')}</div></div>`}
 function hasIR(){return !!(V&&(V.interrail||V.id==='noel2026'))}
 function irIds(){const el=$('#idcards');if(!el)return;const L=(V.identites||[]).filter(x=>x&&x.u);
   const APP='https://apps.apple.com/fr/app/id579547877';
@@ -784,7 +783,7 @@ function init(data){
   document.addEventListener('click',e=>{const a=e.target.closest('[data-asc]');if(a){const el=document.getElementById(a.dataset.asc);el.scrollBy({left:(el.querySelector('.act')?.offsetWidth+12||260)*a.dataset.dir,behavior:'smooth'})}});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;const el=document.getElementById(b.dataset.sc+'-stops');el.scrollBy({left:(el.querySelector('.stop')?.offsetWidth+14||300)*b.dataset.dir,behavior:'smooth'})});
   document.addEventListener('keydown',e=>{const el=e.target.closest?.('.stops');if(!el)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();el.scrollBy({left:(e.key==='ArrowRight'?1:-1)*(el.querySelector('.stop')?.offsetWidth+14||300),behavior:'smooth'})}});
-  document.addEventListener('click',e=>{const b=e.target.closest('[data-bern]');if(!b)return;const el=$('#bern');el.scrollBy({left:(el.querySelector('.bslide').offsetWidth+14)*b.dataset.bern,behavior:'smooth'})});
+  document.addEventListener('click',e=>{const c=e.target.closest('[data-car]');if(c){const el=$('#'+c.dataset.car),a=el.querySelector('article');el.scrollBy({left:(a.offsetWidth+14)*(c.dataset.dir?1:-1),behavior:'smooth'});return}const b=e.target.closest('[data-bern]');if(!b)return;const el=$('#bern');el.scrollBy({left:(el.querySelector('.bslide').offsetWidth+14)*b.dataset.bern,behavior:'smooth'})});
   addEventListener('hashchange',view);
   setTrip(defTrip(),true);
 }
