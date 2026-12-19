@@ -124,6 +124,7 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 <section id="route" class="view"><div class="wrap">
   <div class="sect-t"><h2>Le trajet</h2><span class="hand" style="font-size:22px;color:var(--mute)" id="routeinfo"></span></div>
   <div class="routebox"><div class="map" id="map"></div><div class="legs" id="legs"></div></div>
+  <div id="extra"></div>
 </div></section>
 
 
@@ -144,6 +145,17 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 .irinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .irinfo .box{margin-top:0}.irinfo ul{margin:0;padding-left:20px}.irinfo li{margin:6px 0}
 
+
+.ctl{margin:0 0 16px;padding-left:22px}.ctl li{margin:8px 0}
+.idp{background:var(--pine2);color:#fff;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.idp h4{margin:0;display:flex;align-items:center;gap:12px;font:800 20px/1.1 Archivo,sans-serif}
+.idp .ic{flex:none;width:44px;height:32px;border-radius:6px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.5);position:relative}
+.idp .ic::before{content:"";position:absolute;left:6px;top:7px;width:11px;height:13px;border-radius:50% 50% 3px 3px;background:rgba(255,255,255,.75)}
+.idp .ic::after{content:"";position:absolute;left:21px;top:8px;width:16px;height:3px;border-radius:2px;background:rgba(255,255,255,.75);box-shadow:0 5px 0 rgba(255,255,255,.75),0 10px 0 rgba(255,255,255,.5)}
+.idp .row{display:flex;flex-wrap:wrap;gap:8px}
+.idp a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:#fff;color:var(--pine);font-weight:700;font-size:15px;text-decoration:none}
+.idp a.app{background:var(--gold);color:var(--pine)}
+.iddoss{display:inline-flex;margin-top:12px;font-weight:700;color:var(--pine);text-decoration:underline}
 .idcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .idcard{display:flex;align-items:center;gap:14px;background:var(--pine2);color:#fff;border-radius:18px;padding:16px 18px;text-decoration:none;min-height:84px}
 .idcard .ic{flex:none;width:52px;height:38px;border-radius:7px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.5);position:relative}
@@ -157,6 +169,16 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 .bslide img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--pine2)}
 .bslide figcaption{padding:12px 14px 14px;font-size:15px;color:var(--mute)}.bslide figcaption b{display:block;color:var(--ink);font:800 18px/1.2 Archivo,sans-serif;margin-bottom:4px}
 .bnav{display:flex;gap:8px}.bnav button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+
+#extra .box{margin-top:22px}
+.anec{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.anec article{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.anec img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--pine2)}
+.anec .t{padding:14px 16px 16px}.anec .k{font:800 12px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.anec h4{margin:6px 0 6px;font:800 19px/1.2 Archivo,sans-serif}.anec p{margin:0;font-size:15px}
+.insp{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.insp a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:inherit}
+.insp b{display:block;color:var(--pine);margin-bottom:3px}.insp span{font-size:14px;color:var(--mute)}
 @media(max-width:600px){.irtr{grid-template-columns:72px minmax(0,1fr)}.irtr .irtag{grid-column:2;justify-self:start}}
 </style>
 <section id="interrail" class="view" hidden><div class="wrap">
@@ -170,7 +192,11 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
       <ul><li>Va dans « Mon pass » → « Afficher le billet ».</li><li>Montre le code QR du premier pass, puis bascule sur le second pour le contrôleur.</li><li>Garde aussi sous la main, en PDF ou sur papier, les réservations de sièges des trains qui en demandent, et vos pièces d'identité.</li></ul></div>
   </div>
 
-  <div class="box"><h3 class="gh">Pièces d'identité<span class="hand">à montrer au contrôleur avec le pass</span></h3><div class="idcards" id="idcards"></div></div>
+  <div class="box"><h3 class="gh">Au contrôle<span class="hand">trois choses à montrer, pour chacun de vous deux</span></h3>
+    <ol class="ctl"><li><b>Le pass, en direct dans l'appli Interrail</b> : « Mon pass » → « Afficher le billet ». Le contrôleur scanne le code et vérifie que le train est bien dans ton trajet. Une capture d'écran ou une impression ne vaut pas billet : ouvre toujours l'appli.</li>
+    <li><b>La réservation</b>, pour les trains qui en ont une : bouton « Ouvrir les billets » dans la liste des trains, juste en dessous.</li>
+    <li><b>La pièce d'identité enregistrée dans le pass</b> : le contrôleur peut la demander pour vérifier que le pass est bien à vous. C'est celle dont vous avez saisi le numéro en activant le pass ; dans le doute, prends les deux.</li></ol>
+    <div class="idcards" id="idcards"></div></div>
 
   <div class="box"><h3 class="gh">Tes trains<span class="hand">les trajets du voyage, jour par jour</span></h3><div class="irtrains" id="irtrains"></div></div>
 
@@ -339,7 +365,7 @@ function header(){
   $('#soustitre').textContent=V.sousTitre+' · du '+lab(V.debut)+' au '+lab(V.fin)+' '+V.fin.slice(0,4);
   $('#maj').textContent=lab(D.maj);
   $('#navtop').innerHTML=`<a href="#jour">Aujourd'hui</a><a href="#route">Le trajet</a>`+(hasIR()?`<a href="#interrail">Interrail</a>`:'')+gids().map(g=>`<a href="#${g}">${esc(gname(g))}</a>`).join('');
-  header2();irTrains();
+  header2();irTrains();routeExtra();
 }
 function header2(){const n=Math.round((pd(V.debut)-pd(today))/864e5),st=$('#status');
   if(n>0) st.innerHTML=`<b>J-${n}</b><span>avant le départ, ${esc(lab(V.debut))}</span>`;
@@ -695,9 +721,36 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 
 /* ---------- Onglet Interrail (voyages avec pass) ---------- */
+
+/* ---------- Le trajet : anecdotes et lectures (par voyage) ---------- */
+const EXTRA={noel2026:{anec:[
+ {g:'zurich',k:'Zurich · 1916',h:'Dada est né dans un cabaret',p:"En pleine guerre, des artistes réfugiés ouvrent le Cabaret Voltaire au 1 de la Spiegelgasse et y inventent Dada : poèmes sans mots, costumes en carton, soirées volontairement absurdes. Au même moment, un exilé russe habite quelques maisons plus haut dans la même ruelle : Lénine. Le cabaret existe toujours, tu peux y boire un verre."},
+ {g:'stmoritz',k:'St-Moritz · 1864',h:"Un pari a inventé les vacances d’hiver",p:"Fin de l'été 1864, l'hôtelier Johannes Badrutt parie avec quatre clients anglais : qu'ils reviennent en hiver, et s'ils n'aiment pas, il leur rembourse le voyage. Ils arrivent pour Noël et repartent à Pâques, bronzés et ravis. La mode est lancée, puis viennent le skeleton et le bobsleigh, inventés par ces Anglais qui s'ennuyaient sur la neige."},
+ {g:'stmoritz',k:'Le 24 décembre · Bernina',h:'Le train qui tourne en rond',p:"À Brusio, la voie fait un tour complet sur un viaduc circulaire en pierre pour perdre de l'altitude sans pente trop raide : le train passe sous son propre pont. La ligne, ouverte en 1910, est inscrite au patrimoine mondial de l'Unesco depuis 2008, avec celle de l'Albula."},
+ {g:'varenna',k:'Le 27 décembre · Brenner',h:'Le plus beau morceau est à la fin',p:"Entre Vérone et Innsbruck, le Railjet remonte la vallée de l'Adige, passe Bolzano puis franchit le col du Brenner. Les 35 dernières minutes, du col jusqu'à Innsbruck, sont les plus spectaculaires : la voie serpente à flanc de montagne. Fin décembre, la nuit tombe vers 16 h 30 : vous les verrez au crépuscule."},
+ {g:'innsbruck',k:'Innsbruck · 1500',h:"Un toit d’or pour regarder la fête",p:"Le Petit Toit d'or est couvert de 2 657 tuiles de cuivre doré au feu. L'empereur Maximilien Ier l'a fait poser sur la loge d'où il regardait les tournois et les fêtes sur la place, en contrebas. L'or n'est que sur le toit : le reste de la maison est tout à fait ordinaire."},
+ {g:'salzburg',k:'Près de Salzbourg · 1818',h:'Douce nuit, chantée à la guitare',p:"Le soir de Noël 1818, à Oberndorf, à une vingtaine de minutes de Salzbourg, le vicaire Joseph Mohr et l'organiste Franz Xaver Gruber chantent pour la première fois « Stille Nacht », Mohr à la guitare. La légende veut que des souris aient rongé l'orgue ; les historiens en doutent, mais la guitare, elle, existe toujours."},
+ {g:'vienne',k:'Vienne · le 31 à minuit',h:'La Pummerin, puis la valse',p:"À minuit pile, la Pummerin, la plus grosse cloche d'Autriche, sonne dans la tour nord de la cathédrale Saint-Étienne. La première avait été fondue avec des canons laissés par l'armée ottomane après le siège de 1683. Juste après, tout Vienne danse sur « Le Beau Danube bleu ». Une heure plus tôt, la télé passe comme chaque année « Dinner for One », un sketch anglais de 1963."}
+],liens:[
+ {u:'https://www.interrail.com/fr/plan-your-trip/trip-ideas/recommended-routes/classic-routes/across-the-alps',t:'Interrail : À travers les Alpes',d:"L'itinéraire officiel qui passe comme vous par St-Moritz, Tirano et Salzbourg."},
+ {u:'https://rail.cc/blog/interrail-route-glacier-express',t:'rail.cc : Zurich, St-Moritz, Tirano',d:'Le récit d’un habitué de la ligne, avec ses arrêts préférés sur la Bernina.'},
+ {u:'https://rail.cc/blog/interrail-winter',t:'rail.cc : Interrail en hiver',d:'Pourquoi partir en hiver, avec des photos du col de la Bernina sous la neige.'},
+ {u:'https://www.seat61.com/trains-and-routes/munich-to-venice-by-railjet-train.htm',t:'Seat61 : le Railjet du Brenner',d:'Le guide de référence sur votre train du 27, avec photos et vidéo du col.'},
+ {u:'https://showmethejourney.com/train-travel-info/journeys/from-innsbruck-to-verona-by-train/',t:'Show Me The Journey : Innsbruck – Vérone',d:'Le même trajet en photos et en vidéos, en hiver comme en été.'},
+ {u:'https://www.kulm.com/en/hotel/',t:'Kulm Hotel : le pari de 1864',d:'L’histoire du pari de Badrutt racontée par l’hôtel où tout a commencé.'},
+ {u:'https://www.wien.info/en/now-on/christmas/viennese-new-years-eve-364244',t:'Vienne : le Nouvel An à la viennoise',d:'Porte-bonheur, cloche, valse et saucisses : le réveillon comme les Viennois.'}
+]}};
+function routeExtra(){const el=$('#extra');if(!el)return;const X=EXTRA[V.id];if(!X){el.innerHTML='';return}
+  const ph=g=>{const G=V.guides[g]||{};return G.photo||''};
+  el.innerHTML=`<div class="box"><h3 class="gh">Anecdotes de la route<span class="hand">à raconter dans le train</span></h3><div class="anec">${X.anec.map(a=>`<article>${ph(a.g)?`<img loading="lazy" src="${esc(ph(a.g))}" alt="">`:''}<div class="t"><div class="k">${esc(a.k)}</div><h4>${esc(a.h)}</h4><p>${esc(a.p)}</p></div></article>`).join('')}</div></div>
+  <div class="box"><h3 class="gh">Pour s'inspirer<span class="hand">ils ont fait un bout du même voyage</span></h3><p style="margin:0 0 12px">Personne n'a raconté exactement votre boucle, dans cet ordre. Mais chaque morceau a ses fans : voici les meilleurs récits, photos et guides, surtout en hiver.</p><div class="insp">${X.liens.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener"><b>${esc(l.t)}</b><span>${esc(l.d)}</span></a>`).join('')}</div></div>`}
 function hasIR(){return !!(V&&(V.interrail||V.id==='noel2026'))}
-function irIds(){const el=$('#idcards');if(!el)return;const L=V.identites||[];
-  el.innerHTML=L.length?L.map((x,i)=>`<a class="idcard" href="${esc(x.u)}" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"></span><span><b>${esc(x.nom||'Pièce d’identité '+(i+1))}</b><span>Ouvrir le document</span></span></a>`).join(''):`<div class="idcard empty"><span class="ic" aria-hidden="true"></span><span><b>Pas encore de lien</b><span>Ajoute les liens de vos pièces d'identité dans la note Bibiche : ils apparaîtront ici, une carte par pièce.</span></span></div>`}
+function irIds(){const el=$('#idcards');if(!el)return;const L=(V.identites||[]).filter(x=>x&&x.u);
+  const APP='https://apps.apple.com/fr/app/id579547877';
+  if(!L.length){el.innerHTML=`<div class="idcard empty"><span class="ic" aria-hidden="true"></span><span><b>Pièces d'identité</b><span>Leurs liens sont dans la version privée du carnet, dans Claude.</span></span></div>`;return}
+  const G={},dos=[];L.forEach(x=>{const m=/^(.*?)\s*·\s*(.+)$/.exec(x.nom||'');if(!m){dos.push(x);return}(G[m[2]]=G[m[2]]||[]).push({t:m[1],u:x.u})});
+  el.innerHTML=Object.entries(G).map(([q,d])=>`<div class="idp"><h4><span class="ic" aria-hidden="true"></span>${esc(q)}</h4><div class="row"><a class="app" href="${APP}" target="_blank" rel="noopener">Pass : appli Interrail</a>${d.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join('')}</div></div>`).join('')
+   +dos.map(x=>`<a class="iddoss" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.nom||'Toutes nos pièces')}</a>`).join('')}
 function irTrains(){const el=$('#irtrains');if(!el||!hasIR())return;irIds();
   const R=/réserv|résa|places|billet/i,NR=/non requise|pas de réserv/i;
   el.innerHTML=V.jours.flatMap(j=>(j.trajets||[]).filter(t=>t.mode==='train').map(t=>{const res=!!t.billet||R.test(t.info||'')&&!NR.test(t.info||'');
