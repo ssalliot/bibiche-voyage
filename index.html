@@ -143,6 +143,14 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 .irtag{font:700 12px Inter,sans-serif;padding:4px 9px;border-radius:999px;white-space:nowrap;background:var(--pine2);color:#fff}.irtag.res{background:var(--gold);color:var(--pine)}
 .irinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .irinfo .box{margin-top:0}.irinfo ul{margin:0;padding-left:20px}.irinfo li{margin:6px 0}
+
+.idcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.idcard{display:flex;align-items:center;gap:14px;background:var(--pine2);color:#fff;border-radius:18px;padding:16px 18px;text-decoration:none;min-height:84px}
+.idcard .ic{flex:none;width:52px;height:38px;border-radius:7px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.5);position:relative}
+.idcard .ic::before{content:"";position:absolute;left:7px;top:8px;width:13px;height:16px;border-radius:50% 50% 3px 3px;background:rgba(255,255,255,.75)}
+.idcard .ic::after{content:"";position:absolute;left:25px;top:10px;width:19px;height:3px;border-radius:2px;background:rgba(255,255,255,.75);box-shadow:0 6px 0 rgba(255,255,255,.75),0 12px 0 rgba(255,255,255,.5)}
+.idcard b{display:block;font:800 18px/1.15 Archivo,sans-serif}.idcard span{font-size:14px;opacity:.85}
+.idcard.empty{background:transparent;color:var(--mute);border:1.5px dashed var(--line)}.idcard.empty .ic{border-color:var(--line);background:transparent}
 @media(max-width:600px){.irtr{grid-template-columns:72px minmax(0,1fr)}.irtr .irtag{grid-column:2;justify-self:start}}
 </style>
 <section id="interrail" class="view" hidden><div class="wrap">
@@ -155,6 +163,8 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
     <div class="irstep"><h3>Aux portiques et au contrôle</h3><div class="when">deux codes QR, un par pass</div>
       <ul><li>Va dans « Mon pass » → « Afficher le billet ».</li><li>Montre le code QR du premier pass, puis bascule sur le second pour le contrôleur.</li><li>Garde aussi sous la main, en PDF ou sur papier, les réservations de sièges des trains qui en demandent, et vos pièces d'identité.</li></ul></div>
   </div>
+
+  <div class="box"><h3 class="gh">Pièces d'identité<span class="hand">à montrer au contrôleur avec le pass</span></h3><div class="idcards" id="idcards"></div></div>
 
   <div class="box"><h3 class="gh">Tes trains<span class="hand">les trajets du voyage, jour par jour</span></h3><div class="irtrains" id="irtrains"></div></div>
 
@@ -675,7 +685,9 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 /* ---------- Onglet Interrail (voyages avec pass) ---------- */
 function hasIR(){return !!(V&&(V.interrail||V.id==='noel2026'))}
-function irTrains(){const el=$('#irtrains');if(!el||!hasIR())return;
+function irIds(){const el=$('#idcards');if(!el)return;const L=V.identites||[];
+  el.innerHTML=L.length?L.map((x,i)=>`<a class="idcard" href="${esc(x.u)}" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"></span><span><b>${esc(x.nom||'Pièce d’identité '+(i+1))}</b><span>Ouvrir le document</span></span></a>`).join(''):`<div class="idcard empty"><span class="ic" aria-hidden="true"></span><span><b>Pas encore de lien</b><span>Ajoute les liens de vos pièces d'identité dans la note Bibiche : ils apparaîtront ici, une carte par pièce.</span></span></div>`}
+function irTrains(){const el=$('#irtrains');if(!el||!hasIR())return;irIds();
   const R=/réserv|résa|places|billet/i,NR=/non requise|pas de réserv/i;
   el.innerHTML=V.jours.flatMap(j=>(j.trajets||[]).filter(t=>t.mode==='train').map(t=>{const res=!!t.billet||R.test(t.info||'')&&!NR.test(t.info||'');
     return `<div class="irtr"><div class="d">${esc(lab(j.date))}</div><div><div class="r">${esc(t.de)} ${esc(t.dep||'')} → ${esc(t.a)} ${esc(t.arr||'')}</div><div class="i">${esc([t.num,t.info].filter(Boolean).join(' · '))}</div></div>${t.billet?`<a class="tkb" href="${esc(t.billet)}" target="_blank" rel="noopener">Ouvrir le billet</a>`:`<span class="irtag${res?' res':''}">${res?'Réservé':'Sans réservation'}</span>`}</div>`})).join('')||'<p>Aucun train pour ce voyage.</p>'}
