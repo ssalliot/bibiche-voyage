@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-17",
+ "maj": "2026-12-19",
  "taux": {
   "date": "2026-12-14",
   "src": "Banque centrale européenne, Bank Al-Maghrib",
@@ -661,6 +661,14 @@
        "heure": "19:00",
        "txt": "Plateau hardcore et metal dans le centre culturel alternatif au bord de la Limmat. Ouverture des portes à 19h, 20 CHF en prévente, 25 CHF sur place.",
        "u": "https://diytracker.ch/en/zuerich/"
+      },
+      {
+       "date": "2026-12-21",
+       "nom": "Fabienne Erni (Eluveitie, Illumishade) : Acoustic Evening, Christmas Special",
+       "lieu": "Plaza",
+       "heure": "20:00",
+       "txt": "La chanteuse d'Eluveitie en version acoustique, voix, guitare et piano : morceaux de son album solo, titres d'Eluveitie et d'Illumishade, reprises et chants de Noël. C'est le soir de l'excursion au Titlis. Ouverture des portes à 19h, 36 CHF en prévente (hors frais), 41 CHF sur place.",
+       "u": "https://www.goodnews.ch/fabienne-erni/"
       },
       {
        "date": "2026-12-19",
